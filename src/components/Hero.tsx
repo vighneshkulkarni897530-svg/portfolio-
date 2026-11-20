@@ -20,13 +20,26 @@ import {
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [photoVariant, setPhotoVariant] = useState<"suit" | "standing">("suit");
 
   useEffect(() => {
     const timer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % profileData.roles.length);
     }, 3000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Automatically flip the card when user scrolls down the page
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setIsFlipped(true);
+      } else {
+        setIsFlipped(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -285,7 +298,7 @@ export function Hero() {
                   {/* Bottom hint pill */}
                   <div className="text-center pt-1">
                     <span className="text-[10px] font-mono text-slate-400 inline-flex items-center gap-1.5 hover:text-purple-300 transition-colors">
-                      <span>Click card to view photo backside</span>
+                      <span>Scroll page or click to flip</span>
                       <RotateCw className="w-3 h-3 text-purple-400" />
                     </span>
                   </div>
@@ -304,7 +317,7 @@ export function Hero() {
                   <div className="absolute inset-0 w-full h-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={photoVariant === "suit" ? "/images/profile-suit.jpg" : "/images/profile-standing.jpg"}
+                      src="/images/profile-standing.jpg"
                       alt={profileData.name}
                       className="w-full h-full object-cover object-top"
                       loading="lazy"
@@ -315,36 +328,11 @@ export function Hero() {
 
                   {/* Top Bar on Back Side */}
                   <div className="relative z-10 p-4 flex items-center justify-between">
-                    {/* Photo Switcher Pills */}
-                    <div className="flex items-center space-x-1.5 bg-[#090d20]/80 backdrop-blur-md p-1 rounded-full border border-purple-500/30">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setPhotoVariant("suit");
-                        }}
-                        className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all ${
-                          photoVariant === "suit"
-                            ? "bg-purple-600 text-white shadow"
-                            : "text-slate-300 hover:text-white"
-                        }`}
-                      >
-                        Formal Suit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setPhotoVariant("standing");
-                        }}
-                        className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all ${
-                          photoVariant === "standing"
-                            ? "bg-purple-600 text-white shadow"
-                            : "text-slate-300 hover:text-white"
-                        }`}
-                      >
-                        Studio
-                      </button>
+                    <div className="flex items-center space-x-1.5 bg-[#090d20]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-purple-500/30">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-[10px] font-mono text-purple-300 font-semibold tracking-wider">
+                        PORTRAIT // VK-DEV
+                      </span>
                     </div>
 
                     {/* Flip back button */}
