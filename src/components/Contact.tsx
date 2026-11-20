@@ -177,7 +177,7 @@ export function Contact() {
                       LinkedIn
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-cyan-300 transition-colors">
-                      linkedin.com/in/vighneshkulkarni
+                      linkedin.com/in/vighnesh-kulkarni-609730389
                     </p>
                   </div>
                 </a>
@@ -196,7 +196,7 @@ export function Contact() {
                       GitHub
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors">
-                      github.com/vighneshkulkarni
+                      github.com/vighneshkulkarni897530-svg
                     </p>
                   </div>
                 </a>

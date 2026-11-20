@@ -49,7 +49,7 @@ export const projectsData: Project[] = [
     category: "AI & Cybersecurity",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/promptshield",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/promptshield",
     liveDemoUrl: "https://vortexa-3-0-yz3k-1hjxga0mo-vb-developer.vercel.app/",
     featured: true,
     metrics: [
@@ -87,7 +87,7 @@ export const projectsData: Project[] = [
     category: "AI & FinTech",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/finnews-ai",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/finnews-ai",
     liveDemoUrl: "https://financial-news-simplifier-frontend-pgg6efhzo-vb-developer.vercel.app/",
     featured: true,
     metrics: [
@@ -125,7 +125,7 @@ export const projectsData: Project[] = [
     category: "3D & Geospatial",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/3d-digital-twin-ulpin",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/3d-digital-twin-ulpin",
     liveDemoUrl: "https://3-d-ulpin-generation-and-vertical-p-ten.vercel.app/",
     featured: true,
     metrics: [
@@ -163,7 +163,7 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/renthub",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/renthub",
     liveDemoUrl: "https://rent-hub2-0.vercel.app/",
     featured: true,
     metrics: [
@@ -201,7 +201,7 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/8086-microprocessor-architecture",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/8086-microprocessor-architecture",
     liveDemoUrl: "https://8086-microprocessor-architecture.vercel.app/",
     featured: true,
     metrics: [
@@ -239,7 +239,7 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/voice-of-village",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/voice-of-village",
     liveDemoUrl: "https://voice-of-village123.vercel.app/",
     featured: true,
     metrics: [
@@ -277,7 +277,7 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/railwaytrainschedule",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/railwaytrainschedule",
     liveDemoUrl: "https://railwaytrainschedule.vercel.app/",
     featured: true,
     metrics: [
@@ -315,7 +315,7 @@ export const projectsData: Project[] = [
     category: "Full-Stack",
     status: "Completed",
     year: "2024",
-    githubUrl: "https://github.com/vighneshkulkarni/restaurant-frontend",
+    githubUrl: "https://github.com/vighneshkulkarni897530-svg/restaurant-frontend",
     liveDemoUrl: "https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/menu?table=tbl_palms_02_b8e2",
     featured: true,
     metrics: [

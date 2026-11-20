@@ -12,7 +12,7 @@ export interface ProfileData {
   email: string;
   github: string;
   linkedin: string;
-  vercel: string;
+  vercel?: string;
   twitter?: string;
   resumeUrl: string;
   avatarUrl: string;
@@ -41,10 +41,9 @@ export const profileData: ProfileData = {
   college: "Dr. D. Y. Patil College of Engineering and Innovation, Pune",
   degree: "Bachelor of Engineering in Computer Engineering",
   graduationYear: "2026",
-  email: "vighnesh.kulkarni@example.com", // Editable placeholder
-  github: "https://github.com/vighneshkulkarni", // Editable placeholder
-  linkedin: "https://linkedin.com/in/vighneshkulkarni", // Editable placeholder
-  vercel: "https://vercel.com/vb-developer", // Vercel Profile & Projects
+  email: "vighneshkulkarni897530@gmail.com",
+  github: "https://github.com/vighneshkulkarni897530-svg",
+  linkedin: "https://www.linkedin.com/in/vighnesh-kulkarni-609730389",
   resumeUrl: "/resume.pdf", // Configurable resume file in public/
   avatarUrl: "/images/profile.jpg", // Configurable profile photo
   statusText: "Available for internships, full-time roles & innovative collaborations"
