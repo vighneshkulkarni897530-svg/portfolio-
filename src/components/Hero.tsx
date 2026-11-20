@@ -146,9 +146,14 @@ export function Hero() {
                 {/* Profile Header Block */}
                 <div className="flex items-center space-x-4">
                   <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 p-1 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                    <div className="w-full h-full rounded-xl bg-[#070814] flex flex-col items-center justify-center text-white">
-                      <Terminal className="w-8 h-8 text-purple-400 mb-0.5" />
-                      <span className="text-[10px] font-mono tracking-widest text-slate-400">DEV</span>
+                    <div className="w-full h-full rounded-xl bg-[#070814] flex flex-col items-center justify-center text-white overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={profileData.avatarUrl}
+                        alt={profileData.name}
+                        className="w-full h-full object-cover rounded-xl"
+                        loading="eager"
+                      />
                     </div>
                     {/* Active online badge */}
                     <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-[#070814] flex items-center justify-center">

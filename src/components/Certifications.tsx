@@ -5,7 +5,6 @@ import { certificationsData, CertificationItem } from "@/data/certifications";
 import {
   Award,
   Eye,
-  Download,
   ExternalLink,
   X,
   ShieldCheck,
@@ -17,20 +16,20 @@ import {
   Terminal,
   Layers,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  RotateCcw
 } from "lucide-react";
 
-// Category Filter Tabs matching screenshot
+// Category Filter Tabs
 const filterTabs = [
   { id: "all", label: "All", icon: Layers },
   { id: "python", label: "Python", icon: Terminal },
   { id: "ai-ml", label: "AI/ML", icon: Sparkles },
-  { id: "web-dev", label: "Web Development", icon: Code2 },
-  { id: "cybersecurity", label: "Cybersecurity", icon: ShieldCheck },
+  { id: "programming", label: "Programming", icon: Code2 },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
 ];
 
-// Robust white certificate sheet renderer that never shows a broken image
+// As-is Real Certificate Renderer with fail-safe fallback
 function CertificatePaper({
   cert,
   zoomLevel = 1
@@ -118,24 +117,12 @@ export function Certifications() {
     return false;
   });
 
-  const getFileUrl = (filename?: string) => {
-    if (!filename) return "";
-    if (filename.startsWith("/") || filename.startsWith("http")) return filename;
-    return `/certificates/${filename}`;
-  };
-
   const getCategoryIcon = (iconType?: string) => {
     switch (iconType) {
       case "python":
         return <Terminal className="w-4 h-4 text-amber-400" />;
       case "ai":
         return <Sparkles className="w-4 h-4 text-purple-400" />;
-      case "google":
-        return (
-          <span className="font-extrabold text-xs bg-gradient-to-r from-blue-400 via-red-400 to-amber-400 bg-clip-text text-transparent">
-            G
-          </span>
-        );
       case "trophy":
         return <Trophy className="w-4 h-4 text-amber-400" />;
       case "shield":
@@ -173,7 +160,7 @@ export function Certifications() {
               Continuous learning is the key to growth. Here are some of my certifications that showcase my skills and dedication.
             </p>
 
-            {/* Stat Counter Badges matching screenshot */}
+            {/* Stat Counter Badges matching reference */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {/* Badge 1: Certificates Count */}
               <div className="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-[#0c1021] border border-purple-500/20 shadow-md">
@@ -181,8 +168,8 @@ export function Certifications() {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-white">10+</div>
-                  <div className="text-[10px] text-slate-400 font-medium">Certificates</div>
+                  <div className="text-sm font-extrabold text-white">8</div>
+                  <div className="text-[10px] text-slate-400 font-medium">Verified Credentials</div>
                 </div>
               </div>
 
@@ -192,8 +179,8 @@ export function Certifications() {
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-white">8+</div>
-                  <div className="text-[10px] text-slate-400 font-medium">Courses</div>
+                  <div className="text-sm font-extrabold text-white">6+</div>
+                  <div className="text-[10px] text-slate-400 font-medium">Courses & Hackathons</div>
                 </div>
               </div>
 
@@ -254,7 +241,7 @@ export function Certifications() {
           </div>
         </div>
 
-        {/* Category Filter Tabs matching screenshot */}
+        {/* Category Filter Tabs */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
           {filterTabs.map((tab) => {
             const isActive = activeCategory === tab.id;
@@ -277,18 +264,16 @@ export function Certifications() {
           })}
         </div>
 
-        {/* Certificates Cards Grid (3 Columns like screenshot) */}
+        {/* Certificates Cards Grid (3 Columns) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCerts.map((cert) => {
-            const downloadUrl = getFileUrl(cert.pdfFile || cert.certificateFile);
-
             return (
               <div
                 key={cert.id}
                 className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-4 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {/* Top: Crisp White Paper Certificate Preview Sheet */}
+                  {/* Top: Crisp Real Certificate Preview Sheet */}
                   <div
                     onClick={() => {
                       setActiveCert(cert);
@@ -302,9 +287,15 @@ export function Certifications() {
                     <div className="absolute inset-0 bg-purple-950/20 backdrop-blur-[1px] opacity-0 group-hover/paper:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg border border-purple-400/40">
                         <Eye className="w-3.5 h-3.5 text-purple-400" />
-                        <span>Quick View</span>
+                        <span>View Certificate</span>
                       </span>
                     </div>
+
+                    {/* Verified Ribbon Badge on top right */}
+                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500/90 text-white text-[9px] font-bold tracking-wider uppercase flex items-center space-x-1 shadow-sm">
+                      <ShieldCheck className="w-3 h-3" />
+                      <span>Verified</span>
+                    </span>
                   </div>
 
                   {/* Category Icon + Title */}
@@ -313,7 +304,10 @@ export function Certifications() {
                       {getCategoryIcon(cert.iconType)}
                     </div>
                     <h3
-                      onClick={() => setActiveCert(cert)}
+                      onClick={() => {
+                        setActiveCert(cert);
+                        setZoomLevel(1);
+                      }}
                       className="text-sm sm:text-base font-bold text-white group-hover:text-purple-300 transition-colors cursor-pointer line-clamp-2 leading-snug"
                     >
                       {cert.title}
@@ -332,7 +326,7 @@ export function Certifications() {
                   </div>
                 </div>
 
-                {/* Dual Action Buttons matching screenshot */}
+                {/* View-Only Action Buttons (NO DOWNLOAD per requirement) */}
                 <div className="flex items-center gap-2 pt-2 border-t border-purple-500/10">
                   {/* View Certificate Button (Wide) */}
                   <button
@@ -340,74 +334,85 @@ export function Certifications() {
                       setActiveCert(cert);
                       setZoomLevel(1);
                     }}
-                    className="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                    className="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 flex items-center justify-center gap-1.5 transition-all shadow-md shadow-purple-500/20 active:scale-[0.98]"
                   >
-                    <Eye className="w-3.5 h-3.5 text-purple-400" />
+                    <Eye className="w-3.5 h-3.5" />
                     <span>View Certificate</span>
                   </button>
 
-                  {/* Download Icon Button (Square) */}
-                  <a
-                    href={downloadUrl}
-                    download
-                    title="Download certificate"
-                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
-                  >
-                    <Download className="w-3.5 h-3.5 text-purple-400" />
-                  </a>
+                  {/* Verify Link Button */}
+                  {cert.verificationUrl && (
+                    <a
+                      href={cert.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Verify credential online"
+                      className="p-2 rounded-xl text-slate-300 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                    </a>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Featured Certificate Modal matching screenshot panel on right */}
+        {/* Full-Screen Certificate View Modal (View-Only, No Download) */}
         {activeCert && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-            <div className="fixed inset-0" onClick={() => setActiveCert(null)} />
-            
-            <div className="relative w-full max-w-3xl max-h-[94vh] rounded-2xl bg-[#0c1021] border border-purple-500/40 shadow-[0_0_60px_rgba(139,92,246,0.35)] flex flex-col z-10 overflow-hidden">
-              
-              {/* Modal Top Bar */}
-              <div className="p-4 border-b border-purple-500/20 flex items-center justify-between bg-[#080b18]/80">
-                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Featured Certificate</span>
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+            <div
+              className="relative w-full max-w-4xl bg-[#0c1021] border border-purple-500/40 rounded-2xl shadow-[0_0_50px_rgba(168,85,247,0.3)] overflow-hidden flex flex-col max-h-[92vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-4 border-b border-purple-500/20 bg-[#090c1a]">
+                <div className="flex items-center space-x-2">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
+                    Certificate Inspection
+                  </span>
                 </div>
 
+                {/* Zoom & Close Controls */}
                 <div className="flex items-center space-x-2">
-                  {/* Zoom Controls */}
-                  <div className="hidden sm:flex items-center space-x-1 bg-[#151a33] p-1 rounded-lg border border-purple-500/20">
+                  <div className="flex items-center bg-[#151a33] border border-purple-500/30 rounded-lg p-1 text-slate-300 text-xs">
                     <button
-                      onClick={() => setZoomLevel((z) => Math.max(0.8, z - 0.2))}
-                      className="p-1 text-slate-400 hover:text-white"
-                      title="Zoom out"
+                      onClick={() => setZoomLevel((z) => Math.max(0.7, z - 0.15))}
+                      className="p-1 hover:text-white"
+                      title="Zoom Out"
                     >
                       <ZoomOut className="w-3.5 h-3.5" />
                     </button>
-                    <span className="text-[10px] font-mono text-slate-300 px-1">
+                    <span className="px-2 font-mono text-[11px] text-purple-300">
                       {Math.round(zoomLevel * 100)}%
                     </span>
                     <button
-                      onClick={() => setZoomLevel((z) => Math.min(2.0, z + 0.2))}
-                      className="p-1 text-slate-400 hover:text-white"
-                      title="Zoom in"
+                      onClick={() => setZoomLevel((z) => Math.min(2.0, z + 0.15))}
+                      className="p-1 hover:text-white"
+                      title="Zoom In"
                     >
                       <ZoomIn className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => setZoomLevel(1)}
+                      className="p-1 hover:text-white border-l border-purple-500/20 ml-1 pl-1.5"
+                      title="Reset Zoom"
+                    >
+                      <RotateCcw className="w-3 h-3" />
                     </button>
                   </div>
 
                   <button
                     onClick={() => setActiveCert(null)}
-                    aria-label="Close modal"
-                    className="p-1.5 rounded-lg bg-[#151a33] text-slate-300 hover:text-white hover:bg-purple-600/30 transition-colors"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-purple-500/20 transition-colors"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
               </div>
 
-              {/* Modal Body */}
+              {/* Modal Body: As-Is Certificate View */}
               <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
                 {/* White Paper Certificate Preview */}
                 <div className="w-full bg-white rounded-xl overflow-hidden p-2 sm:p-3 shadow-inner border border-slate-200 flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
@@ -415,71 +420,70 @@ export function Certifications() {
                 </div>
 
                 {/* Title & Metadata */}
-                <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white">
-                    {activeCert.title}
-                  </h3>
-                  
-                  {/* Meta Details Row */}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 mt-2">
-                    <span className="flex items-center space-x-1">
-                      <Building className="w-3.5 h-3.5 text-purple-400" />
-                      <span>{activeCert.issuer}</span>
-                    </span>
-                    <span className="flex items-center space-x-1">
-                      <Calendar className="w-3.5 h-3.5 text-purple-400" />
-                      <span>{activeCert.formattedDate || activeCert.issueDate}</span>
-                    </span>
-                    <span className="flex items-center space-x-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Credential ID: <strong className="font-mono text-purple-300">{activeCert.credentialId || "VERIFIED"}</strong></span>
+                <div className="space-y-3 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                      {activeCert.title}
+                    </h3>
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold w-fit">
+                      <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>{activeCert.credentialId || "Verified Credential"}</span>
                     </span>
                   </div>
-                </div>
 
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {activeCert.summary}
-                </p>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                    <div className="flex items-center space-x-1.5">
+                      <Building className="w-4 h-4 text-purple-400" />
+                      <span>{activeCert.issuer}</span>
+                    </div>
+                    <div className="flex items-center space-x-1.5">
+                      <Calendar className="w-4 h-4 text-purple-400" />
+                      <span>{activeCert.formattedDate || activeCert.issueDate}</span>
+                    </div>
+                  </div>
 
-                {/* Skills tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {activeCert.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#151a33] text-purple-300 border border-purple-500/20"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                    {activeCert.summary}
+                  </p>
+
+                  {/* Skills badges */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {activeCert.skills.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2.5 py-1 rounded-lg bg-[#141935] text-[11px] font-mono text-purple-300 border border-purple-500/20"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Modal Actions Footer matching screenshot */}
-              <div className="p-4 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-3 bg-[#080b18]/80">
-                <a
-                  href={getFileUrl(activeCert.pdfFile || activeCert.certificateFile)}
-                  download
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:from-purple-500 hover:to-indigo-500 transition-all hover:scale-[1.02]"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </a>
+              {/* Modal Footer: View-Only Actions */}
+              <div className="flex items-center justify-between px-6 py-4 border-t border-purple-500/20 bg-[#090c1a]">
+                <div className="text-xs text-slate-400">
+                  Recipient: <span className="text-white font-semibold">Vighnesh Kulkarni</span>
+                </div>
 
-                <div className="flex items-center space-x-2">
-                  <a
-                    href={activeCert.verificationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-[#151a33] hover:bg-[#1f274a] border border-purple-500/30 transition-all"
-                  >
-                    <span>Verify Credential</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                <div className="flex items-center space-x-3">
+                  {/* External Verify Link */}
+                  {activeCert.verificationUrl && (
+                    <a
+                      href={activeCert.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-cyan-300 bg-[#121835] hover:bg-[#1a234d] border border-cyan-400/30 transition-all shadow-sm"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Verify Credential</span>
+                    </a>
+                  )}
 
+                  {/* Close Button */}
                   <button
                     onClick={() => setActiveCert(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                    className="px-5 py-2.5 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-md shadow-purple-500/25 transition-all"
                   >
                     Close
                   </button>
