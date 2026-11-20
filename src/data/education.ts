@@ -15,8 +15,8 @@ export interface EducationItem {
 
 export const educationData: EducationItem[] = [
   {
-    id: "dypcoei-be",
-    degree: "Bachelor of Engineering (B.E.)",
+    id: "dypcoei-btech",
+    degree: "Bachelor of Technology (B.Tech)",
     fieldOfStudy: "Computer Engineering",
     institution: "Dr. D. Y. Patil College of Engineering and Innovation",
     location: "Pune, Maharashtra, India",
@@ -42,11 +42,11 @@ export const educationData: EducationItem[] = [
     isCurrent: true
   },
   {
-    id: "hsc-school",
+    id: "hsc-sgm-college",
     degree: "Higher Secondary Certificate (HSC)",
     fieldOfStudy: "Science Stream (PCM)",
-    institution: "Junior College of Science",
-    location: "Maharashtra, India",
+    institution: "SGM College, Karad (Sadguru Gadage Maharaj College)",
+    location: "Karad, Maharashtra, India",
     startYear: "2020",
     endYear: "2022",
     grade: "Distinction",

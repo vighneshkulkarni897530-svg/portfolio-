@@ -39,7 +39,7 @@ export const profileData: ProfileData = {
   ],
   location: "Pune, Maharashtra, India",
   college: "Dr. D. Y. Patil College of Engineering and Innovation, Pune",
-  degree: "Bachelor of Engineering in Computer Engineering",
+  degree: "Bachelor of Technology (B.Tech) in Computer Engineering",
   graduationYear: "2026",
   email: "vighneshkulkarni897530@gmail.com",
   github: "https://github.com/vighneshkulkarni897530-svg",

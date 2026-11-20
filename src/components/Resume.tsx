@@ -98,13 +98,13 @@ export function Resume() {
               </h4>
               <div className="p-4 rounded-xl bg-[#0e1326] border border-purple-500/20 space-y-1">
                 <div className="font-bold text-sm text-white">
-                  B.E. in Computer Engineering
+                  B.Tech in Computer Engineering
                 </div>
                 <div className="text-xs text-slate-300">
                   Dr. D. Y. Patil College of Engineering & Innovation, Pune
                 </div>
                 <div className="text-[11px] font-mono text-purple-400">
-                  2023 - 2027 (Expected)
+                  2022 - 2026 (Pursuing)
                 </div>
               </div>
             </div>

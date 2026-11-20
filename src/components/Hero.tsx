@@ -166,7 +166,7 @@ export function Hero() {
                       {profileData.name}
                     </h3>
                     <p className="text-xs text-purple-400 font-medium">
-                      B.E. Computer Engineering
+                      B.Tech Computer Engineering
                     </p>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       Dr. D. Y. Patil College of Eng. & Innovation
