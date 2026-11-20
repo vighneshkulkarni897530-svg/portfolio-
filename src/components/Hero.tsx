@@ -37,7 +37,7 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
             {/* Status Pill Badge matching screenshot aesthetic */}
@@ -127,6 +127,7 @@ export function Hero() {
               </a>
               <a
                 href={profileData.vercel}
+
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Vercel Projects"

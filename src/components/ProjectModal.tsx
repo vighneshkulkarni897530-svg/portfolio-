@@ -100,13 +100,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </a>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070a1a]">
+          <div className="relative w-full h-[360px] sm:h-[460px] overflow-hidden bg-[#070a1a]">
+            {/* Fallback image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={project.image}
               alt={`${project.title} interface preview`}
-              className="w-full h-full object-cover object-top"
-              loading="eager"
+              className="absolute inset-0 w-full h-full object-cover object-top opacity-30 pointer-events-none"
+              loading="lazy"
+            />
+
+            {/* Live Interactive Web Viewport */}
+            <iframe
+              src={project.liveDemoUrl}
+              title={`${project.title} live interactive preview`}
+              className="w-full h-full border-0 relative z-10"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             />
           </div>
         </div>

@@ -112,13 +112,16 @@ export function Projects() {
                 className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-5 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Preview Canvas: Real Project View in Browser Chrome */}
-                  <div
-                    onClick={() => setActiveProject(project)}
-                    className="relative w-full h-48 rounded-xl bg-[#090d20] border border-purple-500/20 overflow-hidden mb-4 cursor-pointer group/thumb flex flex-col select-none shadow-inner"
+                  {/* Top Preview Box: Live Web Look Embedded & Click to Open Live Web */}
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Click to open live ${project.title}`}
+                    className="relative w-full h-52 rounded-xl bg-[#090d20] border border-purple-500/25 hover:border-purple-400/80 overflow-hidden mb-4 cursor-pointer group/thumb flex flex-col select-none shadow-lg transition-all"
                   >
                     {/* Mini Browser Bar Header */}
-                    <div className="h-7 px-3 bg-[#0d122b]/95 border-b border-purple-500/20 flex items-center justify-between z-10">
+                    <div className="h-7 px-3 bg-[#0d122b]/95 border-b border-purple-500/20 flex items-center justify-between z-10 flex-shrink-0">
                       {/* Traffic lights */}
                       <div className="flex items-center space-x-1.5">
                         <span className="w-2 h-2 rounded-full bg-rose-500/80 inline-block" />
@@ -127,62 +130,67 @@ export function Projects() {
                       </div>
 
                       {/* URL Badge */}
-                      <div className="px-2.5 py-0.5 rounded-md bg-[#070a18] border border-purple-500/20 flex items-center space-x-1 text-[10px] font-mono text-purple-300 max-w-[180px] truncate">
+                      <div className="px-2.5 py-0.5 rounded-md bg-[#070a18] border border-purple-500/20 flex items-center space-x-1 text-[10px] font-mono text-purple-300 max-w-[170px] truncate">
                         <span className="text-[9px] text-emerald-400">🔒</span>
                         <span className="truncate">
                           {project.liveDemoUrl.replace("https://", "").replace(/\/$/, "")}
                         </span>
                       </div>
 
-                      {/* Live Indicator */}
-                      <div className="flex items-center space-x-1">
+                      {/* Live Indicator & Open Icon */}
+                      <div className="flex items-center space-x-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-[9px] font-mono text-emerald-400 font-bold uppercase">LIVE</span>
+                        <ExternalLink className="w-3 h-3 text-purple-400 group-hover/thumb:text-cyan-300 transition-colors" />
                       </div>
                     </div>
 
-                    {/* Project View Image */}
+                    {/* Live Web Viewport (Actual Web Look Visible) */}
                     <div className="relative flex-1 w-full overflow-hidden bg-[#070a1a]">
+                      {/* High-res snapshot backdrop for instant rendering */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={project.image}
                         alt={`${project.title} live interface preview`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-[1.03]"
+                        className="absolute inset-0 w-full h-full object-cover object-top opacity-40 pointer-events-none"
                         loading="lazy"
                       />
 
+                      {/* Live Scaled Embedded Website Iframe */}
+                      <iframe
+                        src={project.liveDemoUrl}
+                        title={`${project.title} live web look`}
+                        className="w-[1280px] h-[800px] border-0 pointer-events-none origin-top-left absolute top-0 left-0"
+                        style={{
+                          transform: "scale(0.31)",
+                          width: "323%",
+                          height: "323%"
+                        }}
+                        loading="lazy"
+                        sandbox="allow-scripts allow-same-origin"
+                      />
+
                       {/* Status badge */}
-                      <div className="absolute top-2 right-2 z-10">
+                      <div className="absolute top-2 right-2 z-10 pointer-events-none">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[9px] font-bold border shadow-md backdrop-blur-md ${
                             project.status === "Completed"
-                              ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/40"
-                              : "bg-amber-950/80 text-amber-300 border-amber-500/40"
+                              ? "bg-emerald-950/90 text-emerald-300 border-emerald-500/40"
+                              : "bg-amber-950/90 text-amber-300 border-amber-500/40"
                           }`}
                         >
                           {project.status}
                         </span>
                       </div>
 
-                      {/* Quick view hover overlay */}
-                      <div className="absolute inset-0 bg-[#070a1acc]/70 backdrop-blur-[2px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                        <span className="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg border border-purple-400/50 transform translate-y-1 group-hover/thumb:translate-y-0 transition-transform">
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>View Details</span>
-                        </span>
-                        <a
-                          href={project.liveDemoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="px-3 py-1.5 rounded-xl bg-[#151a33] text-purple-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg border border-purple-400/40 hover:bg-purple-900/50 transition-colors"
-                        >
+                      {/* Hover Overlay: Click to Open Web */}
+                      <div className="absolute inset-0 bg-[#070a1a]/65 backdrop-blur-[1px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                        <span className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white text-xs font-semibold flex items-center gap-2 shadow-2xl border border-purple-300/40 transform translate-y-1.5 group-hover/thumb:translate-y-0 transition-transform">
+                          <span>Open Live Web</span>
                           <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Live Demo</span>
-                        </a>
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  </a>
 
                   {/* Title & Tagline */}
                   <h3
