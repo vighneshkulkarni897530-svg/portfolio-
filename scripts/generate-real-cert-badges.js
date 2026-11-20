@@ -165,3 +165,4 @@ createCertificateSVG(
 );
 
 console.log("Generated preview SVG badges for all 8 uploaded certificates");
+

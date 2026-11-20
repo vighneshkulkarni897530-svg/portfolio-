@@ -283,3 +283,4 @@ createCertificatePDF(
 );
 
 console.log("Successfully created certificates in public/certificates/ (PNG & PDF)");
+

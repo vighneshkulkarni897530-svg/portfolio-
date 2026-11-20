@@ -50,7 +50,11 @@ const config: Config = {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    // Support custom light: variant alongside standard dark:
+    function ({ addVariant }: any) {
+      addVariant("light", ".light &");
+    },
+  ],
 };
 export default config;
-

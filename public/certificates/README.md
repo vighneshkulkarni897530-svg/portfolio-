@@ -50,3 +50,4 @@ The website will automatically:
 2. Render a card preview with quick-view controls.
 3. Open an interactive PDF reader or image lightbox when clicked.
 4. Provide instant "Download Certificate" and "Open in New Tab" buttons!
+
