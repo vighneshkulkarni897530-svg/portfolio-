@@ -109,8 +109,15 @@ export function AiAssistant() {
     }
 
     // Certifications
-    if (q.includes("certif") || q.includes("pearson") || q.includes("course")) {
-      return `Vighnesh holds verified credentials including 'Introduction to Python: Learn How to Program Today with Python' by Pearson, alongside specialized certifications in Generative AI architectures and Full-Stack Engineering.`;
+    if (q.includes("certif") || q.includes("pearson") || q.includes("nasscom") || q.includes("course") || q.includes("nptel")) {
+      return `Vighnesh holds verified credentials including:
+• 'Introduction to Python: Learn How to Program Today with Python' by Pearson
+• 'AI Specialist - BFSI' Virtual Internship by NASSCOM
+• 'C & C++ Programming' (Grade A+) by Imarticus Learning
+• 'Digital Marketing in the AI Era' (84% Elite) by NPTEL
+• 'Business Communication' (Grade A+) by Imarticus Learning
+• VORTEXA 3.0 National Hackathon Certificate
+You can inspect and view the full PDF documents directly in the Certifications section!`;
     }
 
     // Contact

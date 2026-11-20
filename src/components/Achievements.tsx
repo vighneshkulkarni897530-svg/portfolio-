@@ -10,7 +10,9 @@ import {
   Layers,
   Code,
   Users,
-  Compass
+  Compass,
+  FileText,
+  ExternalLink
 } from "lucide-react";
 
 export function Achievements() {
@@ -99,13 +101,26 @@ export function Achievements() {
                   </div>
                 </div>
 
-                {/* Verification footnote */}
-                {item.verificationNote && (
-                  <div className="pt-4 border-t border-white/10 light:border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-                    <span>Status:</span>
-                    <span className="font-mono text-emerald-400">{item.verificationNote}</span>
-                  </div>
-                )}
+                {/* Footer with verification note & PDF link */}
+                <div className="pt-4 border-t border-white/10 light:border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  {item.verificationNote && (
+                    <span className="font-mono text-emerald-400">
+                      {item.verificationNote}
+                    </span>
+                  )}
+                  {item.certificatePdf && (
+                    <a
+                      href={item.certificatePdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white border border-blue-500/30 font-semibold transition-all"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>View PDF</span>
+                      <ExternalLink className="w-3 h-3 ml-0.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             );
           })}
@@ -114,4 +129,3 @@ export function Achievements() {
     </section>
   );
 }
-

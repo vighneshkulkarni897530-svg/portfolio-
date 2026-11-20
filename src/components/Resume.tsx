@@ -188,6 +188,32 @@ export function Resume() {
               </div>
             </div>
           </div>
+
+          {/* Key Verified Credentials */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3 flex items-center space-x-2">
+              <Award className="w-4 h-4" />
+              <span>Verified Certifications</span>
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div className="p-2.5 rounded-lg bg-slate-900/40 light:bg-slate-50 border border-white/5 light:border-slate-200 flex items-center justify-between">
+                <span className="font-medium text-white light:text-slate-900">Introduction to Python &bull; Pearson</span>
+                <span className="text-[10px] font-mono text-emerald-400">Verified</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/40 light:bg-slate-50 border border-white/5 light:border-slate-200 flex items-center justify-between">
+                <span className="font-medium text-white light:text-slate-900">AI Specialist - BFSI &bull; NASSCOM</span>
+                <span className="text-[10px] font-mono text-emerald-400">Virtual Internship</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/40 light:bg-slate-50 border border-white/5 light:border-slate-200 flex items-center justify-between">
+                <span className="font-medium text-white light:text-slate-900">C & C++ Programming (Grade A+) &bull; Imarticus</span>
+                <span className="text-[10px] font-mono text-emerald-400">Grade A+</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/40 light:bg-slate-50 border border-white/5 light:border-slate-200 flex items-center justify-between">
+                <span className="font-medium text-white light:text-slate-900">Digital Marketing in AI Era &bull; NPTEL</span>
+                <span className="text-[10px] font-mono text-emerald-400">84% Elite</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

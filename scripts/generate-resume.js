@@ -76,9 +76,15 @@ BT
 /F2 10 Tf
 (- Smart India Hackathon (SIH) Participant - Ministry of Education Govt. of India) Tj
 0 -14 Td
-(- Introduction to Python: Learn How to Program Today with Python - Pearson) Tj
+(- Introduction to Python: Learn How to Program Today with Python - Pearson / LinkedIn) Tj
 0 -14 Td
-(- Active participant in collegiate coding competitions and AI developer symposiums) Tj
+(- AI Specialist - BFSI Virtual Internship Certificate - NASSCOM) Tj
+0 -14 Td
+(- C & C++ Programming (Grade A+) - Imarticus Learning) Tj
+0 -14 Td
+(- Digital Marketing in the AI Era (84% Elite) - NPTEL / Ministry of Education) Tj
+0 -14 Td
+(- VORTEXA 3.0 National Hackathon & DYP / Zeal Eureka Technical Competitions) Tj
 ET
 `.trim();
 

@@ -8,6 +8,7 @@ export interface AchievementItem {
   highlights: string[];
   badgeText: string;
   verificationNote?: string;
+  certificatePdf?: string; // Connected directly to the uploaded certificate PDF!
 }
 
 export const achievementsData: AchievementItem[] = [
@@ -28,6 +29,57 @@ export const achievementsData: AchievementItem[] = [
     verificationNote: "Verified SIH Team Participation"
   },
   {
+    id: "vortexa-hackathon",
+    title: "VORTEXA 3.0 National Hackathon Participant",
+    category: "Hackathon",
+    organization: "Vortexa Hackathon Committee",
+    date: "2026",
+    description:
+      "Participated in the competitive VORTEXA 3.0 national hackathon, developing practical software prototypes and pitching solutions to engineering judges.",
+    highlights: [
+      "Rapidly developed and pitched a functional application prototype under intensive hackathon timelines",
+      "Integrated full-stack web technologies, modern responsive UX, and backend API endpoints",
+      "Collaborated on feature prioritization and competitive software presentation"
+    ],
+    badgeText: "Hackathon Participant",
+    verificationNote: "Certificate Uploaded in public/certificates/vortexa3-hackathon.pdf",
+    certificatePdf: "/certificates/vortexa3-hackathon.pdf"
+  },
+  {
+    id: "dyp-eureka-innovation",
+    title: "DYP Eureka Technical Symposium & Project Competition",
+    category: "Competition",
+    organization: "Dr. D. Y. Patil Group of Institutions",
+    date: "2026",
+    description:
+      "Selected participant at the DYP Eureka technical symposium, presenting engineering projects and technological innovations to collegiate panels.",
+    highlights: [
+      "Showcased technical projects focusing on computer engineering innovation and practical utility",
+      "Engaged in technical evaluations and peer-to-peer design reviews with faculty and industry guests",
+      "Awarded certificate of technical presentation and merit"
+    ],
+    badgeText: "Technical Symposium",
+    verificationNote: "Certificate Uploaded in public/certificates/dyp-eureka.pdf",
+    certificatePdf: "/certificates/dyp-eureka.pdf"
+  },
+  {
+    id: "zeal-eureka-competition",
+    title: "Zeal Eureka Technical Competition & Exhibition",
+    category: "Competition",
+    organization: "Zeal College of Engineering & Research",
+    date: "2026",
+    description:
+      "Participated in the Zeal Eureka inter-college technical competition and project exhibition showcasing applied software engineering.",
+    highlights: [
+      "Exhibited engineering implementations and algorithmic problem solving",
+      "Demonstrated system architecture, UI design, and responsive web paradigms",
+      "Awarded official certificate of participation"
+    ],
+    badgeText: "Project Exhibition",
+    verificationNote: "Certificate Uploaded in public/certificates/zeal-eureka.pdf",
+    certificatePdf: "/certificates/zeal-eureka.pdf"
+  },
+  {
     id: "technical-innovation",
     title: "Innovative Engineering Project Deployments",
     category: "Innovation",
@@ -44,36 +96,20 @@ export const achievementsData: AchievementItem[] = [
     verificationNote: "Active Open-Source & Portfolio Projects"
   },
   {
-    id: "coding-competitions",
-    title: "Collegiate & Online Coding Competitions",
-    category: "Competition",
-    organization: "Competitive Programming Platforms & Tech Fests",
-    date: "2022 - Present",
-    description:
-      "Regularly engaged in algorithmic problem-solving contests, timed coding sprints, and collegiate technical symposiums focusing on Data Structures and Algorithms.",
-    highlights: [
-      "Solved diverse algorithmic challenges involving graph theory, dynamic programming, and optimization",
-      "Demonstrated proficiency in Python, C++, and efficient algorithm design under time pressure",
-      "Continuously honing competitive programming skills across platforms"
-    ],
-    badgeText: "Problem Solving",
-    verificationNote: "Verified Collegiate Participation"
-  },
-  {
     id: "workshops-training",
-    title: "Advanced Technical Workshops & Hands-on Seminars",
+    title: "NASSCOM & Advanced Industry Virtual Internships",
     category: "Workshop",
-    organization: "Academic Institutions & Industry Experts",
-    date: "2023 - 2024",
+    organization: "NASSCOM & Academic Partners",
+    date: "2026",
     description:
-      "Attended rigorous workshops covering Artificial Intelligence, Full-Stack System Design, Cloud Deployments, and Modern Application Security practices.",
+      "Completed intensive industry-aligned training including NASSCOM's AI Specialist - BFSI program covering machine learning, risk analytics, and fraud detection.",
     highlights: [
-      "Completed hands-on practical labs on Generative AI pipelines and LLM inference optimization",
-      "Participated in deep-dive sessions on relational schema design and API performance tuning",
-      "Engaged with senior software engineers and industry mentors to adopt enterprise best practices"
+      "Hands-on immersion in AI for financial services and banking risk detection systems",
+      "Mastered data analytics workflows for high-volume enterprise BFSI applications",
+      "Awarded official certificate of completion from NASSCOM"
     ],
-    badgeText: "Continuous Learning",
-    verificationNote: "Verified Workshop Attendee"
+    badgeText: "Industry Certified",
+    verificationNote: "Certificate Uploaded in public/certificates/nasscom-ai-specialist.pdf",
+    certificatePdf: "/certificates/nasscom-ai-specialist.pdf"
   }
 ];
-
