@@ -116,7 +116,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.supportsIframe ? (
               <iframe
                 src={
-                  project.id === "wepsun-engineering" || project.id === "restaurant-portal"
+                  project.id === "restaurant-portal"
                     ? `/api/preview?url=${encodeURIComponent(project.liveDemoUrl)}`
                     : project.liveDemoUrl
                 }

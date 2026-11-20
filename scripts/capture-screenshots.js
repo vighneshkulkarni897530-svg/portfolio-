@@ -7,11 +7,7 @@ const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const targets = [
   {
     name: 'restaurant-portal',
-    url: 'https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/'
-  },
-  {
-    name: 'wepsun-engineering',
-    url: 'https://wepsun-am2ofsfwk-vb-developer.vercel.app/'
+    url: 'https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/menu?table=tbl_palms_02_b8e2'
   },
   {
     name: 'railway-train-schedule',
@@ -62,7 +58,7 @@ for (const target of targets) {
   const result = spawnSync(chromePath, args, { timeout: 30000 });
   if (fs.existsSync(outFile)) {
     const stats = fs.statSync(outFile);
-    console.log(`✓ Saved ${target.name}.png (${stats.size} bytes, modified: ${stats.mtime})`);
+    console.log(`✓ Saved ${target.name}.png (${stats.size} bytes)`);
   } else {
     console.log(`✗ Failed to save ${target.name}.png`);
     if (result.error) console.error(result.error);

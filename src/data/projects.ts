@@ -316,50 +316,12 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2024",
     githubUrl: "https://github.com/vighneshkulkarni/restaurant-frontend",
-    liveDemoUrl: "https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/",
+    liveDemoUrl: "https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/menu?table=tbl_palms_02_b8e2",
     featured: true,
     metrics: [
       { label: "Order Flow", value: "End-to-End" },
       { label: "Deployment", value: "Vercel Production" },
       { label: "Menu Categories", value: "Multi-Course" }
-    ]
-  },
-  {
-    id: "wepsun-engineering",
-    title: "Wepsun Engineering Solutions",
-    subtitle: "Smart Lift Service Operations Portal (AMC & Maintenance)",
-    image: "/images/projects/wepsun-engineering.png",
-    supportsIframe: true,
-    description:
-      "Enterprise lift maintenance and Annual Maintenance Contract (AMC) management platform with technician dispatch, service checklists, and breakdown ticket reporting.",
-    longDescription:
-      "Wepsun Engineering Solutions streamlines field operations for elevator engineering firms. It transforms paper-based service cards and manual logs into a high-visibility digital platform, ensuring prompt fault dispatch, statutory compliance tracking, preventive maintenance cycles, and customer satisfaction.",
-    problemStatement:
-      "Commercial lift maintenance companies struggle with missed routine inspection schedules, delayed breakdown response times, and fragmented paper records between facility managers and field technicians.",
-    solutionArchitecture: [
-      "React-powered web portal providing dispatchers with live technician availability and task queues.",
-      "Node.js & Express RESTful API server handling high-throughput ticket lifecycles and notifications.",
-      "PostgreSQL relational database with normalized schema for client buildings, elevator serials, and AMC contracts.",
-      "Automated service report generation delivering digital sign-off records to clients upon ticket closure."
-    ],
-    keyFeatures: [
-      "Automated AMC renewal reminders and contract lifecycle tracker",
-      "Smart technician assignment based on proximity, pending workloads, and skillset",
-      "Mobile-friendly service inspection checklists with mandatory photo validation",
-      "Breakdown complaint escalation engine with SLA countdown timer",
-      "Executive analytics dashboard reporting Mean Time to Resolution (MTTR)"
-    ],
-    technologies: ["React", "Node.js", "Express.js", "PostgreSQL", "Tailwind CSS"],
-    category: "Full-Stack",
-    status: "Completed",
-    year: "2023",
-    githubUrl: "https://github.com/vighneshkulkarni/wepsun-engineering",
-    liveDemoUrl: "https://wepsun-am2ofsfwk-vb-developer.vercel.app/",
-    featured: false,
-    metrics: [
-      { label: "Field Ticket Tracking", value: "100% Digital" },
-      { label: "SLA Compliance", value: "95%+" },
-      { label: "AMC Record Accuracy", value: "99.9%" }
     ]
   }
 ];

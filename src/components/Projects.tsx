@@ -12,7 +12,6 @@ import {
   Sparkles,
   ShieldAlert,
   ShoppingCart,
-  Wrench,
   TrendingUp,
   Box,
   Eye,
@@ -45,8 +44,6 @@ export function Projects() {
         return ShieldAlert;
       case "renthub":
         return ShoppingCart;
-      case "wepsun-engineering":
-        return Wrench;
       case "finnews-ai":
         return TrendingUp;
       case "digital-twin-ulpin":
@@ -161,7 +158,7 @@ export function Projects() {
                       {project.supportsIframe && (
                         <iframe
                           src={
-                            project.id === "wepsun-engineering" || project.id === "restaurant-portal"
+                            project.id === "restaurant-portal"
                               ? `/api/preview?url=${encodeURIComponent(project.liveDemoUrl)}`
                               : project.liveDemoUrl
                           }
