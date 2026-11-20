@@ -14,6 +14,7 @@ export interface Project {
   image: string;
   githubUrl?: string;
   liveDemoUrl: string;
+  supportsIframe?: boolean;
   featured: boolean;
   metrics?: { label: string; value: string }[];
 }
@@ -24,6 +25,7 @@ export const projectsData: Project[] = [
     title: "LeakLock AI / PromptShield",
     subtitle: "AI Security & Data Protection Platform (VORTEXA 3.0)",
     image: "/images/projects/promptshield.png",
+    supportsIframe: true,
     description:
       "Advanced AI security safeguard platform built during the VORTEXA 3.0 National Hackathon to detect prompt injections, prevent indirect instructions, and mitigate sensitive data leakage.",
     longDescription:
@@ -61,6 +63,7 @@ export const projectsData: Project[] = [
     title: "FinNews AI",
     subtitle: "Financial News Simplifier & Sentiment Analyzer",
     image: "/images/projects/finnews-ai.png",
+    supportsIframe: true,
     description:
       "AI-driven financial intelligence synthesizer converting dense economic reports, filings, and earnings into clear, jargon-free market takeaways with sentiment tracking.",
     longDescription:
@@ -98,6 +101,7 @@ export const projectsData: Project[] = [
     title: "3D Cadastre & ULPIN Digital Twin",
     subtitle: "Smart Property Verification & Vertical 3D Land Modeling",
     image: "/images/projects/digital-twin-ulpin.png",
+    supportsIframe: true,
     description:
       "Interactive 3D digital twin system visualizing geospatial land parcels, vertical property stratification, and cadastral boundaries mapped to Unique Land Parcel Identification Numbers.",
     longDescription:
@@ -135,6 +139,7 @@ export const projectsData: Project[] = [
     title: "RentHub 2.0",
     subtitle: "Local Rental Marketplace & Multi-Vendor Shop Portal",
     image: "/images/projects/renthub.png",
+    supportsIframe: true,
     description:
       "Full-stack digital rental marketplace connecting equipment owners and local shops with verified renters for short-term tool, gear, and product rentals.",
     longDescription:
@@ -172,6 +177,7 @@ export const projectsData: Project[] = [
     title: "8086 Microprocessor Architecture Simulator",
     subtitle: "Interactive Assembly Execution & CPU Architecture Visualizer",
     image: "/images/projects/microprocessor-8086.png",
+    supportsIframe: true,
     description:
       "Interactive web-based educational simulator modeling the Intel 8086 microprocessor internal registers, memory segmentation, ALU operations, and assembly instruction cycles.",
     longDescription:
@@ -209,6 +215,7 @@ export const projectsData: Project[] = [
     title: "Voice of Village (Gram Panchayat Samasya Nivaran)",
     subtitle: "Civic Public Grievance Redressal & Rural Governance Portal",
     image: "/images/projects/voice-of-village.png",
+    supportsIframe: true,
     description:
       "Civic governance platform built for Maharashtra Gram Panchayats enabling rural residents to submit public infrastructure grievances, track resolution stages, and receive verified administrative updates.",
     longDescription:
@@ -246,6 +253,7 @@ export const projectsData: Project[] = [
     title: "Railway Train Schedule System",
     subtitle: "Live Train Timetable & Transit Route Tracking Management",
     image: "/images/projects/railway-train-schedule.png",
+    supportsIframe: true,
     description:
       "Interactive railway timetable and transit schedule management platform providing real-time route inspection, station stops, arrival/departure timelines, and platform assignments.",
     longDescription:
@@ -283,6 +291,7 @@ export const projectsData: Project[] = [
     title: "Restaurant Management & Ordering Platform",
     subtitle: "Full-Stack Food Ordering & Kitchen Operations Portal",
     image: "/images/projects/restaurant-portal.png",
+    supportsIframe: false,
     description:
       "Modern restaurant ordering and dining management web application featuring digital menus, cart checkout, kitchen order tickets (KOT), and table reservations.",
     longDescription:
@@ -318,8 +327,9 @@ export const projectsData: Project[] = [
   {
     id: "wepsun-engineering",
     title: "Wepsun Engineering Solutions",
-    subtitle: "Elevator AMC & Maintenance Operations Platform",
+    subtitle: "Smart Lift Service Operations Portal (AMC & Maintenance)",
     image: "/images/projects/wepsun-engineering.png",
+    supportsIframe: false,
     description:
       "Enterprise lift maintenance and Annual Maintenance Contract (AMC) management platform with technician dispatch, service checklists, and breakdown ticket reporting.",
     longDescription:
@@ -344,7 +354,7 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2023",
     githubUrl: "https://github.com/vighneshkulkarni/wepsun-engineering",
-    liveDemoUrl: "https://vercel.com/vb-developer",
+    liveDemoUrl: "https://wepsun-am2ofsfwk-vb-developer.vercel.app/",
     featured: false,
     metrics: [
       { label: "Field Ticket Tracking", value: "100% Digital" },

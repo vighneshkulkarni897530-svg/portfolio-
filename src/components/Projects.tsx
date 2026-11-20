@@ -146,28 +146,32 @@ export function Projects() {
 
                     {/* Live Web Viewport (Actual Web Look Visible) */}
                     <div className="relative flex-1 w-full overflow-hidden bg-[#070a1a]">
-                      {/* High-res snapshot backdrop for instant rendering */}
+                      {/* High-res snapshot backdrop */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={project.image}
                         alt={`${project.title} live interface preview`}
-                        className="absolute inset-0 w-full h-full object-cover object-top opacity-40 pointer-events-none"
+                        className={`absolute inset-0 w-full h-full object-cover object-top pointer-events-none transition-opacity duration-300 ${
+                          project.supportsIframe ? "opacity-40" : "opacity-100"
+                        }`}
                         loading="lazy"
                       />
 
-                      {/* Live Scaled Embedded Website Iframe */}
-                      <iframe
-                        src={project.liveDemoUrl}
-                        title={`${project.title} live web look`}
-                        className="w-[1280px] h-[800px] border-0 pointer-events-none origin-top-left absolute top-0 left-0"
-                        style={{
-                          transform: "scale(0.31)",
-                          width: "323%",
-                          height: "323%"
-                        }}
-                        loading="lazy"
-                        sandbox="allow-scripts allow-same-origin"
-                      />
+                      {/* Live Scaled Embedded Website Iframe (Only for sites permitting iframe embedding) */}
+                      {project.supportsIframe && (
+                        <iframe
+                          src={project.liveDemoUrl}
+                          title={`${project.title} live web look`}
+                          className="w-[1280px] h-[800px] border-0 pointer-events-none origin-top-left absolute top-0 left-0"
+                          style={{
+                            transform: "scale(0.31)",
+                            width: "323%",
+                            height: "323%"
+                          }}
+                          loading="lazy"
+                          sandbox="allow-scripts allow-same-origin"
+                        />
+                      )}
 
                       {/* Status badge */}
                       <div className="absolute top-2 right-2 z-10 pointer-events-none">

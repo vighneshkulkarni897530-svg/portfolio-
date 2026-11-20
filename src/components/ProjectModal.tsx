@@ -106,18 +106,34 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <img
               src={project.image}
               alt={`${project.title} interface preview`}
-              className="absolute inset-0 w-full h-full object-cover object-top opacity-30 pointer-events-none"
+              className={`absolute inset-0 w-full h-full object-cover object-top pointer-events-none transition-opacity duration-300 ${
+                project.supportsIframe ? "opacity-30" : "opacity-100"
+              }`}
               loading="lazy"
             />
 
-            {/* Live Interactive Web Viewport */}
-            <iframe
-              src={project.liveDemoUrl}
-              title={`${project.title} live interactive preview`}
-              className="w-full h-full border-0 relative z-10"
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-            />
+            {/* Live Interactive Web Viewport (when permitted) */}
+            {project.supportsIframe ? (
+              <iframe
+                src={project.liveDemoUrl}
+                title={`${project.title} live interactive preview`}
+                className="w-full h-full border-0 relative z-10"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              />
+            ) : (
+              <div className="absolute bottom-4 right-4 z-10">
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-purple-600/90 hover:bg-purple-600 text-white text-xs font-semibold flex items-center gap-2 shadow-lg backdrop-blur-md transition-all"
+                >
+                  <span>Open Live Project</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
