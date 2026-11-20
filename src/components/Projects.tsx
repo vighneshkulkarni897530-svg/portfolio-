@@ -15,7 +15,11 @@ import {
   Wrench,
   TrendingUp,
   Box,
-  Eye
+  Eye,
+  Cpu,
+  Landmark,
+  Compass,
+  UtensilsCrossed
 } from "lucide-react";
 
 export function Projects() {
@@ -47,6 +51,14 @@ export function Projects() {
         return TrendingUp;
       case "digital-twin-ulpin":
         return Box;
+      case "microprocessor-8086":
+        return Cpu;
+      case "voice-of-village":
+        return Landmark;
+      case "railway-train-schedule":
+        return Compass;
+      case "restaurant-portal":
+        return UtensilsCrossed;
       default:
         return Layers;
     }
