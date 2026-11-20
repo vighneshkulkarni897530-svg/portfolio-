@@ -103,6 +103,18 @@ export function Footer() {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
+                href={profileData.vercel}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Vercel Projects"
+                title="Vercel Projects"
+                className="p-2.5 rounded-xl bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400 transition-colors flex items-center justify-center"
+              >
+                <svg className="w-4 h-4 fill-current text-white" viewBox="0 0 76 65">
+                  <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+                </svg>
+              </a>
+              <a
                 href={`mailto:${profileData.email}`}
                 aria-label="Email"
                 className="p-2.5 rounded-xl bg-[#0e1326] text-purple-400 hover:text-white border border-purple-500/20 hover:border-purple-400 transition-colors"

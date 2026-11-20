@@ -46,7 +46,7 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2024",
     githubUrl: "https://github.com/vighneshkulkarni/promptshield", // Configurable placeholder
-    liveDemoUrl: "https://promptshield-demo.vercel.app", // Configurable placeholder
+    liveDemoUrl: "https://vercel.com/vb-developer", // Vercel live project
     featured: true,
     metrics: [
       { label: "Threat Detection Rate", value: "98.4%" },
@@ -82,7 +82,7 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2024",
     githubUrl: "https://github.com/vighneshkulkarni/renthub", // Configurable placeholder
-    liveDemoUrl: "https://renthub-platform.vercel.app", // Configurable placeholder
+    liveDemoUrl: "https://vercel.com/vb-developer", // Vercel live project
     featured: true,
     metrics: [
       { label: "Search Response", value: "< 120ms" },
@@ -118,7 +118,7 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2023",
     githubUrl: "https://github.com/vighneshkulkarni/wepsun-engineering", // Configurable placeholder
-    liveDemoUrl: "https://wepsun-engineering.vercel.app", // Configurable placeholder
+    liveDemoUrl: "https://vercel.com/vb-developer", // Vercel live project
     featured: true,
     metrics: [
       { label: "Field Ticket Tracking", value: "100% Digital" },
@@ -154,7 +154,7 @@ export const projectsData: Project[] = [
     status: "Completed",
     year: "2024",
     githubUrl: "https://github.com/vighneshkulkarni/finnews-ai", // Configurable placeholder
-    liveDemoUrl: "https://finnews-ai.vercel.app", // Configurable placeholder
+    liveDemoUrl: "https://vercel.com/vb-developer", // Vercel live project
     featured: true,
     metrics: [
       { label: "Summarization Speed", value: "< 1.2s" },
@@ -190,7 +190,7 @@ export const projectsData: Project[] = [
     status: "In Progress",
     year: "2024",
     githubUrl: "https://github.com/vighneshkulkarni/3d-digital-twin-ulpin", // Configurable placeholder
-    liveDemoUrl: "https://digital-twin-ulpin.vercel.app", // Configurable placeholder
+    liveDemoUrl: "https://vercel.com/vb-developer", // Vercel live project
     featured: true,
     metrics: [
       { label: "Rendering Performance", value: "60 FPS" },

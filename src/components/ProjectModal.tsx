@@ -128,8 +128,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all hover:scale-105"
             >
-              <span>Launch Live Demo</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <svg className="w-3.5 h-3.5 fill-current text-white mr-1" viewBox="0 0 76 65">
+                <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+              </svg>
+              <span>View on Vercel</span>
+              <ExternalLink className="w-3.5 h-3.5 ml-0.5" />
             </a>
 
             <a

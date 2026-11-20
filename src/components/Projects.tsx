@@ -193,10 +193,12 @@ export function Projects() {
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
-                    title="Live Demo"
+                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm group/btn"
+                    title="View Project on Vercel"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-purple-400" />
+                    <svg className="w-3.5 h-3.5 fill-current text-purple-300 group-hover/btn:text-white transition-colors" viewBox="0 0 76 65">
+                      <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+                    </svg>
                   </a>
                 </div>
               </div>

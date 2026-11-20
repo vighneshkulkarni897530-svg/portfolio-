@@ -12,6 +12,7 @@ export interface ProfileData {
   email: string;
   github: string;
   linkedin: string;
+  vercel: string;
   twitter?: string;
   resumeUrl: string;
   avatarUrl: string;
@@ -43,6 +44,7 @@ export const profileData: ProfileData = {
   email: "vighnesh.kulkarni@example.com", // Editable placeholder
   github: "https://github.com/vighneshkulkarni", // Editable placeholder
   linkedin: "https://linkedin.com/in/vighneshkulkarni", // Editable placeholder
+  vercel: "https://vercel.com/vb-developer", // Vercel Profile & Projects
   resumeUrl: "/resume.pdf", // Configurable resume file in public/
   avatarUrl: "/images/profile.jpg", // Configurable profile photo
   statusText: "Available for internships, full-time roles & innovative collaborations"
