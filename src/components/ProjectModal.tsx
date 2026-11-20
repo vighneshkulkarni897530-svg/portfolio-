@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { Project } from "@/data/projects";
 import {
   X,
@@ -208,6 +209,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <Github className="w-4 h-4" />
               <span>Source Repository</span>
             </a>
+
+            <Link
+              href={`/projects/${project.slug || project.id}`}
+              onClick={onClose}
+              className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full text-xs font-semibold text-purple-300 bg-[#151a33] hover:bg-[#1e2548] border border-purple-500/30 transition-all"
+            >
+              <span>Full Case Study</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <button

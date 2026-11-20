@@ -1,0 +1,228 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+}
+
+model Profile {
+  id               String   @id @default(uuid())
+  name             String
+  title            String
+  headline         String?
+  bio              String
+  avatarUrl        String
+  standingPhotoUrl String?
+  location         String
+  email            String
+  phone            String?
+  statusText       String   @default("Available for Roles & Internships")
+  roles            String[] @default([])
+  resumeUrl        String   @default("/resume.pdf")
+  githubUrl        String   @default("https://github.com/vighneshkulkarni897530-svg")
+  linkedinUrl      String   @default("https://www.linkedin.com/in/vighnesh-kulkarni-609730389")
+  leetcodeUrl      String?
+  xUrl             String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Project {
+  id              String         @id @default(uuid())
+  slug            String         @unique
+  title           String
+  subtitle        String?
+  description     String
+  longDescription String?
+  category        String         @default("Full-Stack")
+  status          String         @default("Completed")
+  liveUrl         String?
+  githubUrl       String?
+  featured        Boolean        @default(false)
+  order           Int            @default(0)
+  tags            String[]       @default([])
+  images          ProjectImage[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([category])
+  @@index([featured])
+}
+
+model ProjectImage {
+  id          String   @id @default(uuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url         String
+  caption     String?
+  isThumbnail Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model SkillCategory {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  icon      String?
+  order     Int      @default(0)
+  skills    Skill[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Skill {
+  id          String        @id @default(uuid())
+  categoryId  String
+  category    SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  proficiency Int?
+  icon        String?
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([categoryId])
+}
+
+model Certification {
+  id           String   @id @default(uuid())
+  title        String
+  issuer       String
+  issueDate    String
+  credentialId String?
+  verifyUrl    String?
+  imageUrl     String?
+  pdfUrl       String?
+  skills       String[] @default([])
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Achievement {
+  id           String   @id @default(uuid())
+  title        String
+  organization String
+  date         String
+  rank         String?
+  description  String
+  badge        String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Education {
+  id           String   @id @default(uuid())
+  degree       String
+  institution  String
+  location     String
+  period       String
+  score        String?
+  coursework   String[] @default([])
+  highlights   String[] @default([])
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(uuid())
+  position     String
+  company      String
+  location     String
+  period       String
+  current      Boolean  @default(false)
+  description  String
+  achievements String[] @default([])
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Resume {
+  id         String   @id @default(uuid())
+  filename   String
+  url        String
+  fileSize   Int?
+  mimeType   String   @default("application/pdf")
+  active     Boolean  @default(false)
+  uploadedAt DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String
+  coverImage  String?
+  tags        String[]  @default([])
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  readTime    String?   @default("4 min read")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([published])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  replied   Boolean  @default(false)
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([read])
+  @@index([createdAt])
+}
+
+model SocialLink {
+  id        String   @id @default(uuid())
+  platform  String
+  url       String
+  icon      String?
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id              String   @id @default(uuid())
+  siteTitle       String   @default("Vighnesh Kulkarni | Developer Portfolio")
+  siteDescription String   @default("Full-Stack Developer & Cybersecurity Enthusiast")
+  metaKeywords    String[] @default(["portfolio", "developer", "full-stack", "cybersecurity", "ai"])
+  theme           String   @default("dark")
+  enableBlog      Boolean  @default(true)
+  enableAiChat    Boolean  @default(true)
+  maintenanceMode Boolean  @default(false)
+  analyticsId     String?
+  updatedAt       DateTime @updatedAt
+}

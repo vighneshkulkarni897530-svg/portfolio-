@@ -75,6 +75,16 @@ export function Footer() {
                   Achievements
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="hover:text-purple-300 transition-colors">
+                  Engineering Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin/login" className="hover:text-purple-300 transition-colors font-mono text-[11px] text-purple-400">
+                  Admin CMS Portal →
+                </Link>
+              </li>
             </ul>
           </div>
 

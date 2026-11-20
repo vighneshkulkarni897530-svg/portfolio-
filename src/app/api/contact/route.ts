@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+import { ContactMessageSchema } from "@/schemas";
 
-// Simple in-memory rate limiting map for basic spam mitigation
+// In-memory rate limiting map for basic spam mitigation
 const rateLimitMap = new Map<string, { count: number; timestamp: number }>();
 
 export async function POST(request: NextRequest) {
@@ -29,51 +31,45 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { name, email, subject, message, honeypot } = body;
+    const { honeypot, ...contactData } = body;
 
     // Honeypot spam detection: bot filled the hidden honeypot field
     if (honeypot) {
       return NextResponse.json({ success: true, message: "Message dispatched successfully." });
     }
 
-    // Input sanitization and validation
-    if (!name || typeof name !== "string" || name.trim().length < 2) {
+    // Zod validation
+    const result = ContactMessageSchema.safeParse(contactData);
+    if (!result.success) {
       return NextResponse.json(
-        { error: "Please provide a valid name (minimum 2 characters)." },
+        { error: "Validation error", details: result.error.flatten().fieldErrors },
         { status: 400 }
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || typeof email !== "string" || !emailRegex.test(email.trim())) {
-      return NextResponse.json(
-        { error: "Please provide a valid email address." },
-        { status: 400 }
-      );
+    const { name, email, subject, message } = result.data;
+
+    // 1. Persist to PostgreSQL if available
+    try {
+      await prisma.contactMessage.create({
+        data: {
+          name,
+          email,
+          subject: subject || "Portfolio Contact Inquiry",
+          message,
+          ipAddress: ip,
+        },
+      });
+    } catch (dbError) {
+      console.warn("Could not save contact message to database, fallback logging:", (dbError as Error).message);
     }
 
-    if (!subject || typeof subject !== "string" || subject.trim().length < 3) {
-      return NextResponse.json(
-        { error: "Please enter a subject (minimum 3 characters)." },
-        { status: 400 }
-      );
-    }
-
-    if (!message || typeof message !== "string" || message.trim().length < 10) {
-      return NextResponse.json(
-        { error: "Please enter a detailed message (minimum 10 characters)." },
-        { status: 400 }
-      );
-    }
-
-    // Server-side logging / email hook:
-    // In production, integration with Resend / SendGrid / Nodemailer is configured via environment variables.
-    console.log(`[Contact Form Submission] From: ${name.trim()} <${email.trim()}> | Subject: ${subject.trim()}`);
-    console.log(`Message: ${message.trim()}`);
+    // 2. Server-side log
+    console.log(`[Contact Submission] From: ${name} <${email}> | Subject: ${subject}`);
 
     return NextResponse.json({
       success: true,
-      message: "Thank you for reaching out! Your message has been received, and Vighnesh will respond promptly."
+      message: "Thank you for reaching out! Your message has been received, and Vighnesh will respond promptly.",
     });
   } catch (error) {
     console.error("Contact API error:", error);
@@ -83,4 +79,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

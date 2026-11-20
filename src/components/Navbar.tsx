@@ -16,17 +16,19 @@ import {
   Briefcase,
   GraduationCap,
   Mail,
-  Download
+  Download,
+  BookOpen
 } from "lucide-react";
 
 const navItems = [
-  { name: "Home", href: "#hero", icon: Home },
-  { name: "About", href: "#about", icon: User },
-  { name: "Skills", href: "#skills", icon: Code2 },
-  { name: "Certificates", href: "#certifications", icon: Award },
-  { name: "Projects", href: "#projects", icon: Briefcase },
-  { name: "Education", href: "#education", icon: GraduationCap },
-  { name: "Contact", href: "#contact", icon: Mail },
+  { name: "Home", href: "/#hero", icon: Home },
+  { name: "About", href: "/#about", icon: User },
+  { name: "Skills", href: "/#skills", icon: Code2 },
+  { name: "Certificates", href: "/#certifications", icon: Award },
+  { name: "Projects", href: "/#projects", icon: Briefcase },
+  { name: "Education", href: "/#education", icon: GraduationCap },
+  { name: "Blog", href: "/blog", icon: BookOpen },
+  { name: "Contact", href: "/#contact", icon: Mail },
 ];
 
 export function Navbar() {
@@ -39,7 +41,9 @@ export function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = navItems.map((item) => item.href.substring(1));
+      const sections = navItems
+        .filter((item) => item.href.startsWith("/#"))
+        .map((item) => item.href.replace("/#", ""));
       const current = sections.find((sec) => {
         const el = document.getElementById(sec);
         if (el) {
