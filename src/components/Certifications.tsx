@@ -16,13 +16,11 @@ import {
   Code2,
   Terminal,
   Layers,
-  CheckCircle2,
-  Lock,
   ZoomIn,
   ZoomOut
 } from "lucide-react";
 
-// Category Filter Tabs
+// Category Filter Tabs matching screenshot
 const filterTabs = [
   { id: "all", label: "All", icon: Layers },
   { id: "python", label: "Python", icon: Terminal },
@@ -31,6 +29,68 @@ const filterTabs = [
   { id: "cybersecurity", label: "Cybersecurity", icon: ShieldCheck },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
 ];
+
+// Robust white certificate sheet renderer that never shows a broken image
+function CertificatePaper({
+  cert,
+  zoomLevel = 1
+}: {
+  cert: CertificationItem;
+  zoomLevel?: number;
+}) {
+  const [hasError, setHasError] = useState(false);
+  const certUrl = cert.certificateFile.startsWith("/") || cert.certificateFile.startsWith("http")
+    ? cert.certificateFile
+    : `/certificates/${cert.certificateFile}`;
+
+  if (hasError) {
+    return (
+      <div className="w-full h-full p-4 flex flex-col justify-between bg-white text-slate-800 rounded-lg select-none border border-slate-200 shadow-sm">
+        <div className="flex justify-between items-center border-b border-slate-200 pb-2">
+          <div className="flex items-center space-x-1.5">
+            <Award className="w-4 h-4 text-purple-600" />
+            <span className="text-[10px] font-bold text-slate-900 tracking-wider uppercase">
+              {cert.issuer}
+            </span>
+          </div>
+          <span className="text-[9px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-semibold font-mono">
+            VERIFIED
+          </span>
+        </div>
+
+        <div className="text-center py-3">
+          <p className="text-[9px] uppercase tracking-widest text-slate-400 font-semibold">
+            Certificate of Completion
+          </p>
+          <h4 className="text-sm font-extrabold text-slate-900 leading-tight mt-1 line-clamp-2">
+            {cert.shortTitle || cert.title}
+          </h4>
+          <p className="text-[11px] text-purple-700 font-bold mt-1.5">
+            VIGHNESH KULKARNI
+          </p>
+        </div>
+
+        <div className="flex justify-between items-center text-[9px] text-slate-500 border-t border-slate-200 pt-2 font-mono">
+          <span>{cert.formattedDate || cert.issueDate}</span>
+          <span className="text-purple-700 font-semibold">{cert.credentialId || "VERIFIED"}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={certUrl}
+      alt={cert.title}
+      style={{ transform: `scale(${zoomLevel})` }}
+      className="w-full h-full object-contain pointer-events-none transition-transform duration-300 group-hover/paper:scale-[1.02]"
+      loading="eager"
+      draggable={false}
+      onError={() => setHasError(true)}
+    />
+  );
+}
 
 export function Certifications() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -70,6 +130,12 @@ export function Certifications() {
         return <Terminal className="w-4 h-4 text-amber-400" />;
       case "ai":
         return <Sparkles className="w-4 h-4 text-purple-400" />;
+      case "google":
+        return (
+          <span className="font-extrabold text-xs bg-gradient-to-r from-blue-400 via-red-400 to-amber-400 bg-clip-text text-transparent">
+            G
+          </span>
+        );
       case "trophy":
         return <Trophy className="w-4 h-4 text-amber-400" />;
       case "shield":
@@ -115,7 +181,7 @@ export function Certifications() {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-white">8+</div>
+                  <div className="text-sm font-extrabold text-white">10+</div>
                   <div className="text-[10px] text-slate-400 font-medium">Certificates</div>
                 </div>
               </div>
@@ -126,7 +192,7 @@ export function Certifications() {
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-white">6+</div>
+                  <div className="text-sm font-extrabold text-white">8+</div>
                   <div className="text-[10px] text-slate-400 font-medium">Courses</div>
                 </div>
               </div>
@@ -214,7 +280,6 @@ export function Certifications() {
         {/* Certificates Cards Grid (3 Columns like screenshot) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCerts.map((cert) => {
-            const certImgUrl = getFileUrl(cert.certificateFile);
             const downloadUrl = getFileUrl(cert.pdfFile || cert.certificateFile);
 
             return (
@@ -231,14 +296,7 @@ export function Certifications() {
                     }}
                     className="w-full aspect-[16/10] bg-white rounded-xl overflow-hidden p-1.5 shadow-sm border border-slate-100 relative cursor-pointer group/paper flex items-center justify-center select-none mb-4"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={certImgUrl}
-                      alt={cert.title}
-                      className="w-full h-full object-contain pointer-events-none transition-transform duration-300 group-hover/paper:scale-[1.02]"
-                      loading="lazy"
-                      draggable={false}
-                    />
+                    <CertificatePaper cert={cert} />
 
                     {/* Subtle Hover Hint */}
                     <div className="absolute inset-0 bg-purple-950/20 backdrop-blur-[1px] opacity-0 group-hover/paper:opacity-100 transition-opacity flex items-center justify-center">
@@ -353,14 +411,7 @@ export function Certifications() {
               <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
                 {/* White Paper Certificate Preview */}
                 <div className="w-full bg-white rounded-xl overflow-hidden p-2 sm:p-3 shadow-inner border border-slate-200 flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={getFileUrl(activeCert.certificateFile)}
-                    alt={activeCert.title}
-                    style={{ transform: `scale(${zoomLevel})` }}
-                    className="max-h-[460px] w-auto max-w-full object-contain rounded transition-transform duration-200"
-                    draggable={false}
-                  />
+                  <CertificatePaper cert={activeCert} zoomLevel={zoomLevel} />
                 </div>
 
                 {/* Title & Metadata */}
