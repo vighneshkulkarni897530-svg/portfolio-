@@ -11,8 +11,85 @@ import {
   Eye,
   FileText,
   Lock,
-  Sparkles
+  Sparkles,
+  CheckCircle2
 } from "lucide-react";
+
+// Robust component for certificate thumbnail that never shows a broken image
+function CertificateCardPreview({ cert }: { cert: CertificationItem }) {
+  const [imageError, setImageError] = useState(false);
+  const certUrl = cert.certificateFile.startsWith("/") || cert.certificateFile.startsWith("http")
+    ? cert.certificateFile
+    : `/certificates/${cert.certificateFile}`;
+
+  const isPdfFile = cert.certificateFile.toLowerCase().endsWith(".pdf");
+
+  if (isPdfFile || imageError) {
+    // Beautiful vector fallback certificate card
+    return (
+      <div className="w-full h-full p-4 flex flex-col justify-between bg-gradient-to-br from-[#0c1222] via-[#0f172a] to-[#070b14] border border-blue-500/30 rounded-xl relative overflow-hidden select-none">
+        {/* Subtle decorative background watermark */}
+        <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-blue-500/10 blur-xl pointer-events-none" />
+        
+        {/* Top Seal & Title */}
+        <div className="flex items-start justify-between">
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 shadow-sm">
+              <Award className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold tracking-widest text-blue-400 uppercase">
+                {cert.issuer}
+              </span>
+              <p className="text-[11px] font-mono text-slate-400">
+                CREDENTIAL
+              </p>
+            </div>
+          </div>
+          <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            VERIFIED
+          </span>
+        </div>
+
+        {/* Center Certificate Text */}
+        <div className="my-2 py-1 border-y border-white/5 space-y-1">
+          <p className="text-[10px] text-slate-400 uppercase tracking-wider">
+            Awarded to
+          </p>
+          <h4 className="text-sm font-extrabold text-white tracking-wide">
+            VIGHNESH KULKARNI
+          </h4>
+          <p className="text-xs font-semibold text-blue-300 line-clamp-1">
+            {cert.title}
+          </p>
+        </div>
+
+        {/* Bottom Details */}
+        <div className="flex items-center justify-between text-[10px] text-slate-400">
+          <span className="font-mono">{cert.issueDate}</span>
+          <span className="font-mono text-blue-400 flex items-center space-x-1">
+            <FileText className="w-3 h-3 inline mr-1" />
+            <span>Official Document</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-full flex items-center justify-center p-1.5 bg-slate-950">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={certUrl}
+        alt={cert.title}
+        className="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover/thumb:scale-105 pointer-events-none"
+        draggable={false}
+        loading="lazy"
+        onError={() => setImageError(true)}
+      />
+    </div>
+  );
+}
 
 export function Certifications() {
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
@@ -65,7 +142,6 @@ export function Certifications() {
         {/* Certifications Gallery Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
           {certificationsData.map((cert) => {
-            const certUrl = getFileUrl(cert.certificateFile);
             const certIsPdf = isPdf(cert.certificateFile);
 
             return (
@@ -74,7 +150,7 @@ export function Certifications() {
                 className="group flex flex-col justify-between rounded-3xl bg-[#0d121f] light:bg-white border border-white/10 light:border-slate-200 p-6 sm:p-7 shadow-xl transition-all duration-300 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1 overflow-hidden"
               >
                 <div>
-                  {/* Certificate Document Thumbnail Preview (Protected View Only) */}
+                  {/* Certificate Document Thumbnail Preview (Always renders cleanly) */}
                   <div
                     onClick={() => {
                       setActiveCert(cert);
@@ -83,32 +159,7 @@ export function Certifications() {
                     className="relative w-full h-48 sm:h-52 rounded-2xl bg-slate-950 border border-white/10 overflow-hidden mb-5 cursor-pointer group/thumb select-none"
                     onContextMenu={(e) => e.preventDefault()}
                   >
-                    {!certIsPdf ? (
-                      <div className="relative w-full h-full flex items-center justify-center p-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={certUrl}
-                          alt={cert.title}
-                          className="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover/thumb:scale-105 pointer-events-none"
-                          draggable={false}
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 to-slate-950 space-y-3">
-                        <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                          <FileText className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <span className="text-xs font-bold text-white uppercase tracking-wider">
-                            Verified Credential Document
-                          </span>
-                          <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
-                            {cert.title}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                    <CertificateCardPreview cert={cert} />
 
                     {/* Hover Overlay */}
                     <div className="absolute inset-0 bg-blue-600/40 backdrop-blur-[2px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center space-x-2 text-white font-semibold text-xs">

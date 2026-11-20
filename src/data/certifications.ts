@@ -6,7 +6,7 @@ export interface CertificationItem {
   expiryDate?: string;
   credentialId?: string;
   verificationUrl: string; // Verification link or authority
-  certificateFile: string; // Filename in public/certificates/ (.png or .pdf)
+  certificateFile: string; // Filename in public/certificates/ (.svg, .png, .jpg, or .pdf)
   pdfFile?: string; // Companion PDF file in public/certificates/
   skills: string[];
   summary: string;
@@ -21,7 +21,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "Nov 15, 2026",
     credentialId: "41a247e8794dd8b1df87bd096b8d683896fdc8fadf18ea23b64dac3f481fa1c0",
     verificationUrl: "https://www.linkedin.com/learning/certificates/41a247e8794dd8b1df87bd096b8d683896fdc8fadf18ea23b64dac3f481fa1c0",
-    certificateFile: "pearson-python.png",
+    certificateFile: "pearson-python.svg",
     pdfFile: "pearson-python.pdf",
     skills: ["Python", "Object-Oriented Programming", "Algorithmic Logic", "Data Structures"],
     summary:
@@ -35,7 +35,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "Aug - Oct 2026",
     credentialId: "NASSCOM-BFSI-2026",
     verificationUrl: "https://www.nasscom.in",
-    certificateFile: "nasscom-ai-specialist.png",
+    certificateFile: "nasscom-ai-specialist.svg",
     pdfFile: "nasscom-ai-specialist.pdf",
     skills: ["Artificial Intelligence", "BFSI Domain", "Risk & Fraud Detection", "Financial Analytics", "Machine Learning"],
     summary:
@@ -49,7 +49,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "08 May 2026",
     credentialId: "MJGGG4U60KBK",
     verificationUrl: "https://imarticus.org",
-    certificateFile: "imarticus-c-cpp.png",
+    certificateFile: "imarticus-c-cpp.svg",
     pdfFile: "imarticus-c-cpp.pdf",
     skills: ["C", "C++", "Memory Management", "Object-Oriented Programming", "Data Structures"],
     summary:
@@ -63,7 +63,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "Aug - Sep 2026",
     credentialId: "NPTEL26MG139S587502034",
     verificationUrl: "https://nptel.ac.in",
-    certificateFile: "nptel-digital-marketing.png",
+    certificateFile: "nptel-digital-marketing.svg",
     pdfFile: "nptel-digital-marketing.pdf",
     skills: ["AI Marketing Tools", "Digital Strategy", "Conversion Analytics", "SEO & Distribution"],
     summary:
@@ -77,7 +77,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "20 Jan 2026",
     credentialId: "1EHUQA4YMMXAG",
     verificationUrl: "https://imarticus.org",
-    certificateFile: "imarticus-business-communication.png",
+    certificateFile: "imarticus-business-communication.svg",
     pdfFile: "imarticus-business-communication.pdf",
     skills: ["Professional Communication", "Technical Writing", "Presentation", "Executive Reporting"],
     summary:
@@ -91,7 +91,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "2026",
     credentialId: "VORTEXA-3.0-HACK",
     verificationUrl: "https://vortexa.dev",
-    certificateFile: "vortexa3-hackathon.png",
+    certificateFile: "vortexa3-hackathon.svg",
     pdfFile: "vortexa3-hackathon.pdf",
     skills: ["Hackathon Sprint", "Full-Stack Rapid Prototyping", "Team Leadership", "UI/UX"],
     summary:
@@ -105,7 +105,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "2026",
     credentialId: "DYP-EUREKA-2026",
     verificationUrl: "https://dypatil.edu",
-    certificateFile: "dyp-eureka.png",
+    certificateFile: "dyp-eureka.svg",
     pdfFile: "dyp-eureka.pdf",
     skills: ["Technical Presentation", "Innovation", "Engineering Design"],
     summary:
@@ -119,7 +119,7 @@ export const certificationsData: CertificationItem[] = [
     issueDate: "2026",
     credentialId: "ZEAL-EUREKA-2026",
     verificationUrl: "https://zeal.edu.in",
-    certificateFile: "zeal-eureka.png",
+    certificateFile: "zeal-eureka.svg",
     pdfFile: "zeal-eureka.pdf",
     skills: ["Project Exhibition", "Competition", "Applied Engineering"],
     summary:
