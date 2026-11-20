@@ -47,3 +47,4 @@ export const profileData: ProfileData = {
   avatarUrl: "/images/profile.jpg", // Configurable profile photo
   statusText: "Available for internships, full-time roles & innovative collaborations"
 };
+

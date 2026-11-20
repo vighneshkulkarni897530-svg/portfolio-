@@ -402,3 +402,4 @@ export function Contact() {
     </section>
   );
 }
+

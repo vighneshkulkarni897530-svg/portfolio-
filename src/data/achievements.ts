@@ -76,3 +76,4 @@ export const achievementsData: AchievementItem[] = [
     verificationNote: "Verified Workshop Attendee"
   }
 ];
+

@@ -56,3 +56,4 @@ export const educationData: EducationItem[] = [
     isCurrent: false
   }
 ];
+
