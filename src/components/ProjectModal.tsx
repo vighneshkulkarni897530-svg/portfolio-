@@ -77,6 +77,40 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </p>
         </div>
 
+        {/* Full Project View Preview in Browser Chrome */}
+        <div className="my-6 rounded-2xl overflow-hidden border border-purple-500/30 bg-[#090d20] shadow-2xl">
+          <div className="h-8 px-4 bg-[#0d122b] border-b border-purple-500/20 flex items-center justify-between">
+            <div className="flex items-center space-x-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+            </div>
+            <div className="px-3 py-0.5 rounded-md bg-[#070a18] border border-purple-500/20 flex items-center space-x-1.5 text-[11px] font-mono text-purple-300 max-w-sm truncate">
+              <span className="text-emerald-400">🔒</span>
+              <span className="truncate">{project.liveDemoUrl}</span>
+            </div>
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-purple-400 hover:text-white flex items-center gap-1 transition-colors"
+            >
+              <span>Live Site</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070a1a]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt={`${project.title} interface preview`}
+              className="w-full h-full object-cover object-top"
+              loading="eager"
+            />
+          </div>
+        </div>
+
         {/* Detailed Narrative */}
         <div className="my-6 space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-purple-400">

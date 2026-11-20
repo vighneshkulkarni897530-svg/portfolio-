@@ -112,40 +112,75 @@ export function Projects() {
                 className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-5 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Preview Canvas */}
+                  {/* Top Preview Canvas: Real Project View in Browser Chrome */}
                   <div
                     onClick={() => setActiveProject(project)}
-                    className="relative w-full h-44 rounded-xl bg-gradient-to-br from-[#121833] via-[#0d1225] to-[#070a16] border border-purple-500/20 overflow-hidden mb-4 cursor-pointer group/thumb flex items-center justify-center select-none"
+                    className="relative w-full h-48 rounded-xl bg-[#090d20] border border-purple-500/20 overflow-hidden mb-4 cursor-pointer group/thumb flex flex-col select-none shadow-inner"
                   >
-                    {/* Decorative vector background */}
-                    <div className="text-center p-4 space-y-2">
-                      <div className="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/40 mx-auto flex items-center justify-center text-purple-300 group-hover/thumb:scale-110 transition-transform">
-                        <Icon className="w-6 h-6" />
+                    {/* Mini Browser Bar Header */}
+                    <div className="h-7 px-3 bg-[#0d122b]/95 border-b border-purple-500/20 flex items-center justify-between z-10">
+                      {/* Traffic lights */}
+                      <div className="flex items-center space-x-1.5">
+                        <span className="w-2 h-2 rounded-full bg-rose-500/80 inline-block" />
+                        <span className="w-2 h-2 rounded-full bg-amber-500/80 inline-block" />
+                        <span className="w-2 h-2 rounded-full bg-emerald-500/80 inline-block" />
                       </div>
-                      <span className="text-xs font-mono text-purple-300/80 block">
-                        {project.category}
-                      </span>
+
+                      {/* URL Badge */}
+                      <div className="px-2.5 py-0.5 rounded-md bg-[#070a18] border border-purple-500/20 flex items-center space-x-1 text-[10px] font-mono text-purple-300 max-w-[180px] truncate">
+                        <span className="text-[9px] text-emerald-400">🔒</span>
+                        <span className="truncate">
+                          {project.liveDemoUrl.replace("https://", "").replace(/\/$/, "")}
+                        </span>
+                      </div>
+
+                      {/* Live Indicator */}
+                      <div className="flex items-center space-x-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[9px] font-mono text-emerald-400 font-bold uppercase">LIVE</span>
+                      </div>
                     </div>
 
-                    {/* Status badge */}
-                    <div className="absolute top-3 right-3">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-sm ${
-                          project.status === "Completed"
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                            : "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                        }`}
-                      >
-                        {project.status}
-                      </span>
-                    </div>
+                    {/* Project View Image */}
+                    <div className="relative flex-1 w-full overflow-hidden bg-[#070a1a]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.image}
+                        alt={`${project.title} live interface preview`}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-[1.03]"
+                        loading="lazy"
+                      />
 
-                    {/* Quick view overlay */}
-                    <div className="absolute inset-0 bg-purple-950/30 backdrop-blur-[1px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg border border-purple-400/40">
-                        <Eye className="w-3.5 h-3.5 text-purple-400" />
-                        <span>View Details</span>
-                      </span>
+                      {/* Status badge */}
+                      <div className="absolute top-2 right-2 z-10">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold border shadow-md backdrop-blur-md ${
+                            project.status === "Completed"
+                              ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/40"
+                              : "bg-amber-950/80 text-amber-300 border-amber-500/40"
+                          }`}
+                        >
+                          {project.status}
+                        </span>
+                      </div>
+
+                      {/* Quick view hover overlay */}
+                      <div className="absolute inset-0 bg-[#070a1acc]/70 backdrop-blur-[2px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                        <span className="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg border border-purple-400/50 transform translate-y-1 group-hover/thumb:translate-y-0 transition-transform">
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>View Details</span>
+                        </span>
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="px-3 py-1.5 rounded-xl bg-[#151a33] text-purple-300 hover:text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg border border-purple-400/40 hover:bg-purple-900/50 transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Live Demo</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
 
