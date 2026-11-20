@@ -115,9 +115,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Live Interactive Web Viewport (when permitted) */}
             {project.supportsIframe ? (
               <iframe
-                src={project.liveDemoUrl}
+                src={
+                  project.id === "wepsun-engineering" || project.id === "restaurant-portal"
+                    ? `/api/preview?url=${encodeURIComponent(project.liveDemoUrl)}`
+                    : project.liveDemoUrl
+                }
                 title={`${project.title} live interactive preview`}
-                className="w-full h-full border-0 relative z-10"
+                className="w-full h-full border-0 relative z-10 bg-[#090d20]"
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               />

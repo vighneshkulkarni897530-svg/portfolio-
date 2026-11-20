@@ -291,7 +291,7 @@ export const projectsData: Project[] = [
     title: "Restaurant Management & Ordering Platform",
     subtitle: "Full-Stack Food Ordering & Kitchen Operations Portal",
     image: "/images/projects/restaurant-portal.png",
-    supportsIframe: false,
+    supportsIframe: true,
     description:
       "Modern restaurant ordering and dining management web application featuring digital menus, cart checkout, kitchen order tickets (KOT), and table reservations.",
     longDescription:
@@ -329,7 +329,7 @@ export const projectsData: Project[] = [
     title: "Wepsun Engineering Solutions",
     subtitle: "Smart Lift Service Operations Portal (AMC & Maintenance)",
     image: "/images/projects/wepsun-engineering.png",
-    supportsIframe: false,
+    supportsIframe: true,
     description:
       "Enterprise lift maintenance and Annual Maintenance Contract (AMC) management platform with technician dispatch, service checklists, and breakdown ticket reporting.",
     longDescription:

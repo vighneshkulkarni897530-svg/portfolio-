@@ -157,19 +157,23 @@ export function Projects() {
                         loading="lazy"
                       />
 
-                      {/* Live Scaled Embedded Website Iframe (Only for sites permitting iframe embedding) */}
+                      {/* Live Scaled Embedded Website Iframe */}
                       {project.supportsIframe && (
                         <iframe
-                          src={project.liveDemoUrl}
+                          src={
+                            project.id === "wepsun-engineering" || project.id === "restaurant-portal"
+                              ? `/api/preview?url=${encodeURIComponent(project.liveDemoUrl)}`
+                              : project.liveDemoUrl
+                          }
                           title={`${project.title} live web look`}
-                          className="w-[1280px] h-[800px] border-0 pointer-events-none origin-top-left absolute top-0 left-0"
+                          className="w-[1280px] h-[800px] border-0 pointer-events-none origin-top-left absolute top-0 left-0 bg-[#090d20]"
                           style={{
                             transform: "scale(0.31)",
                             width: "323%",
                             height: "323%"
                           }}
                           loading="lazy"
-                          sandbox="allow-scripts allow-same-origin"
+                          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                         />
                       )}
 
