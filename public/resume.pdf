@@ -1,0 +1,148 @@
+%PDF-1.4
+1 0 obj
+<<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+  /Type /Pages
+  /Kids [3 0 R]
+  /Count 1
+>>
+endobj
+
+3 0 obj
+<<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 595 842]
+  /Contents 4 0 R
+  /Resources <<
+    /Font <<
+      /F1 5 0 R
+      /F2 6 0 R
+    >>
+  >>
+>>
+endobj
+
+4 0 obj
+<<
+  /Length 2273
+>>
+stream
+BT
+/F1 22 Tf
+50 750 Td
+(VIGHNESH KULKARNI) Tj
+0 -24 Td
+/F2 12 Tf
+(Building Intelligent Solutions Through Code, AI & Innovation.) Tj
+0 -20 Td
+/F2 10 Tf
+(Pune, Maharashtra, India | vighnesh.kulkarni@example.com | github.com/vighneshkulkarni) Tj
+0 -30 Td
+/F1 14 Tf
+(EDUCATION) Tj
+0 -16 Td
+/F1 11 Tf
+(Dr. D. Y. Patil College of Engineering and Innovation, Pune) Tj
+0 -14 Td
+/F2 10 Tf
+(Bachelor of Engineering (B.E.) in Computer Engineering | 2022 - 2026) Tj
+0 -14 Td
+(Relevant Coursework: Data Structures & Algorithms, OS, DBMS, Networks, AI & ML, OOP) Tj
+0 -26 Td
+/F1 14 Tf
+(TECHNICAL SKILLS) Tj
+0 -16 Td
+/F2 10 Tf
+(Languages: Python, TypeScript, JavaScript, C++, C, SQL) Tj
+0 -14 Td
+(Frontend: React, Next.js (App Router), Tailwind CSS, HTML5, CSS3) Tj
+0 -14 Td
+(Backend: FastAPI, Node.js, Express.js, REST APIs) Tj
+0 -14 Td
+(Databases: PostgreSQL, MongoDB, Firebase) Tj
+0 -14 Td
+(AI & Tools: Generative AI, LLM Integration, Prompt Engineering, Git, GitHub) Tj
+0 -26 Td
+/F1 14 Tf
+(KEY PROJECTS) Tj
+0 -16 Td
+/F1 11 Tf
+(PromptShield - AI-Powered LLM Security & Injection Defense) Tj
+0 -14 Td
+/F2 10 Tf
+(- Architected real-time defense against prompt injection, jailbreaks, and PII disclosure.) Tj
+0 -13 Td
+(- Built using FastAPI, Python, React, TypeScript, and PostgreSQL with <85ms latency.) Tj
+0 -18 Td
+/F1 11 Tf
+(RentHub - Peer-to-Peer Rental Marketplace) Tj
+0 -14 Td
+/F2 10 Tf
+(- Scalable rental platform with booking workflows, deposit management, and catalog indexing.) Tj
+0 -13 Td
+(- Built using Next.js, TypeScript, and MongoDB.) Tj
+0 -18 Td
+/F1 11 Tf
+(FinNews AI - Financial News Simplification Platform) Tj
+0 -14 Td
+/F2 10 Tf
+(- High-speed news ingestion summarizing complex financial filings via Groq AI Llama inference.) Tj
+0 -18 Td
+/F1 11 Tf
+(3D Digital Twin / ULPIN - Geospatial Land Parcel Visualization) Tj
+0 -14 Td
+/F2 10 Tf
+(- Interactive 3D WebGL cadastre rendering mapped to 14-digit ULPIN parcel numbers.) Tj
+0 -26 Td
+/F1 14 Tf
+(ACHIEVEMENTS & CERTIFICATIONS) Tj
+0 -16 Td
+/F2 10 Tf
+(- Smart India Hackathon (SIH) Participant - Ministry of Education Govt. of India) Tj
+0 -14 Td
+(- Introduction to Python: Learn How to Program Today with Python - Pearson) Tj
+0 -14 Td
+(- Active participant in collegiate coding competitions and AI developer symposiums) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica-Bold
+>>
+endobj
+
+6 0 obj
+<<
+  /Type /Font
+  /Subtype /Type1
+  /BaseFont /Helvetica
+>>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000063 00000 n 
+0000000127 00000 n 
+0000000296 00000 n 
+0000002624 00000 n 
+0000002706 00000 n 
+trailer
+<<
+  /Size 7
+  /Root 1 0 R
+>>
+startxref
+2782
+%%EOF
