@@ -21,7 +21,7 @@ export function Contact() {
     email: "",
     subject: "",
     message: "",
-    honeypot: "" // Anti-spam hidden field
+    honeypot: ""
   });
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -101,29 +101,32 @@ export function Contact() {
         });
       } else {
         setSubmitStatus("error");
-        setStatusMessage(data.error || "Failed to send message. Please contact directly via email.");
+        setStatusMessage(data.error || "Failed to deliver message. Please contact directly via email.");
       }
     } catch {
       setSubmitStatus("error");
-      setStatusMessage("An unexpected network error occurred. Please use direct email.");
+      setStatusMessage("Network error occurred. Please try reaching out directly via email.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative">
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative bg-[#070814] overflow-hidden">
+      {/* Background ambient glow */}
+      <div className="absolute bottom-10 left-1/3 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
-            <Mail className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+            <Mail className="w-3.5 h-3.5 text-purple-400" />
             <span>Get In Touch</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-slate-900">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
             Let&apos;s Build Something Impactful
           </h2>
-          <p className="text-slate-400 light:text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-300 text-base sm:text-lg">
             Whether you have an internship opportunity, full-stack project, or AI initiative to discuss, feel free to reach out.
           </p>
         </div>
@@ -132,12 +135,12 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-[#0d121f] light:bg-white border border-white/10 light:border-slate-200 p-6 sm:p-8 shadow-xl space-y-6">
+            <div className="rounded-2xl bg-[#0c1021] border border-purple-500/20 p-6 sm:p-8 shadow-xl space-y-6">
               <div>
-                <h3 className="text-xl font-bold text-white light:text-slate-900 mb-2">
+                <h3 className="text-xl font-bold text-white mb-2">
                   Contact Information
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400 light:text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   I typically respond within 24 hours. Connect with me directly through any of these channels:
                 </p>
               </div>
@@ -145,16 +148,16 @@ export function Contact() {
               <div className="space-y-4">
                 <a
                   href={`mailto:${profileData.email}`}
-                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-900/60 light:bg-slate-50 border border-white/5 light:border-slate-200 hover:border-blue-500/30 transition-all group"
+                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                       Email
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-200 light:text-slate-800 group-hover:text-blue-400 transition-colors">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-purple-300 transition-colors">
                       {profileData.email}
                     </p>
                   </div>
@@ -164,16 +167,16 @@ export function Contact() {
                   href={profileData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-900/60 light:bg-slate-50 border border-white/5 light:border-slate-200 hover:border-blue-500/30 transition-all group"
+                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-600/20 text-cyan-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <Linkedin className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                       LinkedIn
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-200 light:text-slate-800 group-hover:text-blue-400 transition-colors">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-cyan-300 transition-colors">
                       linkedin.com/in/vighneshkulkarni
                     </p>
                   </div>
@@ -183,30 +186,30 @@ export function Contact() {
                   href={profileData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-900/60 light:bg-slate-50 border border-white/5 light:border-slate-200 hover:border-blue-500/30 transition-all group"
+                  className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <Github className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                       GitHub
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-200 light:text-slate-800 group-hover:text-violet-400 transition-colors">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors">
                       github.com/vighneshkulkarni
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-900/60 light:bg-slate-50 border border-white/5 light:border-slate-200">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20">
+                  <div className="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                       Location
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-200 light:text-slate-800">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-200">
                       {profileData.location}
                     </p>
                   </div>
@@ -214,11 +217,11 @@ export function Contact() {
               </div>
 
               {/* Availability Notice */}
-              <div className="p-4 rounded-2xl bg-emerald-950/20 light:bg-emerald-50 border border-emerald-500/20 text-xs text-emerald-300 light:text-emerald-800 flex items-start space-x-3">
-                <Clock className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div className="p-4 rounded-2xl bg-purple-950/20 border border-purple-500/30 text-xs text-purple-300 flex items-start space-x-3 shadow-inner">
+                <Clock className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold">Current Availability</span>
-                  <p className="text-emerald-400/80 light:text-emerald-700 mt-0.5">
+                  <span className="font-semibold text-white">Current Availability</span>
+                  <p className="text-slate-300 mt-0.5">
                     Open for Summer 2025/2026 internships, full-time engineering roles, and innovative technical collaborations.
                   </p>
                 </div>
@@ -228,11 +231,11 @@ export function Contact() {
 
           {/* Right Column: Functional Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#0d121f] light:bg-white border border-white/10 light:border-slate-200 p-6 sm:p-8 shadow-xl">
-              <h3 className="text-xl font-bold text-white light:text-slate-900 mb-1">
+            <div className="rounded-2xl bg-[#0c1021] border border-purple-500/20 p-6 sm:p-8 shadow-xl">
+              <h3 className="text-xl font-bold text-white mb-1">
                 Send a Message
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400 light:text-slate-600 mb-6">
+              <p className="text-xs sm:text-sm text-slate-300 mb-6">
                 Fill out the form below and I will get back to you promptly.
               </p>
 
@@ -258,7 +261,6 @@ export function Contact() {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                {/* Honeypot field for bot spam prevention (invisible to real users) */}
                 <input
                   type="text"
                   name="honeypot"
@@ -275,7 +277,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
                     >
                       Your Name <span className="text-red-400">*</span>
                     </label>
@@ -286,11 +288,11 @@ export function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Alex Rivera"
-                      className={`w-full px-4 py-3 rounded-xl text-sm bg-slate-900/80 light:bg-slate-50 border ${
+                      className={`w-full px-4 py-3 rounded-xl text-sm bg-[#0e1326] border ${
                         formErrors.name
                           ? "border-red-500 focus:ring-red-500"
-                          : "border-white/10 light:border-slate-300 focus:border-blue-500 focus:ring-blue-500"
-                      } text-white light:text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
+                          : "border-purple-500/20 focus:border-purple-400 focus:ring-purple-400"
+                      } text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
                     />
                     {formErrors.name && (
                       <p className="mt-1 text-xs text-red-400">{formErrors.name}</p>
@@ -301,7 +303,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
                     >
                       Your Email <span className="text-red-400">*</span>
                     </label>
@@ -312,11 +314,11 @@ export function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. alex@company.com"
-                      className={`w-full px-4 py-3 rounded-xl text-sm bg-slate-900/80 light:bg-slate-50 border ${
+                      className={`w-full px-4 py-3 rounded-xl text-sm bg-[#0e1326] border ${
                         formErrors.email
                           ? "border-red-500 focus:ring-red-500"
-                          : "border-white/10 light:border-slate-300 focus:border-blue-500 focus:ring-blue-500"
-                      } text-white light:text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
+                          : "border-purple-500/20 focus:border-purple-400 focus:ring-purple-400"
+                      } text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
                     />
                     {formErrors.email && (
                       <p className="mt-1 text-xs text-red-400">{formErrors.email}</p>
@@ -328,7 +330,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600 mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
                   >
                     Subject <span className="text-red-400">*</span>
                   </label>
@@ -339,11 +341,11 @@ export function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="e.g. Internship Opportunity / Technical Collaboration"
-                    className={`w-full px-4 py-3 rounded-xl text-sm bg-slate-900/80 light:bg-slate-50 border ${
+                    className={`w-full px-4 py-3 rounded-xl text-sm bg-[#0e1326] border ${
                       formErrors.subject
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-white/10 light:border-slate-300 focus:border-blue-500 focus:ring-blue-500"
-                    } text-white light:text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
+                        : "border-purple-500/20 focus:border-purple-400 focus:ring-purple-400"
+                    } text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all`}
                   />
                   {formErrors.subject && (
                     <p className="mt-1 text-xs text-red-400">{formErrors.subject}</p>
@@ -354,7 +356,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400 light:text-slate-600 mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5"
                   >
                     Message <span className="text-red-400">*</span>
                   </label>
@@ -365,11 +367,11 @@ export function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Describe your project, role opportunity, or question..."
-                    className={`w-full px-4 py-3 rounded-xl text-sm bg-slate-900/80 light:bg-slate-50 border ${
+                    className={`w-full px-4 py-3 rounded-xl text-sm bg-[#0e1326] border ${
                       formErrors.message
                         ? "border-red-500 focus:ring-red-500"
-                        : "border-white/10 light:border-slate-300 focus:border-blue-500 focus:ring-blue-500"
-                    } text-white light:text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all resize-none`}
+                        : "border-purple-500/20 focus:border-purple-400 focus:ring-purple-400"
+                    } text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all resize-none`}
                   />
                   {formErrors.message && (
                     <p className="mt-1 text-xs text-red-400">{formErrors.message}</p>
@@ -380,7 +382,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-3.5 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_30px_rgba(168,85,247,0.55)] transition-all hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -402,4 +404,3 @@ export function Contact() {
     </section>
   );
 }
-

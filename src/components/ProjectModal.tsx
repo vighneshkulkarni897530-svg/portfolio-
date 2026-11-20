@@ -7,12 +7,9 @@ import {
   ExternalLink,
   Github,
   CheckCircle2,
-  Cpu,
-  Layers,
-  Shield,
-  Activity,
   Calendar,
-  AlertCircle
+  Layers,
+  Sparkles
 } from "lucide-react";
 
 interface ProjectModalProps {
@@ -38,17 +35,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      {/* Backdrop click to close */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
       <div className="fixed inset-0" onClick={onClose} />
 
-      {/* Modal Card */}
-      <div className="relative w-full max-w-3xl rounded-3xl bg-[#0d121f] light:bg-white border border-white/15 light:border-slate-300 shadow-2xl p-6 sm:p-8 z-10 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-3xl rounded-3xl bg-[#0c1021] border border-purple-500/40 shadow-[0_0_50px_rgba(139,92,246,0.3)] p-6 sm:p-8 z-10 max-h-[90vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close project modal"
-          className="absolute top-5 right-5 p-2 rounded-xl bg-slate-800/80 light:bg-slate-100 text-slate-300 light:text-slate-600 hover:text-white hover:bg-slate-700 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-xl bg-[#151a33] text-slate-300 hover:text-white hover:bg-purple-600/30 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -56,153 +51,101 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Modal Header */}
         <div className="space-y-3 pr-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/30">
               {project.category}
             </span>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+              className={`px-3 py-1 rounded-full text-xs font-semibold ${
                 project.status === "Completed"
-                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                  : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                  ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                  : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
               }`}
             >
               {project.status}
             </span>
             <span className="text-xs font-mono text-slate-400 flex items-center space-x-1">
-              <Calendar className="w-3.5 h-3.5 inline mr-1" />
+              <Calendar className="w-3.5 h-3.5 inline mr-1 text-purple-400" />
               {project.year}
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-bold text-white light:text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             {project.title}
           </h2>
-          <p className="text-sm sm:text-base font-medium text-blue-400">
+          <p className="text-sm sm:text-base font-semibold text-purple-400">
             {project.subtitle}
           </p>
         </div>
 
-        {/* Key Metrics row */}
-        {project.metrics && project.metrics.length > 0 && (
-          <div className="grid grid-cols-3 gap-3 my-6">
-            {project.metrics.map((m, idx) => (
-              <div
-                key={idx}
-                className="p-3 rounded-xl bg-slate-900/80 light:bg-slate-50 border border-white/5 light:border-slate-200 text-center"
-              >
-                <div className="text-base sm:text-xl font-bold text-blue-400">
-                  {m.value}
-                </div>
-                <div className="text-[11px] text-slate-400 font-medium">
-                  {m.label}
-                </div>
-              </div>
+        {/* Detailed Narrative */}
+        <div className="my-6 space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-purple-400">
+            System Overview
+          </h4>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            {project.longDescription}
+          </p>
+        </div>
+
+        {/* Key Features List */}
+        <div className="my-6 space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-purple-400">
+            Key Architecture & Features
+          </h4>
+          <ul className="space-y-2">
+            {project.keyFeatures.map((feature, idx) => (
+              <li key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-300">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
+                <span>{feature}</span>
+              </li>
             ))}
-          </div>
-        )}
+          </ul>
+        </div>
 
-        {/* Deep Dive Description */}
-        <div className="space-y-6 text-sm text-slate-300 light:text-slate-700 leading-relaxed my-6">
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 light:text-slate-500 mb-2">
-              Overview
-            </h3>
-            <p>{project.longDescription}</p>
-          </div>
-
-          {/* Problem Statement */}
-          <div className="p-4 rounded-xl bg-red-950/20 border border-red-500/20 text-red-200 light:text-red-900 light:bg-red-50">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-red-400 light:text-red-700 mb-1 flex items-center space-x-1.5">
-              <AlertCircle className="w-3.5 h-3.5" />
-              <span>Problem Statement</span>
-            </h4>
-            <p className="text-xs sm:text-sm">{project.problemStatement}</p>
-          </div>
-
-          {/* Solution Architecture */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 light:text-slate-500 mb-2.5 flex items-center space-x-1.5">
-              <Layers className="w-3.5 h-3.5 text-blue-400" />
-              <span>Architecture & Implementation</span>
-            </h3>
-            <ul className="space-y-2">
-              {project.solutionArchitecture.map((step, idx) => (
-                <li key={idx} className="flex items-start space-x-2 text-xs sm:text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0" />
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Key Features */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 light:text-slate-500 mb-2.5 flex items-center space-x-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Key Features</span>
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {project.keyFeatures.map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start space-x-2 p-2.5 rounded-lg bg-slate-900/50 light:bg-slate-50 border border-white/5 light:border-slate-200 text-xs"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>{feat}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Tech Badges */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 light:text-slate-500 mb-2">
-              Technologies Used
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-lg text-xs font-mono bg-blue-900/30 text-blue-300 light:bg-blue-50 light:text-blue-700 border border-blue-500/20"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+        {/* Tech Badges */}
+        <div className="my-6 space-y-3">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-purple-400">
+            Technologies Used
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-3 py-1 rounded-lg text-xs font-mono bg-[#151a33] text-purple-300 border border-purple-500/30"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Modal Footer CTAs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-white/10 light:border-slate-200">
+        {/* Action Footer */}
+        <div className="pt-6 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            {project.liveDemoUrl && (
-              <a
-                href={project.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all hover:-translate-y-0.5"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all hover:scale-105"
+            >
+              <span>Launch Live Demo</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
 
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 light:text-slate-800 bg-slate-800 light:bg-slate-100 hover:bg-slate-700 border border-white/10 light:border-slate-300 transition-all hover:-translate-y-0.5"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub Repository</span>
-              </a>
-            )}
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full text-xs font-semibold text-purple-300 bg-[#151a33] hover:bg-[#1e2548] border border-purple-500/30 transition-all"
+            >
+              <Github className="w-4 h-4" />
+              <span>Source Repository</span>
+            </a>
           </div>
 
           <button
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-colors"
           >
             Close
           </button>
@@ -211,4 +154,3 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     </div>
   );
 }
-

@@ -14,7 +14,8 @@ import {
   ShoppingCart,
   Wrench,
   TrendingUp,
-  Box
+  Box,
+  Eye
 } from "lucide-react";
 
 export function Projects() {
@@ -52,32 +53,35 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 relative bg-[#070814] overflow-hidden">
+      {/* Background ambient glow */}
+      <div className="absolute top-1/3 right-10 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
-            <Briefcase className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+            <Briefcase className="w-3.5 h-3.5 text-purple-400" />
             <span>Featured Work</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-slate-900">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
             Selected Engineering Projects
           </h2>
-          <p className="text-slate-400 light:text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-300 text-base sm:text-lg">
             Real-world systems spanning LLM cybersecurity guardrails, enterprise AMC platforms, P2P marketplaces, and 3D digital twins.
           </p>
         </div>
 
-        {/* Category Filters */}
+        {/* Category Filters matching screenshot pill tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-4 py-2 rounded-2xl text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/25 scale-105"
-                  : "bg-slate-900/80 light:bg-slate-200/80 text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900 border border-white/5 light:border-slate-300"
+                  ? "bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.35)] scale-105"
+                  : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400/50"
               }`}
             >
               {cat}
@@ -85,117 +89,129 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Project Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => {
-            const ProjectIcon = getProjectIcon(project.id);
+            const Icon = getProjectIcon(project.id);
+
             return (
               <div
                 key={project.id}
-                className="group relative flex flex-col justify-between rounded-3xl bg-[#0d121f] light:bg-white border border-white/10 light:border-slate-200 p-6 sm:p-7 shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10"
+                className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-5 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Bar: Icon + Status */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600/20 via-indigo-600/15 to-violet-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
-                      <ProjectIcon className="w-6 h-6" />
+                  {/* Top Preview Canvas */}
+                  <div
+                    onClick={() => setActiveProject(project)}
+                    className="relative w-full h-44 rounded-xl bg-gradient-to-br from-[#121833] via-[#0d1225] to-[#070a16] border border-purple-500/20 overflow-hidden mb-4 cursor-pointer group/thumb flex items-center justify-center select-none"
+                  >
+                    {/* Decorative vector background */}
+                    <div className="text-center p-4 space-y-2">
+                      <div className="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/40 mx-auto flex items-center justify-center text-purple-300 group-hover/thumb:scale-110 transition-transform">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-xs font-mono text-purple-300/80 block">
+                        {project.category}
+                      </span>
                     </div>
-                    <div className="flex items-center space-x-2">
+
+                    {/* Status badge */}
+                    <div className="absolute top-3 right-3">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-sm ${
                           project.status === "Completed"
-                            ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
-                            : "bg-amber-500/15 text-amber-400 border border-amber-500/25"
+                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                            : "bg-amber-500/10 text-amber-400 border-amber-500/30"
                         }`}
                       >
                         {project.status}
                       </span>
                     </div>
+
+                    {/* Quick view overlay */}
+                    <div className="absolute inset-0 bg-purple-950/30 backdrop-blur-[1px] opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg border border-purple-400/40">
+                        <Eye className="w-3.5 h-3.5 text-purple-400" />
+                        <span>View Details</span>
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Title & Subtitle */}
-                  <div className="space-y-1 mb-3">
-                    <span className="text-xs font-mono text-blue-400 tracking-wider uppercase">
-                      {project.category}
-                    </span>
-                    <h3 className="text-xl font-bold text-white light:text-slate-900 group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 light:text-slate-500 font-medium line-clamp-1">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-slate-300 light:text-slate-600 leading-relaxed mb-5 line-clamp-3">
+                  {/* Title & Tagline */}
+                  <h3
+                    onClick={() => setActiveProject(project)}
+                    className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors cursor-pointer line-clamp-1 mb-1"
+                  >
+                    {project.title}
+                  </h3>
+                  <p className="text-xs font-medium text-purple-400 mb-2">
+                    {project.subtitle}
+                  </p>
+                  <p className="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-2">
                     {project.description}
                   </p>
 
-                  {/* Technologies Badges */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
+                  {/* Tech stack badges */}
+                  <div className="flex flex-wrap gap-1.5 mb-5">
                     {project.technologies.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-900 light:bg-slate-100 text-slate-300 light:text-slate-700 border border-white/5 light:border-slate-200"
+                        className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#151a33] text-purple-300 border border-purple-500/20"
                       >
                         {tech}
                       </span>
                     ))}
                     {project.technologies.length > 4 && (
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-900 light:bg-slate-100 text-slate-400 border border-white/5">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-slate-400">
                         +{project.technologies.length - 4}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Bottom Actions */}
-                <div className="pt-4 border-t border-white/10 light:border-slate-200 flex items-center justify-between gap-2">
+                {/* Action Buttons matching the theme */}
+                <div className="pt-3 border-t border-purple-500/15 flex items-center justify-between gap-2">
                   <button
                     onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center space-x-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                    className="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center gap-1.5 transition-all shadow-sm"
                   >
-                    <Info className="w-3.5 h-3.5" />
-                    <span>View Details</span>
+                    <Info className="w-3.5 h-3.5 text-purple-400" />
+                    <span>Details</span>
                   </button>
 
-                  <div className="flex items-center space-x-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`GitHub repo for ${project.title}`}
-                        className="p-2 rounded-lg bg-slate-900/80 light:bg-slate-100 text-slate-300 light:text-slate-700 hover:text-white light:hover:text-slate-900 hover:bg-slate-800 border border-white/10 light:border-slate-300 transition-colors"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    {project.liveDemoUrl && (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Live demo for ${project.title}`}
-                        className="p-2 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white border border-blue-500/30 transition-all"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
+                    title="View GitHub"
+                  >
+                    <Github className="w-3.5 h-3.5 text-purple-400" />
+                  </a>
+
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
+                    title="Live Demo"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-purple-400" />
+                  </a>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Detailed Modal Triggered by View Details */}
-        <ProjectModal
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
-        />
+        {/* Modal for full project details */}
+        {activeProject && (
+          <ProjectModal
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        )}
       </div>
     </section>
   );
 }
-

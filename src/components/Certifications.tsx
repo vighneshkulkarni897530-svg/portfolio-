@@ -3,102 +3,43 @@
 import React, { useState, useEffect } from "react";
 import { certificationsData, CertificationItem } from "@/data/certifications";
 import {
+  Award,
+  Eye,
   Download,
-  Maximize2,
   ExternalLink,
   X,
-  Award,
   ShieldCheck,
-  FileText,
+  Calendar,
+  Building,
+  Sparkles,
+  Trophy,
+  Code2,
+  Terminal,
+  Layers,
+  CheckCircle2,
   Lock,
   ZoomIn,
-  ZoomOut,
-  RotateCw
+  ZoomOut
 } from "lucide-react";
 
-// Robust certificate sheet preview component
-function CertificateSheetPreview({
-  cert,
-  onClick
-}: {
-  cert: CertificationItem;
-  onClick: () => void;
-}) {
-  const [hasError, setHasError] = useState(false);
-  const certUrl = cert.certificateFile.startsWith("/") || cert.certificateFile.startsWith("http")
-    ? cert.certificateFile
-    : `/certificates/${cert.certificateFile}`;
-
-  return (
-    <div
-      onClick={onClick}
-      className="w-full aspect-[4/3] bg-white rounded-xl overflow-hidden p-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.35)] cursor-pointer relative group/preview flex items-center justify-center select-none"
-    >
-      {!hasError ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={certUrl}
-          alt={cert.title}
-          className="w-full h-full object-contain pointer-events-none transition-transform duration-300 group-hover/preview:scale-[1.02]"
-          loading="lazy"
-          draggable={false}
-          onError={() => setHasError(true)}
-        />
-      ) : (
-        // High-fidelity fallback white paper certificate
-        <div className="w-full h-full bg-white p-4 border border-slate-200 rounded-lg flex flex-col justify-between text-slate-800">
-          <div className="flex justify-between items-start border-b border-slate-200 pb-2">
-            <div className="flex items-center space-x-1.5">
-              <Award className="w-4 h-4 text-purple-600" />
-              <span className="text-[10px] font-bold text-slate-900 tracking-wider uppercase">
-                {cert.issuer}
-              </span>
-            </div>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-semibold font-mono">
-              VERIFIED
-            </span>
-          </div>
-
-          <div className="py-2 text-center">
-            <p className="text-[9px] uppercase tracking-widest text-slate-400 font-semibold">
-              Certificate of Completion
-            </p>
-            <h4 className="text-xs font-extrabold text-slate-900 leading-tight mt-1 line-clamp-2">
-              {cert.title}
-            </h4>
-            <p className="text-[10px] text-slate-500 mt-1 font-medium">
-              Vighnesh Kulkarni
-            </p>
-          </div>
-
-          <div className="flex justify-between items-center text-[9px] text-slate-500 border-t border-slate-200 pt-1.5">
-            <span>{cert.formattedDate || cert.issueDate}</span>
-            <span className="font-mono text-purple-700 font-semibold">Verified Credential</span>
-          </div>
-        </div>
-      )}
-
-      {/* Hover overlay hint */}
-      <div className="absolute inset-0 bg-purple-950/20 backdrop-blur-[1px] opacity-0 group-hover/preview:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-        <span className="px-3 py-1.5 rounded-lg bg-black/75 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg border border-purple-400/40">
-          <Maximize2 className="w-3.5 h-3.5 text-purple-400" />
-          <span>Click to View</span>
-        </span>
-      </div>
-    </div>
-  );
-}
+// Category Filter Tabs
+const filterTabs = [
+  { id: "all", label: "All", icon: Layers },
+  { id: "python", label: "Python", icon: Terminal },
+  { id: "ai-ml", label: "AI/ML", icon: Sparkles },
+  { id: "web-dev", label: "Web Development", icon: Code2 },
+  { id: "cybersecurity", label: "Cybersecurity", icon: ShieldCheck },
+  { id: "hackathons", label: "Hackathons", icon: Trophy },
+];
 
 export function Certifications() {
+  const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
-  const [viewMode, setViewMode] = useState<"image" | "pdf">("image");
   const [zoomLevel, setZoomLevel] = useState<number>(1);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveCert(null);
-      }
+      if (e.key === "Escape") setActiveCert(null);
     };
     if (activeCert) {
       document.body.style.overflow = "hidden";
@@ -110,11 +51,12 @@ export function Certifications() {
     };
   }, [activeCert]);
 
-  const openModal = (cert: CertificationItem) => {
-    setActiveCert(cert);
-    setViewMode("image");
-    setZoomLevel(1);
-  };
+  const filteredCerts = certificationsData.filter((cert) => {
+    if (activeCategory === "all") return true;
+    if (cert.category === activeCategory) return true;
+    if (cert.allCategories && cert.allCategories.includes(activeCategory)) return true;
+    return false;
+  });
 
   const getFileUrl = (filename?: string) => {
     if (!filename) return "";
@@ -122,246 +64,355 @@ export function Certifications() {
     return `/certificates/${filename}`;
   };
 
+  const getCategoryIcon = (iconType?: string) => {
+    switch (iconType) {
+      case "python":
+        return <Terminal className="w-4 h-4 text-amber-400" />;
+      case "ai":
+        return <Sparkles className="w-4 h-4 text-purple-400" />;
+      case "trophy":
+        return <Trophy className="w-4 h-4 text-amber-400" />;
+      case "shield":
+        return <ShieldCheck className="w-4 h-4 text-cyan-400" />;
+      default:
+        return <Code2 className="w-4 h-4 text-indigo-400" />;
+    }
+  };
+
   return (
-    <section id="certifications" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#070a12] light:bg-slate-50">
-      {/* Matrix code / vertical digital particles ambient background */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-25 select-none overflow-hidden">
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage: `radial-gradient(rgba(147, 51, 234, 0.15) 1px, transparent 1px), radial-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px, 48px 48px",
-            backgroundPosition: "0 0, 12px 12px"
-          }}
-        />
-        <div className="absolute top-0 inset-x-0 h-48 bg-gradient-to-b from-[#070a12] via-transparent to-transparent" />
-        <div className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-[#070a12] via-transparent to-transparent" />
-      </div>
+    <section id="certifications" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#070814]">
+      {/* Background Neon Glow Orbs & Light Rings */}
+      <div className="absolute top-12 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header matching user screenshot */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white light:text-slate-900">
-            Certification Achievements
-          </h2>
-          {/* Glowing horizontal underline bar */}
-          <div className="relative w-48 sm:w-64 h-1 mx-auto">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#8b5cf6] to-transparent rounded-full shadow-[0_0_15px_#8b5cf6]" />
-            <div className="absolute inset-x-6 -top-0.5 bottom-0 bg-gradient-to-r from-transparent via-cyan-400 to-transparent blur-sm" />
+        {/* Header Block with Left Content & Right 3D Neon Certificate Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
+          
+          {/* Left Header Content */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* My Achievements Pill Badge */}
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+              <span>My Achievements</span>
+            </div>
+
+            {/* Main Title with Luminous Gradient */}
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white">
+              Certificates
+            </h2>
+
+            {/* Subtitle */}
+            <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+              Continuous learning is the key to growth. Here are some of my certifications that showcase my skills and dedication.
+            </p>
+
+            {/* Stat Counter Badges matching screenshot */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Badge 1: Certificates Count */}
+              <div className="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-[#0c1021] border border-purple-500/20 shadow-md">
+                <div className="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-white">8+</div>
+                  <div className="text-[10px] text-slate-400 font-medium">Certificates</div>
+                </div>
+              </div>
+
+              {/* Badge 2: Courses */}
+              <div className="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-[#0c1021] border border-purple-500/20 shadow-md">
+                <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-white">6+</div>
+                  <div className="text-[10px] text-slate-400 font-medium">Courses</div>
+                </div>
+              </div>
+
+              {/* Badge 3: Completion Period */}
+              <div className="flex items-center space-x-2.5 px-4 py-2.5 rounded-2xl bg-[#0c1021] border border-purple-500/20 shadow-md">
+                <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-400">
+                  <Calendar className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-white">2024 - 2026</div>
+                  <div className="text-[10px] text-slate-400 font-medium">Completion Period</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 light:text-slate-600 max-w-xl mx-auto pt-1">
-            Verified credentials in Artificial Intelligence, Full-Stack Engineering, Programming, and System Design.
-          </p>
+
+          {/* Right 3D Neon Certificate Hologram Stage */}
+          <div className="lg:col-span-5 hidden lg:flex items-center justify-center relative">
+            <div className="relative w-80 h-72 flex items-center justify-center select-none">
+              
+              {/* Concentric Neon Rings & Glow Stage */}
+              <div className="absolute bottom-6 w-64 h-24 rounded-full bg-gradient-to-tr from-cyan-500/30 via-purple-600/30 to-indigo-600/20 blur-xl pointer-events-none" />
+              
+              {/* Podium Base */}
+              <div className="absolute bottom-4 w-56 h-10 rounded-[100%] bg-[#0f152d] border-2 border-cyan-400/50 shadow-[0_0_35px_rgba(6,182,212,0.4)] flex items-center justify-center">
+                <div className="w-44 h-6 rounded-[100%] border border-purple-400/40" />
+              </div>
+
+              {/* Floating Holographic Certificate Card */}
+              <div className="relative z-10 w-60 h-44 rounded-2xl bg-gradient-to-br from-[#121835]/90 via-[#0d1228]/95 to-[#080b18] border-2 border-cyan-400/60 shadow-[0_0_40px_rgba(6,182,212,0.35)] p-3.5 flex flex-col justify-between backdrop-blur-md transform -translate-y-4 hover:-translate-y-6 transition-transform duration-500">
+                {/* Certificate Glowing Document Vector */}
+                <div className="flex justify-between items-start">
+                  <div className="w-6 h-6 rounded-lg bg-cyan-400/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="w-7 h-7 rounded-full bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+                    <Award className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 my-auto text-center">
+                  <div className="w-32 h-2 rounded-full bg-cyan-400/40 mx-auto" />
+                  <div className="w-20 h-1.5 rounded-full bg-purple-400/40 mx-auto" />
+                  <div className="w-24 h-1.5 rounded-full bg-white/20 mx-auto" />
+                </div>
+
+                {/* Laurel Wreath Seal */}
+                <div className="flex items-center justify-between text-[9px] font-mono text-cyan-300 border-t border-cyan-500/20 pt-1.5">
+                  <span>VERIFIED CREDENTIAL</span>
+                  <span className="text-purple-300 font-bold">2026</span>
+                </div>
+              </div>
+
+              {/* Surrounding Laurel Ribbon Aura */}
+              <div className="absolute top-1/2 left-4 w-12 h-24 border-l-2 border-purple-400/40 rounded-l-full blur-[0.5px] pointer-events-none" />
+              <div className="absolute top-1/2 right-4 w-12 h-24 border-r-2 border-purple-400/40 rounded-r-full blur-[0.5px] pointer-events-none" />
+            </div>
+          </div>
         </div>
 
-        {/* 4-Column Responsive Grid matching screenshot */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {certificationsData.map((cert) => {
-            const pdfDownloadUrl = getFileUrl(cert.pdfFile || cert.certificateFile);
+        {/* Category Filter Tabs matching screenshot */}
+        <div className="flex items-center space-x-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+          {filterTabs.map((tab) => {
+            const isActive = activeCategory === tab.id;
+            const Icon = tab.icon;
+
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveCategory(tab.id)}
+                className={`flex items-center space-x-2 px-4 py-2.5 rounded-2xl text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
+                  isActive
+                    ? "bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] scale-105"
+                    : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400/50 hover:bg-[#151c38]"
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-purple-400"}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Certificates Cards Grid (3 Columns like screenshot) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredCerts.map((cert) => {
+            const certImgUrl = getFileUrl(cert.certificateFile);
+            const downloadUrl = getFileUrl(cert.pdfFile || cert.certificateFile);
 
             return (
               <div
                 key={cert.id}
-                className="group relative rounded-2xl bg-[#0b0f19] light:bg-white border border-purple-500/30 light:border-purple-200/70 hover:border-purple-400/80 shadow-[0_4px_24px_rgba(0,0,0,0.6)] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-4 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Diagonal purple/violet aura streak across middle-right */}
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-40 group-hover:opacity-75 transition-opacity duration-500"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 90% 60% at 85% 65%, rgba(139, 92, 246, 0.35) 0%, rgba(99, 102, 241, 0.15) 45%, transparent 70%)"
-                  }}
-                />
+                <div>
+                  {/* Top: Crisp White Paper Certificate Preview Sheet */}
+                  <div
+                    onClick={() => {
+                      setActiveCert(cert);
+                      setZoomLevel(1);
+                    }}
+                    className="w-full aspect-[16/10] bg-white rounded-xl overflow-hidden p-1.5 shadow-sm border border-slate-100 relative cursor-pointer group/paper flex items-center justify-center select-none mb-4"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={certImgUrl}
+                      alt={cert.title}
+                      className="w-full h-full object-contain pointer-events-none transition-transform duration-300 group-hover/paper:scale-[1.02]"
+                      loading="lazy"
+                      draggable={false}
+                    />
 
-                {/* Additional angled light beam */}
-                <div className="pointer-events-none absolute -right-10 top-1/3 w-40 h-80 bg-gradient-to-bl from-purple-500/20 via-violet-600/10 to-transparent rotate-[35deg] blur-2xl group-hover:scale-110 transition-transform duration-500" />
+                    {/* Subtle Hover Hint */}
+                    <div className="absolute inset-0 bg-purple-950/20 backdrop-blur-[1px] opacity-0 group-hover/paper:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-medium flex items-center gap-1.5 shadow-lg border border-purple-400/40">
+                        <Eye className="w-3.5 h-3.5 text-purple-400" />
+                        <span>Quick View</span>
+                      </span>
+                    </div>
+                  </div>
 
-                {/* Card Upper: White Certificate Preview Paper */}
-                <div className="p-3.5 pb-0 relative z-10">
-                  <CertificateSheetPreview cert={cert} onClick={() => openModal(cert)} />
+                  {/* Category Icon + Title */}
+                  <div className="flex items-start space-x-2.5 mb-2">
+                    <div className="mt-0.5 flex-shrink-0">
+                      {getCategoryIcon(cert.iconType)}
+                    </div>
+                    <h3
+                      onClick={() => setActiveCert(cert)}
+                      className="text-sm sm:text-base font-bold text-white group-hover:text-purple-300 transition-colors cursor-pointer line-clamp-2 leading-snug"
+                    >
+                      {cert.title}
+                    </h3>
+                  </div>
+
+                  {/* Issuer Line */}
+                  <div className="flex items-center space-x-1.5 text-xs text-slate-400 mb-1">
+                    <Building className="w-3.5 h-3.5 text-slate-500" />
+                    <span className="line-clamp-1">{cert.issuer}</span>
+                  </div>
+
+                  {/* Completion Date Line */}
+                  <div className="text-xs text-slate-500 mb-5">
+                    {cert.formattedDate || `Completed: ${cert.issueDate}`}
+                  </div>
                 </div>
 
-                {/* Card Lower: Title, Issuer, Buttons, and Date */}
-                <div className="p-4 pt-3 flex flex-col flex-1 justify-between relative z-10 space-y-4">
-                  <div>
-                    {/* Main Title */}
-                    <h3
-                      onClick={() => openModal(cert)}
-                      className="text-base sm:text-lg font-bold text-white light:text-slate-900 group-hover:text-purple-300 light:group-hover:text-purple-700 transition-colors cursor-pointer line-clamp-1"
-                      title={cert.title}
-                    >
-                      {cert.shortTitle || cert.title}
-                    </h3>
-                    {/* Issuer Subtitle */}
-                    <p className="text-xs text-slate-400 light:text-slate-600 mt-0.5 line-clamp-1">
-                      {cert.issuerSubtitle || `via ${cert.issuer}`}
-                    </p>
-                  </div>
+                {/* Dual Action Buttons matching screenshot */}
+                <div className="flex items-center gap-2 pt-2 border-t border-purple-500/10">
+                  {/* View Certificate Button (Wide) */}
+                  <button
+                    onClick={() => {
+                      setActiveCert(cert);
+                      setZoomLevel(1);
+                    }}
+                    className="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                  >
+                    <Eye className="w-3.5 h-3.5 text-purple-400" />
+                    <span>View Certificate</span>
+                  </button>
 
-                  {/* Stacked Action Buttons */}
-                  <div className="space-y-2 pt-1">
-                    {/* Download Button */}
-                    <a
-                      href={pdfDownloadUrl}
-                      download
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 light:text-slate-800 bg-[#121626] light:bg-slate-100 hover:bg-[#1c1d3b] light:hover:bg-purple-50 border border-purple-500/40 light:border-purple-300 hover:border-purple-400 flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
-                    >
-                      <Download className="w-3.5 h-3.5 text-purple-400 light:text-purple-600" />
-                      <span>Download</span>
-                    </a>
-
-                    {/* View Button */}
-                    <button
-                      onClick={() => openModal(cert)}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 light:text-slate-800 bg-[#121626] light:bg-slate-100 hover:bg-[#1c1d3b] light:hover:bg-purple-50 border border-purple-500/40 light:border-purple-300 hover:border-purple-400 flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5 text-purple-400 light:text-purple-600" />
-                      <span>View</span>
-                    </button>
-                  </div>
-
-                  {/* Date at Bottom Left */}
-                  <div className="pt-2 text-xs text-slate-400 light:text-slate-500 font-sans border-t border-white/5 light:border-slate-200">
-                    {cert.formattedDate || cert.issueDate}
-                  </div>
+                  {/* Download Icon Button (Square) */}
+                  <a
+                    href={downloadUrl}
+                    download
+                    title="Download certificate"
+                    className="p-2 rounded-xl text-slate-200 bg-[#151a33] hover:bg-purple-950/60 border border-purple-500/30 hover:border-purple-400 flex items-center justify-center transition-all shadow-sm"
+                  >
+                    <Download className="w-3.5 h-3.5 text-purple-400" />
+                  </a>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Certificate Inspection Full-Screen Modal */}
+        {/* Featured Certificate Modal matching screenshot panel on right */}
         {activeCert && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
             <div className="fixed inset-0" onClick={() => setActiveCert(null)} />
-            <div className="relative w-full max-w-4xl max-h-[94vh] rounded-2xl bg-[#0c101c] light:bg-white border border-purple-500/40 light:border-purple-200 shadow-[0_0_50px_rgba(139,92,246,0.3)] flex flex-col z-10 overflow-hidden">
+            
+            <div className="relative w-full max-w-3xl max-h-[94vh] rounded-2xl bg-[#0c1021] border border-purple-500/40 shadow-[0_0_60px_rgba(139,92,246,0.35)] flex flex-col z-10 overflow-hidden">
               
               {/* Modal Top Bar */}
-              <div className="p-4 border-b border-white/10 light:border-slate-200 flex items-center justify-between gap-4 bg-[#080b14]/70 light:bg-slate-50">
-                <div className="flex items-center space-x-3 pr-4">
-                  <div className="w-9 h-9 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 flex-shrink-0">
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold text-white light:text-slate-900 line-clamp-1">
-                      {activeCert.title}
-                    </h3>
-                    <p className="text-xs text-purple-400 light:text-purple-600">
-                      {activeCert.issuer} &bull; {activeCert.formattedDate || activeCert.issueDate}
-                    </p>
-                  </div>
+              <div className="p-4 border-b border-purple-500/20 flex items-center justify-between bg-[#080b18]/80">
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Featured Certificate</span>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  {/* Zoom controls for Image view */}
-                  {viewMode === "image" && (
-                    <div className="hidden sm:flex items-center space-x-1 bg-slate-900 light:bg-slate-100 p-1 rounded-lg border border-white/10">
-                      <button
-                        onClick={() => setZoomLevel((z) => Math.max(0.7, z - 0.2))}
-                        className="p-1 text-slate-400 hover:text-white"
-                        title="Zoom out"
-                      >
-                        <ZoomOut className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="text-[10px] font-mono text-slate-300 px-1">
-                        {Math.round(zoomLevel * 100)}%
-                      </span>
-                      <button
-                        onClick={() => setZoomLevel((z) => Math.min(2.0, z + 0.2))}
-                        className="p-1 text-slate-400 hover:text-white"
-                        title="Zoom in"
-                      >
-                        <ZoomIn className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  )}
+                  {/* Zoom Controls */}
+                  <div className="hidden sm:flex items-center space-x-1 bg-[#151a33] p-1 rounded-lg border border-purple-500/20">
+                    <button
+                      onClick={() => setZoomLevel((z) => Math.max(0.8, z - 0.2))}
+                      className="p-1 text-slate-400 hover:text-white"
+                      title="Zoom out"
+                    >
+                      <ZoomOut className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="text-[10px] font-mono text-slate-300 px-1">
+                      {Math.round(zoomLevel * 100)}%
+                    </span>
+                    <button
+                      onClick={() => setZoomLevel((z) => Math.min(2.0, z + 0.2))}
+                      className="p-1 text-slate-400 hover:text-white"
+                      title="Zoom in"
+                    >
+                      <ZoomIn className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
                   <button
                     onClick={() => setActiveCert(null)}
                     aria-label="Close modal"
-                    className="p-2 rounded-xl bg-slate-800 light:bg-slate-100 text-slate-300 light:text-slate-600 hover:text-white hover:bg-slate-700 transition-colors"
+                    className="p-1.5 rounded-lg bg-[#151a33] text-slate-300 hover:text-white hover:bg-purple-600/30 transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Modal Viewer Body */}
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#090d18] light:bg-slate-100/50">
-                {/* Switcher if companion PDF exists */}
-                {activeCert.pdfFile && (
-                  <div className="flex items-center justify-center space-x-2">
-                    <button
-                      onClick={() => setViewMode("image")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                        viewMode === "image"
-                          ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
-                          : "bg-slate-900 light:bg-white text-slate-400 hover:text-white border border-white/10"
-                      }`}
-                    >
-                      Certificate View
-                    </button>
-                    <button
-                      onClick={() => setViewMode("pdf")}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                        viewMode === "pdf"
-                          ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
-                          : "bg-slate-900 light:bg-white text-slate-400 hover:text-white border border-white/10"
-                      }`}
-                    >
-                      PDF Document Reader
-                    </button>
-                  </div>
-                )}
-
-                {/* Main View Area */}
-                <div className="rounded-xl bg-white border border-purple-500/20 overflow-hidden flex items-center justify-center min-h-[340px] sm:min-h-[480px] p-2 sm:p-4 shadow-inner relative">
-                  {viewMode === "pdf" && activeCert.pdfFile ? (
-                    <iframe
-                      src={`${getFileUrl(activeCert.pdfFile)}#toolbar=1&navpanes=0`}
-                      className="w-full h-[480px] sm:h-[560px] border-0 rounded-lg"
-                      title={activeCert.title}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center overflow-auto max-h-[560px]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={getFileUrl(activeCert.certificateFile)}
-                        alt={activeCert.title}
-                        style={{ transform: `scale(${zoomLevel})` }}
-                        className="max-h-[520px] w-auto max-w-full object-contain rounded-md shadow-lg transition-transform duration-200"
-                        draggable={false}
-                      />
-                    </div>
-                  )}
+              {/* Modal Body */}
+              <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+                {/* White Paper Certificate Preview */}
+                <div className="w-full bg-white rounded-xl overflow-hidden p-2 sm:p-3 shadow-inner border border-slate-200 flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={getFileUrl(activeCert.certificateFile)}
+                    alt={activeCert.title}
+                    style={{ transform: `scale(${zoomLevel})` }}
+                    className="max-h-[460px] w-auto max-w-full object-contain rounded transition-transform duration-200"
+                    draggable={false}
+                  />
                 </div>
 
-                {/* Details Footer inside Modal */}
-                <div className="p-3.5 rounded-xl bg-[#0c101c] light:bg-white border border-white/10 light:border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-300 light:text-slate-700">
-                  <div className="flex items-center space-x-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>
-                      Credential ID:{" "}
-                      <span className="font-mono text-purple-400 light:text-purple-600">
-                        {activeCert.credentialId || "VERIFIED-2026"}
-                      </span>
+                {/* Title & Metadata */}
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                    {activeCert.title}
+                  </h3>
+                  
+                  {/* Meta Details Row */}
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400 mt-2">
+                    <span className="flex items-center space-x-1">
+                      <Building className="w-3.5 h-3.5 text-purple-400" />
+                      <span>{activeCert.issuer}</span>
+                    </span>
+                    <span className="flex items-center space-x-1">
+                      <Calendar className="w-3.5 h-3.5 text-purple-400" />
+                      <span>{activeCert.formattedDate || activeCert.issueDate}</span>
+                    </span>
+                    <span className="flex items-center space-x-1">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Credential ID: <strong className="font-mono text-purple-300">{activeCert.credentialId || "VERIFIED"}</strong></span>
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
-                    Recipient: <strong className="text-white light:text-slate-900">Vighnesh Kulkarni</strong>
-                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {activeCert.summary}
+                </p>
+
+                {/* Skills tags */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {activeCert.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-[#151a33] text-purple-300 border border-purple-500/20"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Modal Footer Actions */}
-              <div className="p-4 border-t border-white/10 light:border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-[#080b14]/70 light:bg-slate-50">
+              {/* Modal Actions Footer matching screenshot */}
+              <div className="p-4 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-3 bg-[#080b18]/80">
                 <a
                   href={getFileUrl(activeCert.pdfFile || activeCert.certificateFile)}
                   download
-                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 shadow-md shadow-purple-600/30 transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:from-purple-500 hover:to-indigo-500 transition-all hover:scale-[1.02]"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download Document</span>
+                  <span>Download PDF</span>
                 </a>
 
                 <div className="flex items-center space-x-2">
@@ -369,9 +420,9 @@ export function Certifications() {
                     href={activeCert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 light:text-slate-700 bg-slate-800 light:bg-slate-200 hover:bg-slate-700 transition-all"
+                    className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-[#151a33] hover:bg-[#1f274a] border border-purple-500/30 transition-all"
                   >
-                    <span>Verify with Issuer</span>
+                    <span>Verify Credential</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
 

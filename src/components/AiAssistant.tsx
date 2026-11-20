@@ -174,7 +174,7 @@ Or simply use the contact form at the bottom of this portfolio!`;
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open AI portfolio assistant"
-            className="group flex items-center space-x-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 transition-all"
+            className="group flex items-center space-x-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] hover:scale-105 transition-all"
           >
             <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
               <Sparkles className="w-3.5 h-3.5 text-white" />
@@ -186,18 +186,18 @@ Or simply use the contact form at the bottom of this portfolio!`;
 
       {/* Chat Window Modal */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[400px] h-[550px] max-h-[85vh] rounded-3xl bg-[#0d121f] light:bg-white border border-white/15 light:border-slate-300 shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[400px] h-[550px] max-h-[85vh] rounded-3xl bg-[#0c1021] border border-purple-500/40 shadow-[0_0_50px_rgba(139,92,246,0.3)] flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-blue-900/60 via-indigo-900/40 to-violet-900/60 border-b border-white/10 light:border-slate-200 flex items-center justify-between">
+          <div className="p-4 bg-[#080b18] border-b border-purple-500/20 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md">
+              <div className="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center text-white shadow-md shadow-purple-500/30">
                 <Bot className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white light:text-slate-900">
+                <h4 className="text-sm font-bold text-white">
                   Portfolio AI Assistant
                 </h4>
-                <p className="text-[11px] text-blue-300 light:text-blue-600 flex items-center space-x-1">
+                <p className="text-[11px] text-purple-300 flex items-center space-x-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>Interactive & Ready</span>
                 </p>
@@ -207,14 +207,14 @@ Or simply use the contact form at the bottom of this portfolio!`;
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Close assistant"
-              className="p-1.5 rounded-lg bg-slate-800/80 light:bg-slate-100 text-slate-400 hover:text-white"
+              className="p-1.5 rounded-lg bg-[#151a33] text-slate-400 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Messages Body */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs leading-relaxed">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs leading-relaxed bg-[#090d19]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -225,8 +225,8 @@ Or simply use the contact form at the bottom of this portfolio!`;
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line ${
                     msg.sender === "user"
-                      ? "bg-blue-600 text-white rounded-br-none"
-                      : "bg-slate-900 light:bg-slate-100 text-slate-200 light:text-slate-800 border border-white/5 light:border-slate-200 rounded-bl-none"
+                      ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-br-none shadow-sm"
+                      : "bg-[#151a33] text-slate-200 border border-purple-500/20 rounded-bl-none"
                   }`}
                 >
                   {msg.text}
@@ -238,8 +238,8 @@ Or simply use the contact form at the bottom of this portfolio!`;
             ))}
 
             {isTyping && (
-              <div className="flex items-center space-x-2 p-2.5 rounded-2xl bg-slate-900 light:bg-slate-100 text-slate-400 w-fit">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+              <div className="flex items-center space-x-2 p-2.5 rounded-2xl bg-[#151a33] text-slate-400 w-fit">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-purple-400" />
                 <span className="text-[11px]">Thinking...</span>
               </div>
             )}
@@ -247,12 +247,12 @@ Or simply use the contact form at the bottom of this portfolio!`;
           </div>
 
           {/* Suggested Quick Questions */}
-          <div className="px-3 py-2 border-t border-white/5 light:border-slate-200 bg-slate-950/40 light:bg-slate-50 flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
+          <div className="px-3 py-2 border-t border-purple-500/15 bg-[#080b18] flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
             {suggestedPrompts.map((prompt) => (
               <button
                 key={prompt}
                 onClick={() => handleSend(prompt)}
-                className="whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-medium bg-slate-900 light:bg-white text-slate-300 light:text-slate-700 hover:bg-blue-600 hover:text-white border border-white/5 light:border-slate-300 transition-colors"
+                className="whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#151a33] text-purple-300 hover:bg-purple-600 hover:text-white border border-purple-500/20 transition-colors"
               >
                 {prompt}
               </button>
@@ -260,7 +260,7 @@ Or simply use the contact form at the bottom of this portfolio!`;
           </div>
 
           {/* Input Footer */}
-          <div className="p-3 bg-slate-950 light:bg-white border-t border-white/10 light:border-slate-200">
+          <div className="p-3 bg-[#080b18] border-t border-purple-500/20">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -273,13 +273,13 @@ Or simply use the contact form at the bottom of this portfolio!`;
                 placeholder="Ask about Vighnesh's skills, projects..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 light:bg-slate-50 border border-white/10 light:border-slate-300 text-white light:text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="flex-1 px-3 py-2 rounded-xl text-xs bg-[#151a33] border border-purple-500/20 text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-400"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send message"
-                className="p-2 rounded-xl bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40 transition-colors"
+                className="p-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
