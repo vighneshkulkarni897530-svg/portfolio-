@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 import { z } from "zod";
 import {
   getProfile,
@@ -241,8 +243,8 @@ function buildSmartFallbackAnswer(query: string, data: PortfolioSnapshot): strin
   const q = query.toLowerCase().trim();
   const sections: string[] = [];
 
-  // 1. Greetings & Identity
-  if (/^(hi|hello|hey|good morning|good evening|namaste|who are you|what can you do)\b/.test(q)) {
+  // 1. Greetings & Identity (supports "hi", "hii", "heyy", "how are you", etc.)
+  if (/^(hi+|hello+|hey+|hlo+|yo|sup|good\s+(morning|afternoon|evening)|namaste|greetings|how are you|who are you|what can you do|help)\b/i.test(q)) {
     return `Hello! I'm Vighnesh Kulkarni's Portfolio Assistant.\n\nYou can ask me about:\n• Any of his 9 engineering projects (LeakLock/PromptShield, FinNews AI, RentHub 2.0, 3D ULPIN Twin, Voice of Village, 8086 Simulator, Railway Schedule, Restaurant Platform, Sketch AI & Portfolio CMS)\n• Exact academic marks (9.44 CGPA, 10.00 Sem 3 SGPA, HSC 71.83%, SSC 88.40%)\n• Technical skills & specific frameworks\n• NASSCOM BFSI internship, hackathons (SIH, VORTEXA 3.0, EUREKA!), and certifications\n• Availability, resume download, and contact details.`;
   }
 
@@ -371,8 +373,28 @@ function buildSmartFallbackAnswer(query: string, data: PortfolioSnapshot): strin
     return sections.join("\n\n");
   }
 
-  // Honest, helpful response for general questions outside offline rules when no live LLM key is configured yet
-  return `I didn't find a direct keyword match for "${query.trim()}" in the offline portfolio index, because a live LLM API key (GROQ_API_KEY, GEMINI_API_KEY, or OPENAI_API_KEY) is not yet configured in .env.\n\nRight now I can answer detailed questions about Vighnesh's:\n• 9 projects (PromptShield, FinNews AI, RentHub 2.0, 3D ULPIN Twin, Voice of Village, 8086 Simulator, Railway Schedule, Restaurant Platform, Sketch AI)\n• Exact academics (9.44 CGPA, 10.00 Sem 3 SGPA, HSC 71.83%, SSC 88.40%)\n• Tech stack, NASSCOM internship, SIH/VORTEXA/EUREKA hackathons, certifications, resume & contact info.\n\nOnce you add a free GROQ_API_KEY or GEMINI_API_KEY in .env, I'll also answer any general coding, interview, or open-ended question via live LLM!`;
+  // Polite visitor-friendly response for unindexed queries
+  return `Thanks for asking about "${query.trim()}"! I specialize in Vighnesh Kulkarni's portfolio and engineering work.\n\nTry asking me about:\n• His 9 projects (PromptShield, FinNews AI, RentHub 2.0, 3D ULPIN Twin, Voice of Village, 8086 Simulator, Railway Schedule, Restaurant Platform, Sketch AI)\n• Exact academics (9.44 CGPA, 10.00 Sem 3 SGPA, HSC 71.83%, SSC 88.40%)\n• Tech stack, NASSCOM BFSI internship, SIH/VORTEXA/EUREKA hackathons, certifications, resume, or contact details!`;
+}
+
+function getEnvOrLocalKey(name: string): string {
+  const fromEnv = process.env[name]?.trim();
+  if (fromEnv) return fromEnv;
+  try {
+    const envFile = path.join(process.cwd(), ".env");
+    if (!fs.existsSync(envFile)) return "";
+    const line = fs
+      .readFileSync(envFile, "utf8")
+      .split(/\r?\n/)
+      .find((l) => l.startsWith(`${name}=`));
+    if (!line) return "";
+    return line
+      .slice(name.length + 1)
+      .trim()
+      .replace(/^["']|["']$/g, "");
+  } catch {
+    return "";
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -416,10 +438,10 @@ export async function POST(req: NextRequest) {
 
     const systemPrompt = buildPortfolioSystemPrompt(snapshot);
 
-    // Try configured LLM providers in order
-    const groqKey = process.env.GROQ_API_KEY?.trim();
-    const geminiKey = process.env.GEMINI_API_KEY?.trim();
-    const openaiKey = process.env.OPENAI_API_KEY?.trim();
+    // Try configured LLM providers in order (supports hot-reading .env if server started before .env edit)
+    const groqKey = getEnvOrLocalKey("GROQ_API_KEY");
+    const geminiKey = getEnvOrLocalKey("GEMINI_API_KEY");
+    const openaiKey = getEnvOrLocalKey("OPENAI_API_KEY");
 
     if (groqKey) {
       const answer = await callGroq(groqKey, systemPrompt, history, query);
