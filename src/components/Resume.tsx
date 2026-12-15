@@ -7,17 +7,12 @@ import {
   FileText,
   Download,
   ExternalLink,
-  Briefcase,
-  GraduationCap,
-  Code2,
-  Award,
   Eye,
   Github,
   Linkedin,
   Mail,
   MapPin,
-  Trophy,
-  Sparkles,
+  Phone,
 } from "lucide-react";
 
 export function Resume({
@@ -50,14 +45,14 @@ export function Resume({
         >
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-cyan-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
             <FileText className="w-3.5 h-3.5 text-pink-400" />
-            <span>ATS-Optimized Curriculum Vitae</span>
+            <span>Curriculum Vitae</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
             Professional Resume &amp;{" "}
             <span className="text-multicolor">Credentials</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg">
-            Recruiter-ready engineering resume highlighting production deployments, measurable system impact, and verified technical credentials.
+            Modern two-column executive layout showcasing academic excellence, production software projects, and technical credentials.
           </p>
         </motion.div>
 
@@ -77,7 +72,7 @@ export function Resume({
                 {profile.name} — Software &amp; AI Developer Resume (PDF)
               </h3>
               <p className="text-xs text-slate-400">
-                1-Page ATS-Friendly Format &bull; Clickable GitHub, LinkedIn &amp; Live Demo Links
+                1-Page Navy Sidebar Resume &bull; Clickable GitHub, LinkedIn &amp; Live Project Links
               </p>
             </div>
           </div>
@@ -89,7 +84,7 @@ export function Resume({
               className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full text-xs font-semibold text-purple-200 bg-[#151a33] hover:bg-purple-950/70 border border-purple-400/35 transition-all cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 text-pink-400" />
-              <span>{viewMode === "executive" ? "Preview PDF Document" : "Executive Summary View"}</span>
+              <span>{viewMode === "executive" ? "Preview Live PDF" : "Interactive Layout View"}</span>
             </button>
 
             <a
@@ -118,7 +113,7 @@ export function Resume({
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl bg-[#0c1021] border border-purple-500/30 shadow-2xl overflow-hidden h-[780px] flex flex-col"
+            className="rounded-3xl bg-[#0c1021] border border-purple-500/30 shadow-2xl overflow-hidden h-[820px] flex flex-col"
           >
             <div className="px-5 py-3 bg-[#080b18] border-b border-purple-500/20 flex items-center justify-between text-xs font-mono text-slate-300">
               <span className="flex items-center space-x-2">
@@ -135,7 +130,7 @@ export function Resume({
             </div>
             <iframe
               src={`${profile.resumeUrl}#view=FitH`}
-              title="Vighnesh Kulkarni ATS Resume PDF"
+              title="Vighnesh Kulkarni Resume PDF"
               className="w-full flex-1 border-0 bg-white"
             />
           </motion.div>
@@ -144,171 +139,247 @@ export function Resume({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-3xl bg-[#0c1021] border border-purple-500/25 shadow-2xl overflow-hidden p-6 sm:p-10 space-y-7"
+            className="rounded-2xl overflow-hidden shadow-2xl border border-purple-500/30 grid grid-cols-1 md:grid-cols-12 bg-white text-slate-800"
           >
-            {/* Header Strip */}
-            <div className="border-b border-purple-500/20 pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            {/* LEFT NAVY SIDEBAR */}
+            <aside className="md:col-span-4 bg-[#153063] text-white p-6 sm:p-7 space-y-6">
+              {/* Circular Avatar */}
+              <div className="flex justify-center">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-[3px] border-white/25 bg-[#0f234a] shadow-lg">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={profile.avatarUrl || "/images/profile.jpg"}
+                    alt={profile.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              {/* Contact */}
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1">
+                  Contact
+                </h4>
+                <div className="space-y-2 text-[11px] text-slate-200">
+                  <a href="tel:+917391010883" className="flex items-center space-x-2 hover:text-white">
+                    <Phone className="w-3.5 h-3.5 flex-shrink-0 text-blue-200" />
+                    <span>+91-7391010883</span>
+                  </a>
+                  <a href={`mailto:${profile.email}`} className="flex items-center space-x-2 hover:text-white break-all">
+                    <Mail className="w-3.5 h-3.5 flex-shrink-0 text-blue-200" />
+                    <span>{profile.email}</span>
+                  </a>
+                  <div className="flex items-center space-x-2">
+                    <MapPin className="w-3.5 h-3.5 flex-shrink-0 text-blue-200" />
+                    <span>{profile.location}</span>
+                  </div>
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center space-x-2 hover:text-white">
+                    <Linkedin className="w-3.5 h-3.5 flex-shrink-0 text-blue-200" />
+                    <span>linkedin.com/in/vighnesh-kulkarni</span>
+                  </a>
+                  <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center space-x-2 hover:text-white">
+                    <Github className="w-3.5 h-3.5 flex-shrink-0 text-blue-200" />
+                    <span>github.com/vighneshkulkarni897530-svg</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Education */}
+              <div className="space-y-3">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1">
+                  Education
+                </h4>
+                <div className="space-y-3 text-[11px]">
+                  <div>
+                    <p className="font-bold text-blue-200">2025 – 2029 (Pursuing)</p>
+                    <p className="font-extrabold uppercase text-white leading-tight">
+                      Dr. D. Y. Patil College of Eng. &amp; Innovation, Pune
+                    </p>
+                    <ul className="list-disc list-inside text-slate-200 mt-1 space-y-0.5">
+                      <li>B.Tech Computer Engineering</li>
+                      <li><strong>CGPA: 9.44 / 10</strong> (Sem 3: <strong>10.00 SGPA</strong>)</li>
+                      <li>1st Yr: 9.18 (Sem 1: 9.41, Sem 2: 8.95)</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="font-bold text-blue-200">2023 – 2025</p>
+                    <p className="font-extrabold uppercase text-white leading-tight">
+                      Sadguru Gadage Maharaj College, Karad
+                    </p>
+                    <ul className="list-disc list-inside text-slate-200 mt-1 space-y-0.5">
+                      <li>HSC (Class XII, PCM) &bull; <strong>71.83%</strong></li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="font-bold text-blue-200">SSC Board</p>
+                    <p className="font-extrabold uppercase text-white leading-tight">
+                      Nehru Vidyalaya, Hingangaon Bk
+                    </p>
+                    <ul className="list-disc list-inside text-slate-200 mt-1 space-y-0.5">
+                      <li>SSC (Class X) &bull; <strong>88.40%</strong></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Skills */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1">
+                  Skills
+                </h4>
+                <ul className="list-disc list-inside text-[11px] text-slate-200 space-y-1">
+                  <li><strong className="text-white">Languages:</strong> Python, TypeScript, JS, C++, C, SQL</li>
+                  <li><strong className="text-white">Frontend:</strong> React, Next.js, Tailwind CSS, Three.js</li>
+                  <li><strong className="text-white">Backend:</strong> FastAPI, Node.js, Express, REST APIs</li>
+                  <li><strong className="text-white">Databases:</strong> PostgreSQL, Prisma ORM, MongoDB</li>
+                  <li><strong className="text-white">AI &amp; Tools:</strong> Groq AI, Guardrails, Git, Docker</li>
+                  <li><strong className="text-white">Soft:</strong> Problem Solving, Teamwork, Leadership</li>
+                </ul>
+              </div>
+
+              {/* Languages */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1">
+                  Languages
+                </h4>
+                <ul className="list-disc list-inside text-[11px] text-slate-200 space-y-0.5">
+                  <li>English (Fluent)</li>
+                  <li>Marathi (Native)</li>
+                  <li>Hindi (Fluent)</li>
+                </ul>
+              </div>
+            </aside>
+
+            {/* RIGHT WHITE MAIN CONTENT */}
+            <main className="md:col-span-8 bg-white text-slate-800 p-6 sm:p-8 space-y-6">
+              {/* Name & Role Header */}
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-multicolor-cool inline-block">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#153063] uppercase">
                   {profile.name}
                 </h3>
-                <p className="text-sm font-semibold text-purple-300 mt-1">
-                  AI &amp; Full-Stack Software Developer &bull; Computer Engineering Undergraduate
+                <p className="text-xs sm:text-sm font-medium tracking-widest text-slate-600 uppercase mt-1">
+                  Software Developer &bull; AI &amp; Full-Stack Engineer
+                </p>
+                <div className="w-12 h-[3px] bg-[#153063] mt-3" />
+              </div>
+
+              {/* Profile */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  Profile
+                </h4>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Motivated Computer Engineering undergraduate (<strong>9.44 CGPA</strong>, <strong>10.00 SGPA in Sem 3</strong>) specializing in full-stack web engineering, AI/LLM integration, and secure API design. Proven experience shipping applications with Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, Prisma ORM, and MongoDB. NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon participant.
                 </p>
               </div>
-              <div className="flex flex-wrap md:flex-col items-start md:items-end gap-2 md:gap-1 text-xs text-slate-300">
-                <span className="inline-flex items-center space-x-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-pink-400" />
-                  <span>{profile.location}</span>
-                </span>
-                <a href={`mailto:${profile.email}`} className="inline-flex items-center space-x-1.5 hover:text-cyan-300 transition-colors">
-                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{profile.email}</span>
-                </a>
-                <div className="flex items-center space-x-3 pt-0.5">
-                  <span className="text-slate-300 font-mono text-[11px]">+91-7391010883</span>
-                  <span className="text-slate-600">&bull;</span>
-                  <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center space-x-1 text-purple-300 hover:text-white">
-                    <Github className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center space-x-1 text-cyan-300 hover:text-white">
-                    <Linkedin className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-              </div>
-            </div>
 
-            {/* Recruiter Summary */}
-            <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center space-x-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Executive Summary</span>
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                High-achieving Computer Engineering undergraduate (<strong>9.44 CGPA</strong>, <strong>10.00 SGPA in Sem 3</strong>) experienced in designing, building, and deploying full-stack web applications and AI systems with{" "}
-                <span className="text-white font-semibold">Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, Prisma ORM, and MongoDB</span>.
-                NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon (SIH) participant focused on delivering reliable, scalable software products.
-              </p>
-            </div>
-
-            {/* Core Technical Stack */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center space-x-2">
-                <Code2 className="w-4 h-4" />
-                <span>Technical Stack</span>
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-[#0e1326] border border-purple-500/20">
-                  <span className="text-cyan-300 font-bold block mb-1">Languages &amp; Frontend</span>
-                  <span className="text-slate-300">Python, TypeScript, JavaScript, C++, C, SQL, React, Next.js, Tailwind CSS, Three.js / WebGL</span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#0e1326] border border-purple-500/20">
-                  <span className="text-pink-300 font-bold block mb-1">Backend, Databases &amp; AI</span>
-                  <span className="text-slate-300">FastAPI, Node.js, Express, PostgreSQL, Prisma ORM, MongoDB, Groq AI, LLM Guardrails, Docker, Git</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Impact Highlights & Engineering Projects */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-pink-400 flex items-center space-x-2">
-                <Briefcase className="w-4 h-4" />
-                <span>Production Projects &amp; Measured Impact</span>
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-cyan-500/20 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white">LeakLock AI / PromptShield</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">98.4% Detection</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    LLM security gateway inspecting prompts and PII leaks in &lt;85ms using FastAPI, Python, Next.js &amp; PostgreSQL.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-purple-500/20 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white">FinNews AI</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300">&lt;1.2s Inference</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Groq Llama &amp; FastAPI financial news intelligence pipeline reducing dense jargon by 70% with sentiment tagging.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-pink-500/20 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white">RentHub 2.0 &amp; Restaurant KOT</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-pink-500/15 text-pink-300">&lt;120ms Search</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Full-stack multi-vendor P2P rental marketplace (MongoDB) and live table-QR restaurant dining &amp; KOT platform.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-emerald-500/20 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white">3D ULPIN Twin &amp; Railway System</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">60 FPS WebGL</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    3D cadastral land visualizer with Three.js alongside sub-50ms train schedule tracking and 8086 CPU simulator.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Grid: Education + Certifications & Hackathons */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Engineering Projects & Experience Timeline */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center space-x-2">
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Education</span>
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  Engineering Projects &amp; Experience
                 </h4>
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-purple-500/20 space-y-2.5">
+
+                <div className="relative pl-5 ml-1 space-y-4 before:content-[''] before:absolute before:left-[3px] before:top-1.5 before:bottom-1.5 before:w-[1.5px] before:bg-[#153063]">
+                  <div className="relative">
+                    <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#153063]" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">LeakLock AI / PromptShield</span>
+                      <span className="text-[11px] font-semibold text-[#153063]">
+                        <a href="https://vortexa-3-0-yz3k-1hjxga0mo-vb-developer.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">Live Demo</a> &bull;{" "}
+                        <a href="https://github.com/vighneshkulkarni897530-svg/promptshield" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-[#153063]">AI Security Gateway &bull; Next.js, TypeScript, FastAPI, PostgreSQL</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Built a real-time LLM security firewall inspecting prompts and outputs against injections, jailbreaks, and PII leakage with PostgreSQL telemetry.
+                    </p>
+                  </div>
+
+                  <div className="relative">
+                    <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#153063]" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">FinNews AI — Financial News Simplifier</span>
+                      <span className="text-[11px] font-semibold text-[#153063]">
+                        <a href="https://financial-news-simplifier-frontend-pgg6efhzo-vb-developer.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">Live Demo</a> &bull;{" "}
+                        <a href="https://github.com/vighneshkulkarni897530-svg/finnews-ai" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-[#153063]">AI FinTech Platform &bull; React, FastAPI, Python, Groq AI</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Engineered a FastAPI + Groq Llama pipeline converting financial reports into concise executive takeaways and sentiment labels.
+                    </p>
+                  </div>
+
+                  <div className="relative">
+                    <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#153063]" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">RentHub 2.0 &amp; Voice of Village / Sketch AI</span>
+                      <span className="text-[11px] font-semibold text-[#153063]">
+                        <a href="https://rent-hub2-0.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">RentHub</a> &bull;{" "}
+                        <a href="https://voice-of-village123.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">Voice of Village</a>
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-[#153063]">Full-Stack Marketplaces &amp; Civic Tech &bull; Next.js, MongoDB, Python</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Developed multi-vendor rental booking flows, bilingual Gram Panchayat grievance tracking, and Sketch AI photo-to-sketch processing.
+                    </p>
+                  </div>
+
+                  <div className="relative">
+                    <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#153063]" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">3D ULPIN Twin, 8086 Simulator, Railway &amp; Restaurant Portals</span>
+                      <span className="text-[11px] font-semibold text-[#153063]">
+                        <a href="https://3-d-ulpin-generation-and-vertical-p-ten.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">ULPIN</a> &bull;{" "}
+                        <a href="https://railwaytrainschedule.vercel.app/" target="_blank" rel="noreferrer" className="hover:underline">Railway</a>
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-[#153063]">Production Web Portals &bull; Next.js, Three.js / WebGL, React, TS</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Shipped four live Vercel web systems across 3D cadastral visualization, Intel 8086 architecture simulation, transit schedules, and restaurant KOT ordering.
+                    </p>
+                  </div>
+
+                  <div className="relative">
+                    <span className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-[#153063]" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-bold text-xs text-slate-900">NASSCOM BFSI Virtual Intern &amp; Hackathons (SIH / VORTEXA 3.0)</span>
+                      <span className="text-[11px] font-semibold text-[#153063]">2026</span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Applied ML workflows to banking fraud/risk analytics (ID: VIP-BFSI-2026-0059) and pitched full-stack prototypes at SIH, VORTEXA 3.0, and EUREKA! 2026.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Certifications (2-column bottom grid matching template) */}
+              <div className="space-y-2 pt-1">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  Certifications
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-white">B.Tech in Computer Engineering</span>
-                      <span className="text-[11px] font-mono text-cyan-400">2025 – 2029 &bull; 9.44 CGPA</span>
-                    </div>
-                    <div className="text-xs text-slate-300">Dr. D. Y. Patil College of Engineering &amp; Innovation, Pune</div>
-                    <div className="text-[11px] text-emerald-300 mt-0.5">Sem 3: 10.00 SGPA &bull; 1st Yr: 9.18 CGPA (9.41 / 8.95)</div>
+                    <p className="font-bold text-slate-900">C &amp; C++ Programming (Grade A+)</p>
+                    <p className="text-[11px] text-slate-500">Imarticus Learning &amp; NSDC &bull; May 2026</p>
                   </div>
-                  <div className="pt-2 border-t border-purple-500/15">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-white">HSC (Class XII) — Science PCM</span>
-                      <span className="text-[11px] font-mono text-purple-300">2023 – 2025 &bull; 71.83%</span>
-                    </div>
-                    <div className="text-xs text-slate-300">Sadguru Gadage Maharaj College (SGM), Karad</div>
+                  <div>
+                    <p className="font-bold text-slate-900">Introduction to Python</p>
+                    <p className="text-[11px] text-slate-500">Pearson &amp; LinkedIn Learning &bull; Nov 2026</p>
                   </div>
-                  <div className="pt-2 border-t border-purple-500/15">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-white">SSC (Class X) — Maharashtra Board</span>
-                      <span className="text-[11px] font-mono text-amber-300">88.40%</span>
-                    </div>
-                    <div className="text-xs text-slate-300">Nehru Vidyalaya, Hingangaon Bk</div>
+                  <div>
+                    <p className="font-bold text-slate-900">Digital Marketing in AI Era (84% Elite)</p>
+                    <p className="text-[11px] text-slate-500">NPTEL &amp; IIT Madras &bull; Sep 2026</p>
+                  </div>
+                  <div>
+                    <p className="font-bold text-slate-900">Business Communication (Grade A+)</p>
+                    <p className="text-[11px] text-slate-500">Imarticus Learning &amp; NSDC &bull; Jan 2026</p>
                   </div>
                 </div>
               </div>
-
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center space-x-2">
-                  <Award className="w-4 h-4" />
-                  <span>Certifications &amp; Hackathons</span>
-                </h4>
-                <div className="p-4 rounded-xl bg-[#0e1326] border border-purple-500/20 space-y-1.5 text-xs text-slate-300">
-                  <div className="flex items-center space-x-2">
-                    <Trophy className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                    <span><strong>SIH &amp; VORTEXA 3.0</strong> National Hackathon Participant</span>
-                  </div>
-                  <div>&bull; <strong>NASSCOM</strong> AI Specialist — BFSI Virtual Internship</div>
-                  <div>&bull; <strong>Imarticus &amp; NSDC</strong> C &amp; C++ Programming (Grade A+)</div>
-                  <div>&bull; <strong>Pearson</strong> Python &amp; <strong>NPTEL IIT Madras</strong> (84% Elite)</div>
-                </div>
-              </div>
-            </div>
+            </main>
           </motion.div>
         )}
       </div>
