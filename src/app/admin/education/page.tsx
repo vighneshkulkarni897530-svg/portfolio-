@@ -52,7 +52,7 @@ export default function AdminEducationPage() {
     setDegree("");
     setInstitution("");
     setLocation("Maharashtra, India");
-    setPeriod("2022 - 2026");
+    setPeriod("2025");
     setScore("Pursuing");
     setCourseworkInput("Data Structures, OOP, DBMS");
     setHighlightsInput("Computer Engineering specialization");
@@ -266,7 +266,7 @@ export default function AdminEducationPage() {
                     required
                     value={period}
                     onChange={(e) => setPeriod(e.target.value)}
-                    placeholder="2022 - 2026"
+                    placeholder="2025"
                     className="w-full px-3.5 py-2 rounded-xl bg-[#070913] border border-purple-500/30 text-white text-xs font-mono"
                   />
                 </div>

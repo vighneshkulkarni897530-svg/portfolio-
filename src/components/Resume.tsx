@@ -104,7 +104,7 @@ export function Resume() {
                   Dr. D. Y. Patil College of Engineering & Innovation, Pune
                 </div>
                 <div className="text-[11px] font-mono text-purple-400">
-                  2022 - 2026 (Pursuing)
+                  2025 (Pursuing)
                 </div>
               </div>
             </div>

@@ -53,7 +53,9 @@ export function Education() {
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">
                           <Calendar className="w-3 h-3" />
-                          <span>{item.startYear} - {item.endYear}</span>
+                          <span>
+                            {item.endYear ? `${item.startYear} - ${item.endYear}` : item.startYear}
+                          </span>
                         </span>
                         {item.grade && (
                           <span className="text-xs font-bold text-emerald-400">

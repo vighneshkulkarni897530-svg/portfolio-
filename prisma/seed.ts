@@ -276,7 +276,7 @@ async function main() {
       degree: "Bachelor of Technology (B.Tech)",
       institution: "Dr. D. Y. Patil College of Engineering and Innovation",
       location: "Pune, Maharashtra, India",
-      period: "2022 - 2026",
+      period: "2025",
       score: "Pursuing",
       coursework: [
         "Data Structures & Algorithms",
@@ -296,7 +296,7 @@ async function main() {
       degree: "Higher Secondary Certificate (HSC)",
       institution: "SGM College Karad (Sadguru Gadage Maharaj College)",
       location: "Karad, Maharashtra, India",
-      period: "2020 - 2022",
+      period: "2023 - 2025",
       score: "Distinction",
       coursework: [
         "Advanced Mathematics",

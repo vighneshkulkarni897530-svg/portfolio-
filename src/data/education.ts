@@ -5,7 +5,7 @@ export interface EducationItem {
   institution: string;
   location: string;
   startYear: string;
-  endYear: string; // Editable (e.g. 2026)
+  endYear?: string; // Editable (e.g. 2025 or blank if ongoing)
   grade?: string;
   description: string;
   relevantCoursework: string[];
@@ -20,8 +20,8 @@ export const educationData: EducationItem[] = [
     fieldOfStudy: "Computer Engineering",
     institution: "Dr. D. Y. Patil College of Engineering and Innovation",
     location: "Pune, Maharashtra, India",
-    startYear: "2022",
-    endYear: "2026",
+    startYear: "2025",
+    endYear: "",
     grade: "Pursuing",
     description:
       "Rigorous undergraduate curriculum concentrating on Computer Science principles, algorithms, full-stack systems architecture, artificial intelligence, and software security.",
@@ -47,8 +47,8 @@ export const educationData: EducationItem[] = [
     fieldOfStudy: "Science Stream (PCM)",
     institution: "SGM College, Karad (Sadguru Gadage Maharaj College)",
     location: "Karad, Maharashtra, India",
-    startYear: "2020",
-    endYear: "2022",
+    startYear: "2023",
+    endYear: "2025",
     grade: "Distinction",
     description: "Intensive academic training in Physics, Chemistry, and Advanced Mathematics.",
     relevantCoursework: ["Advanced Mathematics", "Physics", "Chemistry", "Computer Science Foundations"],
