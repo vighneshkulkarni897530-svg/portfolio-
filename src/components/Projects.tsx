@@ -1,42 +1,97 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { projectsData, Project } from "@/data/projects";
-import { ProjectModal } from "./ProjectModal";
+import {
+  ProjectModal
+} from "./ProjectModal";
 import {
   Briefcase,
   ExternalLink,
   Github,
   Info,
   Layers,
-  Sparkles,
   ShieldAlert,
   ShoppingCart,
   TrendingUp,
   Box,
-  Eye,
   Cpu,
   Landmark,
   Compass,
   UtensilsCrossed
 } from "lucide-react";
 
-export function Projects() {
+function normalizeProjects(raw?: any[]): Project[] {
+  if (!Array.isArray(raw) || raw.length === 0) return projectsData;
+
+  return raw.map((item) => {
+    const fallbackMatch = projectsData.find(
+      (f) => f.id === item.slug || f.id === item.id || f.title === item.title
+    );
+    const images = Array.isArray(item.images) ? item.images : [];
+    const thumb =
+      images.find((i: any) => i.isThumbnail)?.url ||
+      images[0]?.url ||
+      item.image ||
+      fallbackMatch?.image ||
+      "/images/placeholder.svg";
+
+    return {
+      ...(fallbackMatch || {}),
+      id: item.slug || item.id,
+      slug: item.slug || item.id,
+      title: item.title,
+      subtitle: item.subtitle || fallbackMatch?.subtitle || "",
+      description: item.description,
+      longDescription: item.longDescription || item.description,
+      problemStatement: fallbackMatch?.problemStatement || item.description,
+      solutionArchitecture: fallbackMatch?.solutionArchitecture || [
+        "Modular full-stack architecture deployed for high reliability."
+      ],
+      keyFeatures: fallbackMatch?.keyFeatures || [
+        "Responsive production interface",
+        "Automated cloud deployment"
+      ],
+      technologies:
+        Array.isArray(item.tags) && item.tags.length > 0
+          ? item.tags
+          : item.technologies || fallbackMatch?.technologies || [],
+      category: item.category || "Full-Stack",
+      status: item.status || "Completed",
+      year: fallbackMatch?.year || "2025",
+      image: thumb,
+      githubUrl: item.githubUrl || fallbackMatch?.githubUrl || "https://github.com/vighneshkulkarni897530-svg",
+      liveDemoUrl: item.liveUrl || item.liveDemoUrl || fallbackMatch?.liveDemoUrl || "#",
+      supportsIframe: item.supportsIframe ?? fallbackMatch?.supportsIframe ?? false,
+      featured: Boolean(item.featured),
+      metrics: fallbackMatch?.metrics,
+    } as Project;
+  });
+}
+
+export function Projects({ projects: initialProjects }: { projects?: any[] }) {
+  const allProjects = normalizeProjects(initialProjects);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const categories = [
     "All",
-    "AI & Cybersecurity",
-    "Full-Stack",
-    "AI & FinTech",
-    "3D & Geospatial"
+    ...Array.from(new Set(allProjects.map((p) => p.category))).filter(Boolean),
   ];
 
-  const filteredProjects = projectsData.filter((p) => {
+  const filteredProjects = allProjects.filter((p) => {
     if (selectedCategory === "All") return true;
     return p.category === selectedCategory;
   });
+
+  const tagColorClasses = [
+    "bg-cyan-500/10 text-cyan-300 border-cyan-500/25",
+    "bg-purple-500/10 text-purple-300 border-purple-500/25",
+    "bg-pink-500/10 text-pink-300 border-pink-500/25",
+    "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
+    "bg-amber-500/10 text-amber-300 border-amber-500/25",
+  ];
 
   const getProjectIcon = (id: string) => {
     switch (id) {
@@ -68,20 +123,27 @@ export function Projects() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-            <Briefcase className="w-3.5 h-3.5 text-purple-400" />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-14 space-y-4"
+        >
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+            <Briefcase className="w-3.5 h-3.5 text-pink-400" />
             <span>Featured Work</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-            Selected Engineering Projects
+            Selected{" "}
+            <span className="text-multicolor">Engineering Projects</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg">
             Real-world systems spanning LLM cybersecurity guardrails, enterprise AMC platforms, P2P marketplaces, and 3D digital twins.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Category Filters matching screenshot pill tabs */}
+        {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {categories.map((cat) => (
             <button
@@ -89,8 +151,8 @@ export function Projects() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-2xl text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? "bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.35)] scale-105"
-                  : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400/50"
+                  ? "bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] scale-105"
+                  : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-cyan-400/50"
               }`}
             >
               {cat}
@@ -99,15 +161,23 @@ export function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => {
-            const Icon = getProjectIcon(project.id);
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, projIdx) => {
+              const Icon = getProjectIcon(project.id);
 
-            return (
-              <div
-                key={project.id}
-                className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-5 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all flex flex-col justify-between"
-              >
+              return (
+                <motion.div
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.4, delay: (projIdx % 3) * 0.06 }}
+                  whileHover={{ y: -5 }}
+                  className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/25 hover:border-cyan-400/70 p-5 shadow-xl hover:shadow-[0_0_32px_rgba(34,211,238,0.22)] transition-all flex flex-col justify-between"
+                >
                 <div>
                   {/* Top Preview Box: Live Web Look Embedded & Click to Open Live Web */}
                   <a
@@ -200,11 +270,11 @@ export function Projects() {
                   {/* Title & Tagline */}
                   <h3
                     onClick={() => setActiveProject(project)}
-                    className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors cursor-pointer line-clamp-1 mb-1"
+                    className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors cursor-pointer line-clamp-1 mb-1"
                   >
                     {project.title}
                   </h3>
-                  <p className="text-xs font-medium text-purple-400 mb-2">
+                  <p className="text-xs font-medium text-multicolor-cool mb-2 inline-block">
                     {project.subtitle}
                   </p>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-2">
@@ -213,10 +283,10 @@ export function Projects() {
 
                   {/* Tech stack badges */}
                   <div className="flex flex-wrap gap-1.5 mb-5">
-                    {project.technologies.slice(0, 4).map((tech) => (
+                    {project.technologies.slice(0, 4).map((tech, tIdx) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#151a33] text-purple-300 border border-purple-500/20"
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-mono border ${tagColorClasses[tIdx % tagColorClasses.length]}`}
                       >
                         {tech}
                       </span>
@@ -261,10 +331,11 @@ export function Projects() {
                     </svg>
                   </a>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
 
         {/* Modal for full project details */}
         {activeProject && (

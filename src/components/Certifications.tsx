@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { certificationsData, CertificationItem } from "@/data/certifications";
 import {
   Award,
@@ -91,7 +92,33 @@ function CertificatePaper({
   );
 }
 
-export function Certifications() {
+function normalizeCertifications(raw?: any[]): CertificationItem[] {
+  if (!Array.isArray(raw) || raw.length === 0) return certificationsData;
+  return raw.map((c, idx) => {
+    const match = certificationsData.find((f) => f.title === c.title || f.id === c.id);
+    if (match) return match;
+    return {
+      id: c.id || `cert-${idx}`,
+      title: c.title,
+      shortTitle: c.shortTitle || c.title,
+      issuer: c.issuer,
+      issueDate: c.issueDate,
+      formattedDate: c.formattedDate || c.issueDate,
+      credentialId: c.credentialId || undefined,
+      verificationUrl: c.verifyUrl || "#",
+      certificateFile: c.imageUrl || c.pdfUrl || "/certificates/infosys-java.png",
+      summary: c.summary || c.description || `Verified credential issued by ${c.issuer}.`,
+      skills: Array.isArray(c.skills) ? c.skills : [],
+      category: (c.category || "programming") as CertificationItem["category"],
+      allCategories: Array.isArray(c.allCategories) ? c.allCategories : [c.category || "programming"],
+      iconType: (c.iconType || "code") as CertificationItem["iconType"],
+      featured: Boolean(c.featured ?? true),
+    };
+  });
+}
+
+export function Certifications({ certifications: initialCerts }: { certifications?: any[] }) {
+  const certs = normalizeCertifications(initialCerts);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -110,7 +137,7 @@ export function Certifications() {
     };
   }, [activeCert]);
 
-  const filteredCerts = certificationsData.filter((cert) => {
+  const filteredCerts = certs.filter((cert) => {
     if (activeCategory === "all") return true;
     if (cert.category === activeCategory) return true;
     if (cert.allCategories && cert.allCategories.includes(activeCategory)) return true;
@@ -150,9 +177,9 @@ export function Certifications() {
               <span>My Achievements</span>
             </div>
 
-            {/* Main Title with Luminous Gradient */}
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white">
-              Certificates
+            {/* Main Title with Multicolor Luminous Gradient */}
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
+              <span className="text-multicolor">Certificates</span>
             </h2>
 
             {/* Subtitle */}
@@ -168,7 +195,7 @@ export function Certifications() {
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-white">8</div>
+                  <div className="text-sm font-extrabold text-cyan-300">{certs.length}</div>
                   <div className="text-[10px] text-slate-400 font-medium">Verified Credentials</div>
                 </div>
               </div>
@@ -266,11 +293,16 @@ export function Certifications() {
 
         {/* Certificates Cards Grid (3 Columns) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCerts.map((cert) => {
+          {filteredCerts.map((cert, certIdx) => {
             return (
-              <div
+              <motion.div
                 key={cert.id}
-                className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-purple-400/70 p-4 shadow-xl hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] transition-all duration-300 flex flex-col justify-between"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.4, delay: (certIdx % 3) * 0.06 }}
+                whileHover={{ y: -5 }}
+                className="group relative rounded-2xl bg-[#0c1021] border border-purple-500/20 hover:border-cyan-400/70 p-4 shadow-xl hover:shadow-[0_0_30px_rgba(34,211,238,0.2)] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Top: Crisp Real Certificate Preview Sheet */}
@@ -353,7 +385,7 @@ export function Certifications() {
                     </a>
                   )}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

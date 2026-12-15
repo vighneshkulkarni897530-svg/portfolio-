@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { profileData } from "@/data/profile";
 import {
   Mail,
@@ -15,7 +16,13 @@ import {
   Loader2
 } from "lucide-react";
 
-export function Contact() {
+export function Contact({ profile: initialProfile }: { profile?: any }) {
+  const profile = {
+    ...profileData,
+    ...(initialProfile || {}),
+    github: initialProfile?.githubUrl || initialProfile?.github || profileData.github,
+    linkedin: initialProfile?.linkedinUrl || initialProfile?.linkedin || profileData.linkedin,
+  };
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -118,18 +125,25 @@ export function Contact() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-            <Mail className="w-3.5 h-3.5 text-purple-400" />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+        >
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-cyan-300 text-xs font-semibold shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+            <Mail className="w-3.5 h-3.5 text-pink-400" />
             <span>Get In Touch</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-            Let&apos;s Build Something Impactful
+            Let&apos;s Build Something{" "}
+            <span className="text-multicolor">Impactful</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg">
             Whether you have an internship opportunity, full-stack project, or AI initiative to discuss, feel free to reach out.
           </p>
-        </div>
+        </motion.div>
 
         {/* Contact Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -147,7 +161,7 @@ export function Contact() {
 
               <div className="space-y-4">
                 <a
-                  href={`mailto:${profileData.email}`}
+                  href={`mailto:${profile.email}`}
                   className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
@@ -158,13 +172,13 @@ export function Contact() {
                       Email
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-slate-200 group-hover:text-purple-300 transition-colors">
-                      {profileData.email}
+                      {profile.email}
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href={profileData.linkedin}
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
@@ -183,7 +197,7 @@ export function Contact() {
                 </a>
 
                 <a
-                  href={profileData.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20 hover:border-purple-400/60 transition-all group"
@@ -202,7 +216,7 @@ export function Contact() {
                 </a>
 
                 <div className="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-[#0e1326] border border-purple-500/20">
-                  <div className="w-10 h-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -210,7 +224,7 @@ export function Contact() {
                       Location
                     </span>
                     <p className="text-xs sm:text-sm font-semibold text-slate-200">
-                      {profileData.location}
+                      {profile.location}
                     </p>
                   </div>
                 </div>

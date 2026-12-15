@@ -11,42 +11,85 @@ import { Resume } from "@/components/Resume";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { AiAssistant } from "@/components/AiAssistant";
+import { ScrollProgressBar, CursorSpotlight } from "@/components/DynamicEffects";
+import {
+  getProfile,
+  getProjects,
+  getSkills,
+  getEducation,
+  getCertifications,
+  getAchievements,
+  getActiveResume,
+} from "@/services/portfolioService";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [
+    profile,
+    projects,
+    skills,
+    education,
+    certifications,
+    achievements,
+    activeResume,
+  ] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getSkills(),
+    getEducation(),
+    getCertifications(),
+    getAchievements(),
+    getActiveResume(),
+  ]);
+
+  const mergedProfile = {
+    ...profile,
+    resumeUrl: activeResume?.url || (profile as any)?.resumeUrl || "/resume.pdf",
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden">
+      {/* Dynamic Multicolor Scroll Progress & Interactive Cursor Aura */}
+      <ScrollProgressBar />
+      <CursorSpotlight />
+
       {/* Top Navbar */}
       <Navbar />
 
       {/* Hero Section */}
-      <Hero />
+      <Hero profile={mergedProfile} />
 
       {/* About Section */}
-      <About />
+      <About
+        profile={mergedProfile}
+        projectCount={Array.isArray(projects) ? projects.length : undefined}
+        certCount={Array.isArray(certifications) ? certifications.length : undefined}
+      />
 
       {/* Skills Section */}
-      <Skills />
+      <Skills categories={skills} />
 
       {/* Projects Section */}
-      <Projects />
+      <Projects projects={projects} />
 
       {/* Education Section */}
-      <Education />
+      <Education education={education} />
 
       {/* Certifications Section */}
-      <Certifications />
+      <Certifications certifications={certifications} />
 
       {/* Achievements Section */}
-      <Achievements />
+      <Achievements achievements={achievements} />
 
       {/* GitHub Integration Section */}
-      <GitHub />
+      <GitHub githubUrl={(mergedProfile as any)?.githubUrl || (mergedProfile as any)?.github} />
 
       {/* Resume Section */}
-      <Resume />
+      <Resume profile={mergedProfile} resume={activeResume} />
 
       {/* Contact Section */}
-      <Contact />
+      <Contact profile={mergedProfile} />
 
       {/* Footer */}
       <Footer />
@@ -56,4 +99,3 @@ export default function Home() {
     </main>
   );
 }
-
