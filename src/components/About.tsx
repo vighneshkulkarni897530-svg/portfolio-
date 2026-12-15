@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { profileData } from "@/data/profile";
+import { AnimatedCounter } from "@/components/DynamicEffects";
 import {
   Cpu,
   Shield,
@@ -163,11 +164,15 @@ export function About({
 
               <div className="grid grid-cols-2 gap-4">
                 <motion.div whileHover={{ scale: 1.04 }} className="p-4 rounded-xl bg-[#0e1326] border border-cyan-500/25">
-                  <div className="text-2xl font-extrabold text-cyan-400">{projectCount || 5}+</div>
+                  <div className="text-2xl font-extrabold text-cyan-400">
+                    <AnimatedCounter target={projectCount || 5} suffix="+" />
+                  </div>
                   <div className="text-xs text-slate-400 mt-1">Full-Stack Projects</div>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.04 }} className="p-4 rounded-xl bg-[#0e1326] border border-purple-500/25">
-                  <div className="text-2xl font-extrabold text-purple-400">{certCount || 8}+</div>
+                  <div className="text-2xl font-extrabold text-purple-400">
+                    <AnimatedCounter target={certCount || 8} suffix="+" />
+                  </div>
                   <div className="text-xs text-slate-400 mt-1">Industry Certifications</div>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.04 }} className="p-4 rounded-xl bg-[#0e1326] border border-pink-500/25">
@@ -175,7 +180,9 @@ export function About({
                   <div className="text-xs text-slate-400 mt-1">National Contender</div>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.04 }} className="p-4 rounded-xl bg-[#0e1326] border border-emerald-500/25">
-                  <div className="text-2xl font-extrabold text-emerald-400">100%</div>
+                  <div className="text-2xl font-extrabold text-emerald-400">
+                    <AnimatedCounter target={100} suffix="%" />
+                  </div>
                   <div className="text-xs text-slate-400 mt-1">Commitment to Growth</div>
                 </motion.div>
               </div>

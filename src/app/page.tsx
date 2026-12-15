@@ -11,7 +11,7 @@ import { Resume } from "@/components/Resume";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { AiAssistant } from "@/components/AiAssistant";
-import { ScrollProgressBar, CursorSpotlight } from "@/components/DynamicEffects";
+import { ScrollProgressBar, CursorSpotlight, CyberParticleCanvas } from "@/components/DynamicEffects";
 import {
   getProfile,
   getProjects,
@@ -50,8 +50,9 @@ export default async function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
-      {/* Dynamic Multicolor Scroll Progress & Interactive Cursor Aura */}
+      {/* Dynamic Multicolor Scroll Progress, Particle Constellation & Interactive Cursor Aura */}
       <ScrollProgressBar />
+      <CyberParticleCanvas />
       <CursorSpotlight />
 
       {/* Top Navbar */}

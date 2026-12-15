@@ -229,15 +229,26 @@ export function Certifications({ certifications: initialCerts }: { certification
             <div className="relative w-80 h-72 flex items-center justify-center select-none">
               
               {/* Concentric Neon Rings & Glow Stage */}
-              <div className="absolute bottom-6 w-64 h-24 rounded-full bg-gradient-to-tr from-cyan-500/30 via-purple-600/30 to-indigo-600/20 blur-xl pointer-events-none" />
+              <div className="absolute bottom-6 w-64 h-24 rounded-full bg-gradient-to-tr from-cyan-500/30 via-purple-600/30 to-pink-500/25 blur-xl pointer-events-none animate-pulse" />
               
+              {/* Rotating Neon Dashed Halo */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute bottom-2 w-60 h-14 rounded-[100%] border border-dashed border-cyan-400/30 pointer-events-none"
+              />
+
               {/* Podium Base */}
               <div className="absolute bottom-4 w-56 h-10 rounded-[100%] bg-[#0f152d] border-2 border-cyan-400/50 shadow-[0_0_35px_rgba(6,182,212,0.4)] flex items-center justify-center">
                 <div className="w-44 h-6 rounded-[100%] border border-purple-400/40" />
               </div>
 
-              {/* Floating Holographic Certificate Card */}
-              <div className="relative z-10 w-60 h-44 rounded-2xl bg-gradient-to-br from-[#121835]/90 via-[#0d1228]/95 to-[#080b18] border-2 border-cyan-400/60 shadow-[0_0_40px_rgba(6,182,212,0.35)] p-3.5 flex flex-col justify-between backdrop-blur-md transform -translate-y-4 hover:-translate-y-6 transition-transform duration-500">
+              {/* Levitating Floating Holographic Certificate Card */}
+              <motion.div
+                animate={{ y: [-8, 6, -8] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                className="relative z-10 w-60 h-44 rounded-2xl bg-gradient-to-br from-[#121835]/90 via-[#0d1228]/95 to-[#080b18] border-2 border-cyan-400/60 shadow-[0_0_40px_rgba(6,182,212,0.35)] p-3.5 flex flex-col justify-between backdrop-blur-md"
+              >
                 {/* Certificate Glowing Document Vector */}
                 <div className="flex justify-between items-start">
                   <div className="w-6 h-6 rounded-lg bg-cyan-400/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
@@ -257,9 +268,9 @@ export function Certifications({ certifications: initialCerts }: { certification
                 {/* Laurel Wreath Seal */}
                 <div className="flex items-center justify-between text-[9px] font-mono text-cyan-300 border-t border-cyan-500/20 pt-1.5">
                   <span>VERIFIED CREDENTIAL</span>
-                  <span className="text-purple-300 font-bold">2026</span>
+                  <span className="text-pink-300 font-bold">2025</span>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Surrounding Laurel Ribbon Aura */}
               <div className="absolute top-1/2 left-4 w-12 h-24 border-l-2 border-purple-400/40 rounded-l-full blur-[0.5px] pointer-events-none" />

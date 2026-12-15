@@ -143,21 +143,31 @@ export function Projects({ projects: initialProjects }: { projects?: any[] }) {
           </p>
         </motion.div>
 
-        {/* Category Filters */}
+        {/* Category Filters with Gliding Active Pill */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-2xl text-xs font-semibold transition-all ${
-                selectedCategory === cat
-                  ? "bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] scale-105"
-                  : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-cyan-400/50"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`relative px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? "text-white"
+                    : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-cyan-400/50"
+                }`}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 shadow-[0_0_20px_rgba(139,92,246,0.4)] -z-10"
+                  />
+                )}
+                <span>{cat}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Project Cards Grid */}

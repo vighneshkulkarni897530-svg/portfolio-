@@ -68,8 +68,14 @@ export function Education({ education: initialEducation }: { education?: any[] }
 
         {/* Modern Timeline Container */}
         <div className="relative max-w-4xl mx-auto">
-          {/* Vertical central glowing multicolor line */}
-          <div className="absolute top-4 bottom-4 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-cyan-400 via-purple-500 to-pink-500" />
+          {/* Vertical central glowing multicolor animated beam */}
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="origin-top absolute top-4 bottom-4 left-4 sm:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-cyan-400 via-purple-500 to-pink-500"
+          />
 
           <div className="space-y-12">
             {items.map((item, index) => {
@@ -86,9 +92,10 @@ export function Education({ education: initialEducation }: { education?: any[] }
                     isEven ? "sm:flex-row-reverse" : ""
                   }`}
                 >
-                  {/* Timeline Node Badge with Glow */}
+                  {/* Timeline Node Badge with Animated Pulse */}
                   <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#0c1021] border-2 border-cyan-400 flex items-center justify-center text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.55)] z-10">
-                    <GraduationCap className="w-4 h-4" />
+                    <span className="absolute inset-0 rounded-full border border-cyan-400 animate-ping opacity-30" />
+                    <GraduationCap className="w-4 h-4 relative z-10" />
                   </div>
 
                   {/* Content Card */}

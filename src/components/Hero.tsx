@@ -33,6 +33,32 @@ export function Hero({ profile: initialProfile }: { profile?: any }) {
 
   const [roleIndex, setRoleIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -yPct * 12, y: xPct * 12 });
+  };
+
+  const handleCardMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const techMarquee = [
+    { label: "Next.js 15", dot: "bg-cyan-400" },
+    { label: "React 19", dot: "bg-sky-400" },
+    { label: "TypeScript", dot: "bg-indigo-400" },
+    { label: "PostgreSQL", dot: "bg-emerald-400" },
+    { label: "Prisma ORM", dot: "bg-purple-400" },
+    { label: "FastAPI", dot: "bg-teal-400" },
+    { label: "Python", dot: "bg-amber-400" },
+    { label: "Groq AI", dot: "bg-pink-400" },
+    { label: "Cybersecurity", dot: "bg-rose-400" },
+    { label: "Tailwind CSS", dot: "bg-cyan-300" },
+    { label: "Docker", dot: "bg-blue-400" },
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -191,11 +217,24 @@ export function Hero({ profile: initialProfile }: { profile?: any }) {
             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="relative w-full max-w-md" style={{ perspective: "1200px" }}>
+            <div
+              className="relative w-full max-w-md"
+              style={{ perspective: "1200px" }}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+            >
               {/* Outer decorative multicolor ambient glow */}
               <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 opacity-35 blur-xl animate-pulse pointer-events-none" />
 
-              {/* 3D Card Flipper */}
+              {/* Interactive Tilt Shell wrapping the 3D Flipper */}
+              <div
+                className="transition-transform duration-200 ease-out"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                }}
+              >
+                {/* 3D Card Flipper */}
               <div
                 className="relative w-full min-h-[510px] transition-transform duration-700 ease-out cursor-pointer"
                 style={{
@@ -417,8 +456,26 @@ export function Hero({ profile: initialProfile }: { profile?: any }) {
                   </div>
                 </div>
               </div>
+              </div>
             </div>
           </motion.div>
+        </div>
+
+        {/* Live Scrolling Tech Stack Marquee */}
+        <div className="mt-16 pt-6 border-t border-purple-500/15 overflow-hidden relative">
+          <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#070814] to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#070814] to-transparent z-10 pointer-events-none" />
+          <div className="animate-marquee flex items-center space-x-3">
+            {[...techMarquee, ...techMarquee].map((item, idx) => (
+              <span
+                key={`${item.label}-${idx}`}
+                className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#0c1021]/90 border border-purple-500/20 text-xs font-mono text-slate-200 whitespace-nowrap shadow-sm"
+              >
+                <span className={`w-2 h-2 rounded-full ${item.dot} animate-pulse`} />
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

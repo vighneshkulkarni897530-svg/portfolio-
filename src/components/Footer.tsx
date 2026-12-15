@@ -24,10 +24,10 @@ export function Footer() {
           {/* Brand & Mission */}
           <div className="md:col-span-6 space-y-4">
             <Link href="/" className="inline-flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shadow-[0_0_15px_rgba(139,92,246,0.4)]">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-purple-600 to-pink-500 flex items-center justify-center text-white font-extrabold text-sm shadow-[0_0_15px_rgba(139,92,246,0.45)]">
                 VK
               </div>
-              <span className="font-bold text-base text-white tracking-tight">
+              <span className="font-bold text-base text-multicolor tracking-tight">
                 {profileData.name}
               </span>
             </Link>

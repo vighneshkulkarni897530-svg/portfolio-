@@ -128,13 +128,20 @@ export function Skills({ categories: initialCategories }: { categories?: any[] }
           <div className="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setSelectedCategory("all")}
-              className={`px-4 py-2 rounded-2xl text-xs font-semibold transition-all ${
+              className={`relative px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
                 selectedCategory === "all"
-                  ? "bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] scale-105"
+                  ? "text-white"
                   : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400/50"
               }`}
             >
-              All Categories
+              {selectedCategory === "all" && (
+                <motion.span
+                  layoutId="skill-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 shadow-[0_0_20px_rgba(139,92,246,0.4)] -z-10"
+                />
+              )}
+              <span>All Categories</span>
             </button>
             {categories.map((cat) => {
               const Icon = categoryIcons[cat.id] || Code2;
@@ -143,12 +150,19 @@ export function Skills({ categories: initialCategories }: { categories?: any[] }
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-all ${
+                  className={`relative flex items-center space-x-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-colors ${
                     isSelected
-                      ? "bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] scale-105"
+                      ? "text-white"
                       : "bg-[#0e1326] text-slate-300 hover:text-white border border-purple-500/20 hover:border-purple-400/50"
                   }`}
                 >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="skill-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 shadow-[0_0_20px_rgba(139,92,246,0.4)] -z-10"
+                    />
+                  )}
                   <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-white" : "text-cyan-400"}`} />
                   <span>{cat.title}</span>
                 </button>
