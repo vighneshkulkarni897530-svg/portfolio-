@@ -138,23 +138,37 @@ async function callGroq(
     { role: "user", content: query },
   ];
 
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
-      messages,
-      temperature: 0.4,
-      max_tokens: 700,
-    }),
-  });
+  const candidateModels = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+  ];
 
-  if (!res.ok) return null;
-  const json = await res.json();
-  return json?.choices?.[0]?.message?.content?.trim() || null;
+  for (const model of candidateModels) {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.4,
+        max_tokens: 700,
+      }),
+    });
+
+    if (res.ok) {
+      const json = await res.json();
+      const text = json?.choices?.[0]?.message?.content?.trim();
+      if (text) return text;
+    }
+  }
+
+  return null;
 }
 
 async function callGemini(
@@ -290,8 +304,11 @@ function buildSmartFallbackAnswer(query: string, data: PortfolioSnapshot): strin
   if (askedTechs.length > 0 && !/(all project|project)/.test(q)) {
     const relatedProjects = data.projects
       .filter((p: any) => {
-        const techs = (Array.isArray(p.technologies) ? p.technologies : p.techStack || []).join(" ").toLowerCase();
-        return askedTechs.some((t) => techs.includes(t === "nextjs" ? "next" : t));
+        const techs = (Array.isArray(p.technologies) ? p.technologies : p.techStack || []).join(" ");
+        return askedTechs.some((t) => {
+          const pattern = t === "nextjs" ? "\\bnext(\\.js)?\\b" : `\\b${t.replace("+", "\\+")}\\b`;
+          return new RegExp(pattern, "i").test(techs);
+        });
       })
       .map((p: any) => p.title);
     if (relatedProjects.length > 0) {
