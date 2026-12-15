@@ -21,10 +21,10 @@ export const educationData: EducationItem[] = [
     institution: "Dr. D. Y. Patil College of Engineering and Innovation",
     location: "Pune, Maharashtra, India",
     startYear: "2025",
-    endYear: "",
-    grade: "Pursuing",
+    endYear: "2029",
+    grade: "CGPA: 9.44 / 10 (Sem 3: 10.00 SGPA)",
     description:
-      "Rigorous undergraduate curriculum concentrating on Computer Science principles, algorithms, full-stack systems architecture, artificial intelligence, and software security.",
+      "B.Tech Computer Engineering student (9.44 CGPA; Sem 3: 10.00 SGPA; First Year 2025–2026: 9.18 CGPA [Sem 1: 9.41, Sem 2: 8.95]) specializing in algorithms, full-stack systems architecture, AI, and software security.",
     relevantCoursework: [
       "Data Structures & Algorithms",
       "Object-Oriented Programming (C++, Java)",
@@ -49,10 +49,24 @@ export const educationData: EducationItem[] = [
     location: "Karad, Maharashtra, India",
     startYear: "2023",
     endYear: "2025",
-    grade: "Distinction",
-    description: "Intensive academic training in Physics, Chemistry, and Advanced Mathematics.",
+    grade: "71.83%",
+    description: "Maharashtra State Board Higher Secondary Certificate in Physics, Chemistry, Mathematics, and Computer Science Foundations at Sadguru Gadage Maharaj College, Karad.",
     relevantCoursework: ["Advanced Mathematics", "Physics", "Chemistry", "Computer Science Foundations"],
     keyHighlights: ["Built strong analytical reasoning and mathematical foundation for computer algorithms"],
+    isCurrent: false
+  },
+  {
+    id: "ssc-nehru-vidyalaya",
+    degree: "Secondary School Certificate (SSC - Class X)",
+    fieldOfStudy: "General Science & Mathematics",
+    institution: "Nehru Vidyalaya, Hingangaon Bk",
+    location: "Hingangaon Bk, Maharashtra, India",
+    startYear: "Maharashtra Board",
+    endYear: "",
+    grade: "88.40%",
+    description: "Completed Secondary School Certificate (Class X) under Maharashtra State Board with 88.40% aggregate.",
+    relevantCoursework: ["Mathematics", "Science & Technology", "English", "Logical Reasoning"],
+    keyHighlights: ["Scored 88.40% in SSC Board Examinations"],
     isCurrent: false
   }
 ];

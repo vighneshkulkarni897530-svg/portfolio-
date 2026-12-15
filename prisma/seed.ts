@@ -276,8 +276,8 @@ async function main() {
       degree: "Bachelor of Technology (B.Tech)",
       institution: "Dr. D. Y. Patil College of Engineering and Innovation",
       location: "Pune, Maharashtra, India",
-      period: "2025",
-      score: "Pursuing",
+      period: "2025 - 2029",
+      score: "CGPA: 9.44 / 10 (Sem 3: 10.00 SGPA)",
       coursework: [
         "Data Structures & Algorithms",
         "Object-Oriented Programming (C++, Java)",
@@ -297,7 +297,7 @@ async function main() {
       institution: "SGM College Karad (Sadguru Gadage Maharaj College)",
       location: "Karad, Maharashtra, India",
       period: "2023 - 2025",
-      score: "Distinction",
+      score: "71.83%",
       coursework: [
         "Advanced Mathematics",
         "Physics",
@@ -306,9 +306,26 @@ async function main() {
       ],
       highlights: [
         "Intensive academic training in Science and Advanced Mathematics foundations",
-        "Completed Higher Secondary Certificate with distinction from SGM College Karad",
+        "Completed Higher Secondary Certificate with 71.83% from SGM College Karad",
       ],
       order: 2,
+    },
+    {
+      degree: "Secondary School Certificate (SSC - Class X)",
+      institution: "Nehru Vidyalaya, Hingangaon Bk",
+      location: "Hingangaon Bk, Maharashtra, India",
+      period: "Maharashtra Board",
+      score: "88.40%",
+      coursework: [
+        "Mathematics",
+        "Science & Technology",
+        "English",
+        "Logical Reasoning",
+      ],
+      highlights: [
+        "Completed SSC Class X under Maharashtra State Board with 88.40% aggregate",
+      ],
+      order: 3,
     },
   ];
 

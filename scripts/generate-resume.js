@@ -8,11 +8,11 @@ function buildResumeHtml() {
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Vighnesh Kulkarni - Software & AI Developer Resume</title>
+<title>Vighnesh Kulkarni - Software &amp; AI Developer Resume</title>
 <style>
   @page {
     size: A4;
-    margin: 10mm 12mm;
+    margin: 8.5mm 11mm;
   }
   * {
     box-sizing: border-box;
@@ -23,13 +23,13 @@ function buildResumeHtml() {
     font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     color: #111827;
     background: #ffffff;
-    font-size: 9.2pt;
-    line-height: 1.36;
+    font-size: 8.85pt;
+    line-height: 1.32;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   a {
-    color: #1d4ed8;
+    color: #1e40af;
     text-decoration: none;
   }
   a:hover {
@@ -38,178 +38,132 @@ function buildResumeHtml() {
 
   /* Header */
   .header {
-    border-bottom: 2px solid #1e293b;
-    padding-bottom: 7px;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 10px;
+    text-align: center;
+    border-bottom: 1.8px solid #1e3a8a;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
   }
-  .header-left {
-    flex-shrink: 0;
-  }
-  .header-left h1 {
-    font-size: 18.5pt;
+  .header h1 {
+    font-size: 18pt;
     font-weight: 800;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.6px;
     color: #0f172a;
     line-height: 1.1;
-    white-space: nowrap;
   }
-  .header-left .role {
-    font-size: 9.8pt;
+  .header .subtitle {
+    font-size: 9.4pt;
     font-weight: 700;
-    color: #4338ca;
+    color: #1e40af;
     margin-top: 2px;
-    white-space: nowrap;
   }
-  .header-right {
-    text-align: right;
+  .header .contact-line {
     font-size: 8.1pt;
     color: #334155;
-    line-height: 1.45;
+    margin-top: 3px;
   }
-  .header-right .sep {
+  .sep {
     color: #94a3b8;
-    margin: 0 4px;
+    margin: 0 5px;
   }
 
-  /* Section Titles */
+  /* Sections */
   .section {
-    margin-bottom: 8px;
+    margin-bottom: 6.5px;
   }
   .section-title {
-    font-size: 9.5pt;
+    font-size: 9.2pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #0f172a;
-    border-bottom: 1.2px solid #cbd5e1;
-    padding-bottom: 2px;
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .section-title span.accent {
-    color: #4338ca;
+    color: #1e3a8a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 1.5px;
+    margin-bottom: 4px;
   }
 
   /* Summary */
-  .summary-text {
-    font-size: 8.9pt;
-    color: #1f2937;
-    text-align: justify;
-  }
-
-  /* Skills Grid */
-  .skills-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.7pt;
-  }
-  .skills-table td {
-    padding: 1.5px 0;
-    vertical-align: top;
-  }
-  .skills-table td.cat {
-    width: 132px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .skills-table td.vals {
+  .summary {
+    font-size: 8.65pt;
     color: #1f2937;
   }
 
-  /* Projects */
-  .project-item {
-    margin-bottom: 6px;
+  /* Education */
+  .entry {
+    margin-bottom: 4px;
   }
-  .project-item:last-child {
+  .entry:last-child {
     margin-bottom: 0;
   }
-  .proj-header {
+  .entry-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
   }
-  .proj-title {
+  .entry-title {
     font-weight: 700;
-    font-size: 9.3pt;
+    font-size: 8.9pt;
     color: #0f172a;
   }
-  .proj-tech {
+  .entry-meta-right {
+    font-size: 8.1pt;
     font-weight: 600;
-    font-size: 8.2pt;
-    color: #4338ca;
+    color: #1e40af;
+    white-space: nowrap;
+  }
+  .entry-sub {
+    font-size: 8.35pt;
+    color: #334155;
+  }
+
+  /* Skills */
+  .skills-list {
+    font-size: 8.55pt;
+    color: #1f2937;
+    line-height: 1.38;
+  }
+  .skill-row {
+    margin-bottom: 1.5px;
+  }
+  .skill-row strong {
+    color: #0f172a;
+  }
+
+  /* Projects & Experience */
+  .proj-item {
+    margin-bottom: 4.5px;
+  }
+  .proj-item:last-child {
+    margin-bottom: 0;
+  }
+  .proj-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .proj-name {
+    font-weight: 700;
+    font-size: 8.85pt;
+    color: #0f172a;
+  }
+  .proj-stack {
+    font-weight: 600;
+    font-size: 8pt;
+    color: #334155;
   }
   .proj-links {
-    font-size: 8.1pt;
+    font-size: 7.9pt;
     white-space: nowrap;
   }
   .bullets {
     margin-left: 14px;
-    margin-top: 2px;
+    margin-top: 1.5px;
   }
   .bullets li {
-    margin-bottom: 1.5px;
-    color: #1f2937;
-    font-size: 8.7pt;
-  }
-  .bullets li strong {
-    color: #0f172a;
-  }
-
-  /* Two-Column Bottom Area for Education & Certifications/Achievements */
-  .two-col {
-    display: flex;
-    gap: 16px;
-  }
-  .col-left {
-    flex: 1.05;
-  }
-  .col-right {
-    flex: 0.95;
-  }
-
-  .edu-item {
-    margin-bottom: 5px;
-  }
-  .edu-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .edu-degree {
-    font-weight: 700;
-    font-size: 9pt;
-    color: #0f172a;
-  }
-  .edu-date {
-    font-size: 8.2pt;
-    font-weight: 700;
-    color: #4338ca;
-  }
-  .edu-inst {
-    font-size: 8.5pt;
-    color: #334155;
-    font-weight: 600;
-  }
-  .edu-meta {
-    font-size: 8.1pt;
-    color: #475569;
-    margin-top: 1px;
-  }
-
-  .compact-list {
-    margin-left: 13px;
+    margin-bottom: 1px;
     font-size: 8.4pt;
     color: #1f2937;
-  }
-  .compact-list li {
-    margin-bottom: 2px;
   }
 </style>
 </head>
@@ -217,173 +171,142 @@ function buildResumeHtml() {
 
   <!-- HEADER -->
   <header class="header">
-    <div class="header-left">
-      <h1>VIGHNESH KULKARNI</h1>
-      <div class="role">AI &amp; Full-Stack Software Developer</div>
-    </div>
-    <div class="header-right">
-      <div>Pune, Maharashtra, India <span class="sep">|</span> <a href="mailto:vighneshkulkarni897530@gmail.com">vighneshkulkarni897530@gmail.com</a></div>
-      <div style="white-space: nowrap;">
-        GitHub: <a href="https://github.com/vighneshkulkarni897530-svg">vighneshkulkarni897530-svg</a>
-        <span class="sep">|</span>
-        LinkedIn: <a href="https://www.linkedin.com/in/vighnesh-kulkarni-609730389">vighnesh-kulkarni</a>
-      </div>
+    <h1>VIGHNESH KULKARNI</h1>
+    <div class="subtitle">Software Developer &bull; AI &amp; Full-Stack Engineer (B.Tech Computer Engineering)</div>
+    <div class="contact-line">
+      Pune, Maharashtra, India
+      <span class="sep">|</span>
+      <a href="tel:+917391010883">+91-7391010883</a>
+      <span class="sep">|</span>
+      <a href="mailto:vighneshkulkarni897530@gmail.com">vighneshkulkarni897530@gmail.com</a>
+      <br />
+      LinkedIn: <a href="https://www.linkedin.com/in/vighnesh-kulkarni-609730389">linkedin.com/in/vighnesh-kulkarni-609730389</a>
+      <span class="sep">|</span>
+      GitHub: <a href="https://github.com/vighneshkulkarni897530-svg">github.com/vighneshkulkarni897530-svg</a>
+      <span class="sep">|</span>
+      Portfolio: <a href="https://github.com/vighneshkulkarni897530-svg/portfolio-">Portfolio Source</a>
     </div>
   </header>
 
   <!-- PROFESSIONAL SUMMARY -->
   <section class="section">
-    <div class="section-title"><span class="accent">Professional Summary</span></div>
-    <p class="summary-text">
-      Results-driven Computer Engineering undergraduate and Full-Stack / AI Developer experienced in designing, building, and deploying scalable web applications, REST APIs, and AI-powered systems. Proven ability to deliver production software with <strong>Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, and Prisma ORM</strong>—including real-time LLM prompt injection defense (&lt;85ms latency, 98.4% detection) and ultra-fast financial summarization pipelines. NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon (SIH) participant seeking software engineering internships and full-stack developer roles.
+    <div class="section-title">Professional Summary</div>
+    <p class="summary">
+      High-achieving Computer Engineering undergraduate (<strong>9.44 CGPA</strong>, <strong>10.00 SGPA in Semester 3</strong>) specializing in full-stack web engineering, AI/LLM application development, and secure API design. Proven track record shipping production web applications with <strong>Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, Prisma ORM, and MongoDB</strong>. NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon (SIH) participant focused on building reliable, scalable software products that solve real-world business and civic challenges.
     </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section">
+    <div class="section-title">Education</div>
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-title">Dr. D. Y. Patil College of Engineering and Innovation, Pune — B.Tech in Computer Engineering</span>
+        <span class="entry-meta-right">2025 – 2029 (Pursuing)</span>
+      </div>
+      <div class="entry-sub">
+        <strong>CGPA: 9.44 / 10</strong> (Sem 3: <strong>10.00 SGPA</strong> &bull; First Year (2025–2026): <strong>9.18 CGPA</strong> [Sem 1: 9.41, Sem 2: 8.95]) | Coursework: DSA, OOP (C++, Java), DBMS &amp; SQL, OS, Networks &amp; Security
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-title">Sadguru Gadage Maharaj College (SGM), Karad — Higher Secondary Certificate (HSC, Science PCM)</span>
+        <span class="entry-meta-right">2023 – 2025 | 71.83%</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-title">Nehru Vidyalaya, Hingangaon Bk — Secondary School Certificate (SSC, Class X)</span>
+        <span class="entry-meta-right">Maharashtra State Board | 88.40%</span>
+      </div>
+    </div>
   </section>
 
   <!-- TECHNICAL SKILLS -->
   <section class="section">
-    <div class="section-title"><span class="accent">Technical Skills</span></div>
-    <table class="skills-table">
-      <tr>
-        <td class="cat">Languages:</td>
-        <td class="vals">Python, TypeScript, JavaScript (ES6+), C++, C, SQL</td>
-      </tr>
-      <tr>
-        <td class="cat">Frontend Engineering:</td>
-        <td class="vals">React, Next.js (App Router, SSR/SSG), Tailwind CSS, Framer Motion, Three.js / WebGL, HTML5, CSS3</td>
-      </tr>
-      <tr>
-        <td class="cat">Backend &amp; Security:</td>
-        <td class="vals">FastAPI, Node.js, Express.js, REST APIs, Zod Validation, JWT &amp; Bcrypt Auth, LLM Prompt Guardrails</td>
-      </tr>
-      <tr>
-        <td class="cat">Databases &amp; ORM:</td>
-        <td class="vals">PostgreSQL, Prisma ORM, MongoDB, Firebase Firestore</td>
-      </tr>
-      <tr>
-        <td class="cat">AI, Cloud &amp; DevOps:</td>
-        <td class="vals">Generative AI, Groq Llama Inference, Prompt Engineering, Git, GitHub, Vercel, Docker, Postman</td>
-      </tr>
-    </table>
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-list">
+      <div class="skill-row"><strong>Programming Languages:</strong> Python, TypeScript, JavaScript (ES6+), C++, C, SQL</div>
+      <div class="skill-row"><strong>Frontend Development:</strong> React, Next.js (App Router, SSR/SSG), Tailwind CSS, HTML5, CSS3, Three.js / WebGL</div>
+      <div class="skill-row"><strong>Backend &amp; APIs:</strong> FastAPI, Node.js, Express.js, REST APIs, Zod Validation, JWT &amp; Bcrypt Authentication</div>
+      <div class="skill-row"><strong>Databases &amp; ORM:</strong> PostgreSQL, Prisma ORM, MongoDB, Firebase Firestore</div>
+      <div class="skill-row"><strong>Frameworks, AI &amp; Tools:</strong> Framer Motion, Generative AI, Groq Llama Inference, Prompt Engineering, LLM Guardrails, Git, GitHub, VS Code, Vercel, Docker, Postman</div>
+    </div>
   </section>
 
-  <!-- ENGINEERING PROJECTS -->
+  <!-- PROJECTS -->
   <section class="section">
-    <div class="section-title"><span class="accent">Key Engineering Projects</span></div>
+    <div class="section-title">Engineering Projects</div>
 
-    <div class="project-item">
-      <div class="proj-header">
-        <div>
-          <span class="proj-title">LeakLock AI / PromptShield — LLM Security Firewall</span>
-          <span class="proj-tech"> | Next.js, TypeScript, FastAPI, PostgreSQL</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://vortexa-3-0-yz3k-1hjxga0mo-vb-developer.vercel.app/">Live Demo</a> &bull;
-          <a href="https://github.com/vighneshkulkarni897530-svg/promptshield">GitHub</a>
-        </div>
+    <div class="proj-item">
+      <div class="proj-top">
+        <div><span class="proj-name">LeakLock AI / PromptShield</span> <span class="proj-stack">— Next.js, TypeScript, FastAPI, Python, PostgreSQL (VORTEXA 3.0)</span></div>
+        <div class="proj-links"><a href="https://vortexa-3-0-yz3k-1hjxga0mo-vb-developer.vercel.app/">Live Demo</a> &bull; <a href="https://github.com/vighneshkulkarni897530-svg/promptshield">GitHub</a></div>
       </div>
       <ul class="bullets">
-        <li>Engineered an inbound/outbound LLM security gateway detecting prompt injections, jailbreaks, and PII/API-token leakage with <strong>98.4% threat detection rate</strong> and <strong>&lt;85ms inspection latency</strong>.</li>
-        <li>Built a real-time security telemetry dashboard in Next.js/TypeScript backed by PostgreSQL audit logging and configurable enforcement rules for the VORTEXA 3.0 National Hackathon.</li>
+        <li>Engineered an AI security firewall inspecting inbound LLM prompts and outbound responses to intercept prompt injections, jailbreaks, and PII/credential leakage before downstream execution, backed by PostgreSQL audit logging.</li>
       </ul>
     </div>
 
-    <div class="project-item">
-      <div class="proj-header">
-        <div>
-          <span class="proj-title">FinNews AI — Financial News &amp; Sentiment Engine</span>
-          <span class="proj-tech"> | React, TypeScript, FastAPI, Python, Groq AI</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://financial-news-simplifier-frontend-pgg6efhzo-vb-developer.vercel.app/">Live Demo</a> &bull;
-          <a href="https://github.com/vighneshkulkarni897530-svg/finnews-ai">GitHub</a>
-        </div>
+    <div class="proj-item">
+      <div class="proj-top">
+        <div><span class="proj-name">FinNews AI (Financial News Simplifier)</span> <span class="proj-stack">— React, TypeScript, FastAPI, Python, Groq AI</span></div>
+        <div class="proj-links"><a href="https://financial-news-simplifier-frontend-pgg6efhzo-vb-developer.vercel.app/">Live Demo</a> &bull; <a href="https://github.com/vighneshkulkarni897530-svg/finnews-ai">GitHub</a></div>
       </div>
       <ul class="bullets">
-        <li>Architected a FastAPI microservice integrating Groq Llama inference to distill dense earnings reports into 3-bullet executive takeaways and Bullish/Bearish/Neutral sentiment tags in <strong>&lt;1.2 seconds</strong>.</li>
-        <li>Reduced financial jargon complexity by <strong>70%</strong> and built an interactive contextual Q&amp;A reader UI deployed on Vercel.</li>
+        <li>Built a FastAPI + Groq Llama inference pipeline that converts complex financial articles and earnings filings into concise executive summaries, sentiment tags (Bullish/Bearish/Neutral), and jargon explanations.</li>
       </ul>
     </div>
 
-    <div class="project-item">
-      <div class="proj-header">
-        <div>
-          <span class="proj-title">RentHub 2.0 — Multi-Vendor Rental Marketplace</span>
-          <span class="proj-tech"> | Next.js, TypeScript, MongoDB, Node.js</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://rent-hub2-0.vercel.app/">Live Demo</a> &bull;
-          <a href="https://github.com/vighneshkulkarni897530-svg/renthub">GitHub</a>
-        </div>
+    <div class="proj-item">
+      <div class="proj-top">
+        <div><span class="proj-name">RentHub 2.0 (Peer-to-Peer Rental Marketplace)</span> <span class="proj-stack">— Next.js, TypeScript, MongoDB, Node.js, Tailwind CSS</span></div>
+        <div class="proj-links"><a href="https://rent-hub2-0.vercel.app/">Live Demo</a> &bull; <a href="https://github.com/vighneshkulkarni897530-svg/renthub">GitHub</a></div>
       </div>
       <ul class="bullets">
-        <li>Developed a full-stack marketplace supporting vendor onboarding, calendar availability scheduling, deposit calculation, and end-to-end order lifecycle states with <strong>&lt;120ms search latency</strong>.</li>
+        <li>Architected a full-stack multi-vendor rental marketplace with searchable category catalogs, interactive date-range booking, deposit calculation, and end-to-end order lifecycle management.</li>
       </ul>
     </div>
 
-    <div class="project-item">
-      <div class="proj-header">
-        <div>
-          <span class="proj-title">3D Cadastre ULPIN Twin &amp; Full-Stack Web Portals</span>
-          <span class="proj-tech"> | Next.js, Three.js / WebGL, React</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://3-d-ulpin-generation-and-vertical-p-ten.vercel.app/">3D ULPIN</a> &bull;
-          <a href="https://railwaytrainschedule.vercel.app/">Railway</a> &bull;
-          <a href="https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/menu?table=tbl_palms_02_b8e2">Restaurant</a>
-        </div>
+    <div class="proj-item">
+      <div class="proj-top">
+        <div><span class="proj-name">Voice of Village &amp; Sketch AI</span> <span class="proj-stack">— Next.js, TypeScript, Node.js, Python / Image Processing</span></div>
+        <div class="proj-links"><a href="https://voice-of-village123.vercel.app/">Voice of Village</a> &bull; <a href="https://github.com/vighneshkulkarni897530-svg/voice-of-village">GitHub</a></div>
       </div>
       <ul class="bullets">
-        <li>Delivered a <strong>60 FPS 3D WebGL</strong> cadastral land parcel twin mapped to 14-digit ULPIN identifiers, a <strong>&lt;50ms</strong> live Railway Schedule lookup app, a Table-QR Restaurant KOT ordering portal, and an Intel 8086 CPU Visualizer.</li>
+        <li>Developed a bilingual (Marathi/English) civic grievance platform for Maharashtra Gram Panchayats with token tracking and SLAs, alongside <strong>Sketch AI</strong> to convert user-uploaded photos into sketch-style artwork.</li>
+      </ul>
+    </div>
+
+    <div class="proj-item">
+      <div class="proj-top">
+        <div><span class="proj-name">3D ULPIN Twin, 8086 Simulator, Railway &amp; Restaurant Portals</span> <span class="proj-stack">— Next.js, Three.js, React, TS</span></div>
+        <div class="proj-links"><a href="https://3-d-ulpin-generation-and-vertical-p-ten.vercel.app/">3D ULPIN</a> &bull; <a href="https://8086-microprocessor-architecture.vercel.app/">8086</a> &bull; <a href="https://railwaytrainschedule.vercel.app/">Railway</a> &bull; <a href="https://restaurant-frontend-7pedn4in2-vb-developer.vercel.app/menu?table=tbl_palms_02_b8e2">Restaurant</a></div>
+      </div>
+      <ul class="bullets">
+        <li>Shipped four live production web apps: an interactive 3D WebGL cadastral land parcel twin mapped to ULPIN IDs, a visual Intel 8086 assembly/register simulator, a live train schedule tracker, and a QR table-ordering restaurant KOT portal.</li>
       </ul>
     </div>
   </section>
 
-  <!-- TRAINING & HACKATHON EXPERIENCE -->
+  <!-- PRACTICAL EXPERIENCE & HACKATHONS -->
   <section class="section">
-    <div class="section-title"><span class="accent">Industry Training, Hackathons &amp; Leadership</span></div>
-    <ul class="compact-list">
-      <li><strong>AI Specialist — BFSI Virtual Intern | NASSCOM FutureSkills Prime &amp; SmartBridge (Oct 2026):</strong> Applied machine learning and data analytics workflows to financial risk assessment and banking fraud detection scenarios (Credential: <em>VIP-BFSI-2026-0059</em>).</li>
-      <li><strong>Smart India Hackathon (SIH) Participant | Ministry of Education &amp; AICTE:</strong> Engineered scalable civic-tech prototype (<em>Voice of Village</em>) with bilingual Marathi/English interface, role-based Panchayat dashboard, and SLA ticket tracking.</li>
-      <li><strong>Competitive Hackathons &amp; Symposiums:</strong> Built and pitched real-time prototypes at <strong>VORTEXA 3.0 12-Hour National Hackathon</strong> (DYP DPU), <strong>DYP EUREKA! 2026</strong>, and <strong>Zeal EUREKA! 2026</strong> technical forums.</li>
+    <div class="section-title">Practical Experience, Virtual Internships &amp; Hackathons</div>
+    <ul class="bullets">
+      <li><strong>AI Specialist — BFSI Virtual Internship | NASSCOM FutureSkills Prime &amp; SmartBridge (Oct 2026):</strong> Completed hands-on AI training applied to financial risk analytics and banking fraud detection workflows (ID: <em>VIP-BFSI-2026-0059</em>).</li>
+      <li><strong>Smart India Hackathon (SIH) Participant | Ministry of Education &amp; AICTE:</strong> Collaborated in a multidisciplinary engineering team to design system APIs and scalable prototypes addressing national civic problem statements.</li>
+      <li><strong>VORTEXA 3.0 12-Hour National Hackathon &amp; EUREKA! 2026 (DYP &amp; Zeal):</strong> Rapidly architected, deployed, and pitched full-stack and AI security prototypes to technical evaluation panels.</li>
     </ul>
   </section>
 
-  <!-- BOTTOM 2-COLUMN SECTION: EDUCATION + CERTIFICATIONS -->
-  <div class="two-col">
-    <div class="col-left">
-      <section class="section" style="margin-bottom:0">
-        <div class="section-title"><span class="accent">Education</span></div>
-        <div class="edu-item">
-          <div class="edu-row">
-            <span class="edu-degree">B.Tech in Computer Engineering</span>
-            <span class="edu-date">2025 – Pursuing</span>
-          </div>
-          <div class="edu-inst">Dr. D. Y. Patil College of Engineering &amp; Innovation, Pune</div>
-          <div class="edu-meta">Coursework: DSA, OOP (C++/Java), DBMS &amp; SQL, OS, Computer Networks &amp; Security, AI &amp; ML.</div>
-        </div>
-        <div class="edu-item" style="margin-bottom:0">
-          <div class="edu-row">
-            <span class="edu-degree">Higher Secondary Certificate (HSC — PCM)</span>
-            <span class="edu-date">2023 – 2025</span>
-          </div>
-          <div class="edu-inst">SGM College, Karad (Sadguru Gadage Maharaj College)</div>
-          <div class="edu-meta">Grade: <strong>Distinction</strong> | Physics, Chemistry, Mathematics &amp; CS Foundations.</div>
-        </div>
-      </section>
-    </div>
-
-    <div class="col-right">
-      <section class="section" style="margin-bottom:0">
-        <div class="section-title"><span class="accent">Verified Certifications</span></div>
-        <ul class="compact-list">
-          <li><strong>C &amp; C++ Programming (Grade: A+)</strong> — Imarticus Learning &amp; NSDC (<em>May 2026</em>)</li>
-          <li><strong>Introduction to Python</strong> — Pearson &amp; LinkedIn Learning (<em>Nov 2026</em>)</li>
-          <li><strong>Digital Marketing in the AI Era (84% Elite)</strong> — NPTEL &amp; IIT Madras (<em>Sep 2026</em>)</li>
-          <li><strong>Business Communication (Grade: A+)</strong> — Imarticus Learning &amp; NSDC (<em>Jan 2026</em>)</li>
-        </ul>
-      </section>
-    </div>
-  </div>
+  <!-- CERTIFICATIONS & ADDITIONAL INFORMATION -->
+  <section class="section" style="margin-bottom:0">
+    <div class="section-title">Certifications &amp; Additional Information</div>
+    <ul class="bullets">
+      <li><strong>Certifications:</strong> C &amp; C++ Programming — Grade A+ (Imarticus Learning &amp; NSDC, May 2026) | Introduction to Python (Pearson &amp; LinkedIn Learning, Nov 2026) | Digital Marketing in the AI Era — 84% Elite (NPTEL &amp; IIT Madras, Sep 2026) | Business Communication — Grade A+ (Imarticus Learning &amp; NSDC, Jan 2026).</li>
+      <li><strong>Soft Skills &amp; Languages:</strong> Problem Solving, Analytical Thinking, Teamwork, Technical Communication, Rapid Prototyping | Fluent in English, Marathi, and Hindi.</li>
+    </ul>
+  </section>
 
 </body>
 </html>`;

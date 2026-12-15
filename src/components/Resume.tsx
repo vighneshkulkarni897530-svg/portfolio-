@@ -166,6 +166,8 @@ export function Resume({
                   <span>{profile.email}</span>
                 </a>
                 <div className="flex items-center space-x-3 pt-0.5">
+                  <span className="text-slate-300 font-mono text-[11px]">+91-7391010883</span>
+                  <span className="text-slate-600">&bull;</span>
                   <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center space-x-1 text-purple-300 hover:text-white">
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -185,10 +187,9 @@ export function Resume({
                 <span>Executive Summary</span>
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Full-Stack &amp; AI Software Developer experienced in architecting, building, and deploying production systems using{" "}
-                <span className="text-white font-semibold">Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, and Prisma ORM</span>.
-                Delivered real-time LLM prompt injection defense (&lt;85ms latency, 98.4% threat detection), sub-1.2s Groq financial news summarization,
-                and full-stack web applications deployed on Vercel. NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon (SIH) participant.
+                High-achieving Computer Engineering undergraduate (<strong>9.44 CGPA</strong>, <strong>10.00 SGPA in Sem 3</strong>) experienced in designing, building, and deploying full-stack web applications and AI systems with{" "}
+                <span className="text-white font-semibold">Next.js, React, TypeScript, FastAPI, Python, PostgreSQL, Prisma ORM, and MongoDB</span>.
+                NASSCOM AI Specialist (BFSI) certified and Smart India Hackathon (SIH) participant focused on delivering reliable, scalable software products.
               </p>
             </div>
 
@@ -270,16 +271,24 @@ export function Resume({
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-white">B.Tech in Computer Engineering</span>
-                      <span className="text-[11px] font-mono text-cyan-400">2025 (Pursuing)</span>
+                      <span className="text-[11px] font-mono text-cyan-400">2025 – 2029 &bull; 9.44 CGPA</span>
                     </div>
                     <div className="text-xs text-slate-300">Dr. D. Y. Patil College of Engineering &amp; Innovation, Pune</div>
+                    <div className="text-[11px] text-emerald-300 mt-0.5">Sem 3: 10.00 SGPA &bull; 1st Yr: 9.18 CGPA (9.41 / 8.95)</div>
                   </div>
                   <div className="pt-2 border-t border-purple-500/15">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-white">HSC — Science (PCM)</span>
-                      <span className="text-[11px] font-mono text-emerald-400">2023 - 2025 &bull; Distinction</span>
+                      <span className="font-bold text-sm text-white">HSC (Class XII) — Science PCM</span>
+                      <span className="text-[11px] font-mono text-purple-300">2023 – 2025 &bull; 71.83%</span>
                     </div>
-                    <div className="text-xs text-slate-300">SGM College, Karad</div>
+                    <div className="text-xs text-slate-300">Sadguru Gadage Maharaj College (SGM), Karad</div>
+                  </div>
+                  <div className="pt-2 border-t border-purple-500/15">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-sm text-white">SSC (Class X) — Maharashtra Board</span>
+                      <span className="text-[11px] font-mono text-amber-300">88.40%</span>
+                    </div>
+                    <div className="text-xs text-slate-300">Nehru Vidyalaya, Hingangaon Bk</div>
                   </div>
                 </div>
               </div>
